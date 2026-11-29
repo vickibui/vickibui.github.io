@@ -595,23 +595,72 @@
         </p>
         <h3 class="sub project">"What did you learn?"</h3>
         <p>
-          This was my first time having to build infrastructure while accounting for security risks.
+        <p>
+          <b>Working with AWS for the first time.</b> This was my first time using AWS. I learned the main services
+          involved in a data pipeline, Amazon S3, AWS Glue and Amazon RDS, and how they connect to
+          one another.
+          <br><br>
+          <b>Following setup instructions and documentation.</b> I set up most of the pipeline by following AWS
+          documentation and tutorials. Reading documentation carefully turned out to be a skill in itself, and it also
+          shaped decisions, such as choosing S3 because the NetCDF library's cloud support was limited to it.
+          <br><br>
+          <b>Security takes more than following the steps.</b> I followed the documentation and video tutorials, but
+          part of my setup still had a security gap that our AWS developer had to fix. It showed me that completing the
+          steps isn't the same as understanding the settings behind them. Access to each AWS service was also granted
+          person by person, which taught me how access is controlled in a shared project.
+          <br><br>
+          <b>Working with people who know the platform.</b> Our AWS developer recommended Glue, fixed the security issue
+          and managed access, and a colleague on another team produced the Colorado well log tables. Asking questions
+          and taking recommendations from people with more experience saved time and prevented mistakes.
+          <br><br>
+          <b>Building a data pipeline.</b> Before this, my data engineering experience was limited to querying with SQL.
+          This was my first time building the other parts of a pipeline: collecting raw files, transforming them and
+          loading them into a database. I can now build that kind of pipeline myself.
+          <br><br>
+          <b>Learning the subject behind the data.</b> To handle the data correctly, I had to learn the basics of
+          gravity, magnetic and seismic surveys, and what an inversion does. Understanding what the data represents made
+          it easier to decide how to structure it.
+          <br><br>
+          <b>Different file formats need different tools.</b> The data came in GeoTIFF, JSON, NPZ, NetCDF, HDF,
+          shapefile and other formats, and each one needed its own way of being read. Matching each format to the right
+          approach was a large part of the work.
+          <br><br>
+          <b>Check what a tool does before relying on it.</b> I ran an AWS Glue Crawler because it was a recommended
+          step, but it recognized only CSV and JSON files and labeled the rest as unknown, and my jobs read directly
+          from S3 anyway. Next time I would test what a step does for my data before adding it.
+          <br><br>
+          <b>Every shortcut has a cost.</b> Downsampling the elevation data cut the number of rows by about 100 times,
+          but it also lost detail. Skipping bad files in the well log job kept the run going, but a skipped file is
+          missing data. Neither choice is simply right or wrong, and each one trades something for something else.
+          <br><br>
+          <b>Keep notes as you go.</b> Months later, I couldn't remember exactly why we chose Glue over Lambda, how long
+          each job ran or what the security fix involved. Writing down decisions, run times, fixes, and lessons as I
+          work
+          would have made this article much easier to write.
+        </p>
         </p>
         <h3 class="sub project">"What would you improve?"</h3>
         <p>
-          There are some limitations of the current pipeline.
+          <b>Automate the pipeline.</b> Every step I ran by hand. I collected files from Slack and Dropbox and uploaded
+          them to S3 myself, triggered each AWS Glue job manually and reran the crawler whenever new data arrived. I
+          would set up connections through an <b>API</b>, such as the Slack Web API, to import files into S3
+          automatically, and I
+          would schedule the jobs to run on their own, or start them when new files arrive. That would remove the
+          slowest and most error-prone part of the work.
           <br><br>
-          There are many next steps to take to improve the pipeline. The highest priority improvement would be to
-          automate data extraction. I manually imported the files from places like Slack or Dropbox into S3.
+          <b>Organize the files.</b> The bucket held about 8,700 files, and many of them were hard to work with:
+          irrelevant files, output images mixed in with data, some files that weren't in any folder, and folders named
+          with random letters and numbers. I would agree on a consistent naming convention and folder structure from the
+          start, such as one organized by area of interest, layer and file type, keep raw and processed files apart,
+          remove what isn't needed and add a short README describing what each folder holds.
           <br><br>
-          The AWS ETL Pipeline was my first time building end-to-end data infrastructure. I have learned more about
-          data
-          engineering ever since.
-          <br><br>
-          There were other file types I had worked with but that weren't in use at the time, and the team could come
-          across them again. Adding transformations for them would let the database hold more of the project's data.
-          <br><br>
-          Adding these three transformations to the pipeline would be a natural next step.
+          <b>Fix the limitations in the jobs.</b> Several of the jobs could be stronger. The elevation job stops if one
+          tile can't be read, so I would give it the same skip-and-log handling as the well log job, and report how many
+          files were skipped at the end. It also reads each whole tile before keeping every tenth cell, so I would read
+          the tile at lower resolution from the start to use less time and memory. The well log job stores a catalog of
+          the curves each well has but not the measurements themselves, which I would add. After loading, I only
+          confirmed that the tables weren't empty, so I would compare row counts with the source files and add basic
+          checks for missing or out-of-range values.
         </p>
       </section>
 
@@ -636,6 +685,11 @@
             <dt>Amazon Simple Storage Service (S3)</dt>
             <dd>Amazon's cloud storage service. It stores files of any type in
               containers called buckets, and other services can read from and write to them.</dd>
+          </div>
+          <div>
+            <dt>API</dt>
+            <dd>Short for application programming interface. A set of rules that lets one program request data or
+              actions from another, such as a script asking Slack for the files shared in a channel.</dd>
           </div>
           <div>
             <dt>area of interest (AOI)</dt>
