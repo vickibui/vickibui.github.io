@@ -28,6 +28,7 @@ figcaption{margin:10px calc(var(--arrow) + 8px) 0;font-size:14px;line-height:1.5
   text-decoration: none;
   border-bottom: 1px solid var(--brass);
 }
+.indent{text-indent: 2em;}
 .text-half p a:hover {
   color: var(--red);
   border-color: var(--red);
