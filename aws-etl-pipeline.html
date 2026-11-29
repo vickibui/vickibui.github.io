@@ -74,18 +74,16 @@
       <!-- OPENING TEXT: two columns with a drop cap, and a fact sheet on the right -->
       <section class="text-half">
         <p class="drop">One and a half years. That's about how long I was building 3D visualizations of
-          <b>subsurface</b> <b>geologic</b> data for a research project.
+          <b>subsurface</b> <b>geologic</b> data on the Data Visualization team for a research project.
           Our founder wanted to create <b>digital twins</b>, virtual models of the earth's layers, and each layer of the
-          model
-          came from its own set of data.
+          model came from its own set of data.
           <br><br>
           Every time the data for a layer changed, I had to refactor the code by hand, which was the biggest bottleneck
           between receiving data and building the visualizations. Most layers faced 3-5 dataset adjustments, and some
           contained 70+ individual files. Some datasets covered a different <b>area of interest (AOI)</b>, the
           geographic region the data describes. As the different AOI's added up, it became hard to keep track of which
-          areas
-          we were working with or what data was available for the specific region. On average, each dataset took about 3
-          hours to prepare. The files also arrived through informal channels like Slack and Dropbox.
+          areas we were working with or what data was available for the specific region. On average, each dataset took
+          about 3 hours to prepare. The files also arrived through informal channels like Slack and Dropbox.
           <br><br>
           To address this, I suggested building a database to hold all of our datasets in one centralized, organized
           place. After researching services, I chose <b>Amazon Relational Database Service (RDS)</b>. RDS was new to the
@@ -93,58 +91,65 @@
           <br><br>
           A database needs data in tables, so the datasets also had to be converted into a tabular format. I was already
           comfortable with databases like <b>MySQL Server</b> and <b>Snowflake</b>, and I was excited to turn this data
-          into
-          something more structured. After more research, I decided to collect all the datasets in a single <b>Amazon
-            Simple Storage Service (S3)</b> <b>bucket</b>
-          and use <b>AWS Glue</b> to transform them into tables for RDS.
+          into something more structured. After more research, I decided to collect all the datasets in a single
+          <b>Amazon
+            Simple Storage Service (S3)</b> <b>bucket</b> and use <b>AWS Glue</b> to transform them into tables for RDS.
         </p>
         <h3 class="sub project">"What data did you work with?"</h3>
         <p>
+          Our data came from several kinds of sources. Elevation came from <b>remote sensing</b>, gravity, magnetic, and
+          <b>seismic</b> measurements came from <b>geophysical surveys</b>, and the rest were measurements taken in
+          <b>wells</b>, published geologic maps, and well records. Some files were measurements and others were results
+          calculated from them. The formats we received depended on the layer, and each one needs different tools to
+          read, so the pipeline had to handle them one at a time.
+          <br><br>
           <b>Comma-Separated Values (.csv).</b> A plain-text table where each line is a row and commas separate the
-          values. Ours included a <b>well</b> history file for oil and gas wells, and tables of well log curves, well
-          coordinates and quality summaries, which the team produced for the Colorado <b>joint inversion</b>.
+          values. We had oil and gas well records for several states, such as Texas, California, Kansas, and New Mexico,
+          in this format. We also had output tables from processing Colorado well logs, delivered in a zip archive: the
+          log curves with well coordinates added, plus summaries that checked each well's file for whether it could be
+          read, whether its depths were in order and which of 14 expected curves had usable data. A colleague on another
+          team produced them.
           <br><br>
           <b>JavaScript Object Notation (.json).</b> A format that stores labeled values and lists nested inside each
           other. Our Colorado well logs arrived as JSON, one file per well, each containing a list of <b>measurement
-            curves</b>. <b>GeoJSON</b> is a version of JSON for geographic features, such as points, lines and polygons.
-          We had
-          GeoJSON files for oil and gas wells in Texas.
+            curves</b>. We had <b>GeoJSON</b> files of oil and gas wells for several states, as well as a layer from the
+          Bureau of Land Management showing which agency manages the land.
           <br><br>
           <b>NumPy Zipped Archive (.npz).</b> A compressed file that bundles several named grids of numbers from
-          <b>NumPy</b>,
-          a Python library. We had joint inversion results for Colorado in this format: a 3D grid of cells, each with a
-          location and two estimated values, density and <b>magnetic susceptibility</b>. <b>Gravity</b> and <b>magnetic
-            inversions</b> were
-          also delivered as separate NPZ files, each estimating one property.
+          <b>NumPy</b>, a Python library. We had <b>joint inversion</b> results for Colorado in this format: a 3D grid
+          of
+          cells, each with a location and two estimated values, density and <b>magnetic susceptibility</b>. <b>Gravity
+            inversions</b> and <b>magnetic inversions</b> were also delivered as separate NPZ files, each estimating one
+          property.
           <br><br>
           <b>Network Common Data Form (.nc).</b> A self-describing format for scientific data that varies across
-          dimensions such as latitude, longitude, depth and time. The Colorado joint inversion folder held files in this
-          format.
+          dimensions such as latitude, longitude, depth and time. The Colorado joint inversion folder held four files in
+          this format, each a grid of the same area: elevation, gravity (the <b>Bouguer anomaly</b>), magnetic data, and
+          magnetic data <b>reduced to the pole</b>.
           <br><br>
           <b>Hierarchical Data Format (.h5).</b> A container that holds many named datasets, usually grids of numbers,
-          plus descriptions of them in one file. Our <b>seismic data</b> came in this format.
+          plus descriptions of them in one file. Our seismic data came in this format.
           <br><br>
           <b>GeoTIFF (.tif).</b> An image file that also records where on Earth it sits. It is a <b>raster</b>, a grid
-          of
-          cells, and each cell holds a value. Our elevation data for the Laramie, Wyoming acreage was a set of more than
-          70
-          GeoTIFFs, where each cell held the ground elevation at that spot, known as <b>digital elevation model
-            (DEM)</b> data.
-          The gravity and magnetic folders held a form called Cloud Optimized GeoTIFF, built so programs can read just
-          part of the file.
+          of cells, and each cell holds a value. Our elevation data for the Laramie, Wyoming acreage was a set of more
+          than 70 GeoTIFFs, where each cell held the ground elevation at that spot, known as <b>digital elevation model
+            (DEM)</b> data. The gravity and magnetic folders held a form called Cloud Optimized GeoTIFF, built so
+          programs
+          can read just part of the file.
           <br><br>
           <b>Gzip (.gz).</b> A compressed file that holds one or more files in a smaller form. The gravity and magnetic
-          folders each held a gzip file containing a grid stored as plain-text rows of x, y and value: <b>Bouguer
-            anomaly</b>
-          data in one, and magnetic data in the other.
+          folders each held a gzip file containing a grid stored as plain-text rows of x, y and value: Bouguer anomaly
+          data
+          in one, and magnetic data in the other.
           <br><br>
           <b>Shapefile (.shp and companion files).</b> A group of files that stores geographic shapes with a table of
-          information about each one. We had one set per oil and gas well, one for a protected area, and others in the
-          geologic map files. The files must be kept together under the same name.
+          information about each one. We had about 250 shapefile sets for oil and gas wells, each made up of around 24
+          files,
+          one for a protected area, and others in the geologic map files. The files must be kept together under the same
+          name.
           <br><br>
           <b>Keyhole Markup Language (.kml).</b> A plain-text, <b>XML</b>-based format for describing places on a map.
-          The KML
-          files in the Colorado joint inversion folder outlined the AOI the inversion covers.
+          The KML files in the Colorado joint inversion folder outlined the AOI the inversion covers.
           <br><br>
           <b>Log ASCII Standard (.las).</b> A plain-text format for well logs, the measurements an instrument records as
           it is lowered through a <b>borehole</b>. A header describes the well, followed by one row per depth and one
@@ -156,436 +161,438 @@
           rock units at the surface and where they meet. Ours came in two forms, as shapefiles and as an <b>Esri
             geodatabase</b>, a folder of files that together form one database. Both held the same map layers, such as
           contacts and faults, geologic lines and map unit polygons. The geodatabase also held descriptive tables, such
-          as a description of each rock unit, the sources of the data, a glossary and rock types.
+          as a description of each rock unit, the sources of the data, a glossary and rock types. A plain shapefile
+          holds only shapes and a table of attributes. GeMS adds descriptive tables that explain each rock unit and
+          where the data came from, and it uses the same layer structure for every map, so maps from different areas can
+          be read the same way.
         </p>
         <h3 class="sub project">STEP ONE: EXTRACT</h3>
         <p>
-          The data types uploaded to S3 were: CSV, JSON, GeoJSON, NPZ, NetCDF, HDF, GeoTIFF, gzip, shapefile, KML, LAS
-          and the USGS
-          geodatabase files.
-          <br><br>
           Our data arrived from several scattered sources, such as Slack and Dropbox. Most of the files were shared in
-          Slack, so I collected them and uploaded them by hand. I put the files into a single Amazon S3 bucket so
-          the data would be easy to find in one place, and so the rest of the pipeline could read from it. The raw files
-          stayed in the bucket exactly as they arrived, which meant any job could be re-run from the originals.
+          Slack, so I collected them and uploaded them by hand. I put the files into a single <b>Amazon S3</b> bucket so
+          the data would be easy to find in one place, and so the rest of the pipeline could read from it. I chose S3
+          because the <a href="https://docs.unidata.ucar.edu/netcdf-c/4.9.3-rc1/md_cloud.html"
+            style="text-decoration:underline">NetCDF library's support for cloud storage was limited to S3</a>, and
+          because it stores files of any format as they arrive, which suited the mix of scientific formats we received.
+          Keeping the raw files in S3 and loading only the processed output into the database meant the originals stayed
+          untouched, so a job could be fixed and re-run without collecting anything again. The bucket also had
+          versioning turned on, which keeps earlier copies of a file if it is replaced or deleted. Access to each AWS
+          service was granted to individual people by our AWS developer.
           <br><br>
-          In total, the data I worked with came to about 8,700 files across 6 folders, plus a few loose files. Most of
-          those files are parts of shapefiles: the oil and gas wells folder alone held about 250 well shapefiles,
-          each made up of around 24 files. The folders were organized in two ways: by area of interest AOI,
-          such as Colorado, Wyoming, or Texas, and by Earth layer, such as joint inversion or well logs. Some folders
-          were large. The GeoTIFF folder, for the Laramie acreage elevation data, held more than 70 individual files and
-          was over 2 GB.
+          In total, the data I worked with came to about 8,700 files and about 37 GB across 6 folders, plus a few loose
+          files. Most of those files are parts of shapefiles: the oil and gas wells folder alone held about 250 well
+          shapefiles, each made up of around 24 files. The folders were organized in two ways: by AOI, such as Colorado,
+          Wyoming, or Texas, and by Earth layer, such as joint inversion or well logs. The largest was the GeoTIFF
+          folder
+          for the Laramie acreage elevation data, which held more than 70 individual files and about 23 GB, more than
+          half
+          of the total.
         </p>
         <h3 class="sub project">STEP TWO: TRANSFORM</h3>
         <p>
-          <b>Transformed with AWS Glue:</b> GeoTIFF (elevation), JSON (well logs), NPZ (joint inversion) and the USGS
-          GeMS files, which were inventoried and not converted.
-          AWS Glue ETL Jobs, one for each kind of data.
+          I originally planned to use <b>AWS Lambda</b>, a service that runs short pieces of code on demand, but our AWS
+          developer recommended AWS Glue as a better fit for data transformation, so I switched. Glue can run
+          longer and larger jobs than Lambda, which suited our large files.
+          <br><br>
+          I began by running an AWS Glue <b>Crawler</b> over the bucket, which scans files and records what it finds,
+          and I ran it again by hand whenever new data was added, only scanned the new files. It recognized only CSV
+          and JSON files and labeled the rest as unknown, so it didn't help with most of our scientific formats. The
+          transformation itself was four AWS Glue <b>ETL jobs</b>, one per kind of data, which I triggered manually.
+          They ran for anywhere from a few minutes to under an hour each. Each job was a Python script,
+          which was simpler than <b>Spark</b> and sufficient because each file could be processed on its own. The
+          scripts
+          used <b>boto3</b>, the AWS library for Python, to read raw files directly from S3. Some of the libraries, such
+          as the one that reads GeoTIFFs, open files from a local path, so each file was downloaded to a temporary
+          location,
+          processed and deleted afterward. Each job wrote its result back to a <code>processed</code> folder in the same
+          bucket as a <b>Parquet</b> file compressed with <b>Snappy</b>. Parquet stores data by column in compressed
+          form,
+          which makes it much faster to query than CSV or JSON.
+          <br><br>
         </p>
-      </section>
 
-      <!-- THE FOUR JOBS: copy one <article class="job"> to add another. Each has a mini visual (the <svg>). -->
-      <section class="jobs-wrap">
-        <div class="jobs">
-          <article class="job">
-            <svg class="mv" viewBox="0 0 300 120" role="img"
-              aria-label="Elevation raster grid reduced to a few points, then listed as longitude, latitude and elevation">
-              <title>Elevation raster grid reduced to a few points, then listed as longitude, latitude and elevation
-              </title>
-              <rect x="10" y="18" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <circle cx="17" cy="25" r="3.3" fill="#B3202A" />
-              <rect x="24" y="18" width="14" height="14" fill="#A8863A" fill-opacity="0.15" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="38" y="18" width="14" height="14" fill="#A8863A" fill-opacity="0.24" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="52" y="18" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <circle cx="59" cy="25" r="3.3" fill="#B3202A" />
-              <rect x="66" y="18" width="14" height="14" fill="#A8863A" fill-opacity="0.15" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="80" y="18" width="14" height="14" fill="#A8863A" fill-opacity="0.24" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="94" y="18" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <circle cx="101" cy="25" r="3.3" fill="#B3202A" />
-              <rect x="10" y="32" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="24" y="32" width="14" height="14" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="38" y="32" width="14" height="14" fill="#A8863A" fill-opacity="0.10" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="52" y="32" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="66" y="32" width="14" height="14" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="80" y="32" width="14" height="14" fill="#A8863A" fill-opacity="0.10" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="94" y="32" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="10" y="46" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="24" y="46" width="14" height="14" fill="#A8863A" fill-opacity="0.15" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="38" y="46" width="14" height="14" fill="#A8863A" fill-opacity="0.24" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="52" y="46" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="66" y="46" width="14" height="14" fill="#A8863A" fill-opacity="0.15" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="80" y="46" width="14" height="14" fill="#A8863A" fill-opacity="0.24" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="94" y="46" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="10" y="60" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <circle cx="17" cy="67" r="3.3" fill="#B3202A" />
-              <rect x="24" y="60" width="14" height="14" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="38" y="60" width="14" height="14" fill="#A8863A" fill-opacity="0.10" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="52" y="60" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <circle cx="59" cy="67" r="3.3" fill="#B3202A" />
-              <rect x="66" y="60" width="14" height="14" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="80" y="60" width="14" height="14" fill="#A8863A" fill-opacity="0.10" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="94" y="60" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <circle cx="101" cy="67" r="3.3" fill="#B3202A" />
-              <rect x="10" y="74" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="24" y="74" width="14" height="14" fill="#A8863A" fill-opacity="0.15" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="38" y="74" width="14" height="14" fill="#A8863A" fill-opacity="0.24" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="52" y="74" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="66" y="74" width="14" height="14" fill="#A8863A" fill-opacity="0.15" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="80" y="74" width="14" height="14" fill="#A8863A" fill-opacity="0.24" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="94" y="74" width="14" height="14" fill="#A8863A" fill-opacity="0.06" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="10" y="88" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="24" y="88" width="14" height="14" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="38" y="88" width="14" height="14" fill="#A8863A" fill-opacity="0.10" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="52" y="88" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="66" y="88" width="14" height="14" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="80" y="88" width="14" height="14" fill="#A8863A" fill-opacity="0.10" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <rect x="94" y="88" width="14" height="14" fill="#A8863A" fill-opacity="0.20" stroke="#D8D0C2"
-                stroke-width=".6" />
-              <line x1="116" y1="64" x2="146" y2="64" stroke="#A8863A" stroke-width="1.2" />
-              <polygon points="152,64 145,60.5 145,67.5" fill="#141210" /><text x="134.0" y="57"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
-                text-anchor="middle">KEEP 1 IN 10</text><text x="162" y="26" font-family="Inter,sans-serif"
-                font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">LON</text><text
-                x="194" y="26" font-family="Inter,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4"
-                fill="#5c554a" text-anchor="start">LAT</text><text x="226" y="26" font-family="Inter,sans-serif"
-                font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
-                text-anchor="start">ELEV.</text><text x="258" y="26" font-family="Inter,sans-serif" font-weight="600"
-                font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">TILE</text>
-              <line x1="160" y1="32" x2="290" y2="32" stroke="#141210" stroke-width="1" />
-              <rect x="162" y="38.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="38.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="38.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="160" y1="49" x2="290" y2="49" stroke="#A8863A" stroke-width=".7" />
-              <rect x="162" y="55.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="55.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="55.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="160" y1="66" x2="290" y2="66" stroke="#A8863A" stroke-width=".7" />
-              <rect x="162" y="72.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="72.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="72.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="72.5" width="24" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="160" y1="83" x2="290" y2="83" stroke="#A8863A" stroke-width=".7" />
-              <rect x="162" y="89.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="89.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="89.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="89.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-            </svg>
-            <h3>Elevation Rasters</h3>
-            <p>Reads GeoTIFF elevation tiles, keeps every tenth pixel in each direction, drops “no data” pixels and
-              converts each pixel to longitude and latitude.</p>
-          </article>
-          <article class="job">
-            <svg class="mv" viewBox="0 0 300 120" role="img"
-              aria-label="A borehole with three measurement curves, listed as one table row per curve">
-              <title>A borehole with three measurement curves, listed as one table row per curve</title>
-              <rect x="24" y="14" width="16" height="92" fill="none" stroke="#141210" stroke-width="1.2" />
-              <line x1="18" y1="22" x2="24" y2="22" stroke="#141210" stroke-width=".8" />
-              <line x1="18" y1="35" x2="24" y2="35" stroke="#141210" stroke-width=".8" />
-              <line x1="18" y1="48" x2="24" y2="48" stroke="#141210" stroke-width=".8" />
-              <line x1="18" y1="61" x2="24" y2="61" stroke="#141210" stroke-width=".8" />
-              <line x1="18" y1="74" x2="24" y2="74" stroke="#141210" stroke-width=".8" />
-              <line x1="18" y1="87" x2="24" y2="87" stroke="#141210" stroke-width=".8" />
-              <line x1="18" y1="100" x2="24" y2="100" stroke="#141210" stroke-width=".8" />
-              <polyline
-                points="63.1,14 60.1,17 56.7,20 53.5,23 51.5,26 51.1,29 52.3,32 55.0,35 58.4,38 61.7,41 64.1,44 65.0,47 64.2,50 61.9,53 58.6,56 55.2,59 52.5,62 51.1,65 51.4,68 53.3,71 56.4,74 59.8,77 62.9,80 64.7,83 64.9,86 63.4,89 60.6,92 57.1,95 53.9,98 51.7,101 51.0,104"
-                fill="none" stroke="#B3202A" stroke-width="1.4" />
-              <polyline
-                points="74.6,14 73.1,17 73.4,20 75.2,23 78.3,26 81.7,29 84.8,32 86.6,35 86.9,38 85.4,41 82.7,44 79.2,47 76.0,50 73.7,53 73.0,56 74.0,59 76.4,62 79.8,65 83.2,68 85.8,71 87.0,74 86.5,77 84.4,80 81.2,83 77.8,86 74.9,89 73.2,92 73.2,95 74.9,98 77.8,101 81.3,104"
-                fill="none" stroke="#A8863A" stroke-width="1.4" />
-              <polyline
-                points="98.3,14 101.7,17 105.0,20 107.7,23 108.9,26 108.5,29 106.5,32 103.3,35 99.9,38 96.9,41 95.2,44 95.2,47 96.8,50 99.7,53 103.2,56 106.3,59 108.4,62 109.0,65 107.8,68 105.2,71 101.8,74 98.5,77 96.0,80 95.0,83 95.7,86 98.0,89 101.2,92 104.6,95 107.4,98 108.9,101 108.7,104"
-                fill="none" stroke="#141210" stroke-width="1.4" />
-              <line x1="124" y1="64" x2="150" y2="64" stroke="#A8863A" stroke-width="1.2" />
-              <polygon points="156,64 149,60.5 149,67.5" fill="#141210" /><text x="140.0" y="50"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
-                text-anchor="middle">ONE ROW</text><text x="140.0" y="58" font-family="Inter,sans-serif"
-                font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210" text-anchor="middle">PER
-                CURVE</text><text x="162" y="26" font-family="Inter,sans-serif" font-weight="600" font-size="6.2"
-                letter-spacing=".4" fill="#5c554a" text-anchor="start">CURVE</text><text x="200" y="26"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
-                text-anchor="start">UNIT</text><text x="226" y="26" font-family="Inter,sans-serif" font-weight="600"
-                font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">DEPTH</text><text x="258" y="26"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
-                text-anchor="start">POINTS</text>
-              <line x1="160" y1="32" x2="290" y2="32" stroke="#141210" stroke-width="1" />
-              <circle cx="166" cy="40.5" r="3" fill="#B3202A" />
-              <rect x="173" y="38.5" width="6" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="200" y="38.5" width="16" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="38.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="160" y1="49" x2="290" y2="49" stroke="#A8863A" stroke-width=".7" />
-              <circle cx="166" cy="57.5" r="3" fill="#A8863A" />
-              <rect x="173" y="55.5" width="11" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="200" y="55.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="55.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="160" y1="66" x2="290" y2="66" stroke="#A8863A" stroke-width=".7" />
-              <circle cx="166" cy="74.5" r="3" fill="#141210" />
-              <rect x="173" y="72.5" width="16" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="200" y="72.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="72.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="72.5" width="24" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="160" y1="83" x2="290" y2="83" stroke="#A8863A" stroke-width=".7" />
-              <circle cx="166" cy="91.5" r="3" fill="#5c554a" />
-              <rect x="173" y="89.5" width="21" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="200" y="89.5" width="16" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="226" y="89.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="258" y="89.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-            </svg>
-            <h3>Well Logs</h3>
-            <p>Flattens one JSON file per well into one row per measurement curve, with the well ID, unit, depth range
-              and number of data points. Files that fail are logged and skipped.</p>
-          </article>
-          <article class="job">
-            <svg class="mv" viewBox="0 0 300 120" role="img"
-              aria-label="Layers of a three-dimensional model grid listed as one table row per cell with x, y, z, density and susceptibility">
-              <title>Layers of a three-dimensional model grid listed as one table row per cell with x, y, z, density and
-                susceptibility</title>
-              <rect x="34" y="28" width="48" height="48" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
-              <rect x="34" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="34" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="34" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="34" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="46" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="46" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="46" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="46" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="58" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="58" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="58" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="58" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="70" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="70" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="70" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="70" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="24" y="37" width="48" height="48" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
-              <rect x="24" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="24" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="24" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="24" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="36" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="36" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="36" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="36" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="48" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="48" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="48" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="48" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="60" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="60" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="60" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="60" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="14" y="46" width="48" height="48" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
-              <rect x="14" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="14" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="14" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="14" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="26" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="26" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="26" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="26" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="38" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="38" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="38" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="38" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="50" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="50" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="50" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
-                stroke-width=".5" />
-              <rect x="50" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
-                stroke-width=".5" /><text x="48" y="112" font-family="Inter,sans-serif" font-weight="600"
-                font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="middle">3D MODEL CELLS</text>
-              <line x1="92" y1="64" x2="120" y2="64" stroke="#A8863A" stroke-width="1.2" />
-              <polygon points="126,64 119,60.5 119,67.5" fill="#141210" /><text x="109.0" y="50"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
-                text-anchor="middle">ONE ROW</text><text x="109.0" y="58" font-family="Inter,sans-serif"
-                font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210" text-anchor="middle">PER
-                CELL</text><text x="138" y="26" font-family="Inter,sans-serif" font-weight="600" font-size="6.2"
-                letter-spacing=".4" fill="#5c554a" text-anchor="start">X</text><text x="156" y="26"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
-                text-anchor="start">Y</text><text x="174" y="26" font-family="Inter,sans-serif" font-weight="600"
-                font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">Z</text><text x="192" y="26"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
-                text-anchor="start">DENSITY</text><text x="240" y="26" font-family="Inter,sans-serif" font-weight="600"
-                font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">SUSCEPT.</text>
-              <line x1="136" y1="32" x2="286" y2="32" stroke="#141210" stroke-width="1" />
-              <rect x="138" y="38.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="156" y="38.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="174" y="38.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="192" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="240" y="38.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="136" y1="49" x2="286" y2="49" stroke="#A8863A" stroke-width=".7" />
-              <rect x="138" y="55.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="156" y="55.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="174" y="55.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="192" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="240" y="55.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="136" y1="66" x2="286" y2="66" stroke="#A8863A" stroke-width=".7" />
-              <rect x="138" y="72.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="156" y="72.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="174" y="72.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="192" y="72.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="240" y="72.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="136" y1="83" x2="286" y2="83" stroke="#A8863A" stroke-width=".7" />
-              <rect x="138" y="89.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="156" y="89.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="174" y="89.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="192" y="89.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="240" y="89.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
-            </svg>
-            <h3>Joint Inversion Model</h3>
-            <p>Reads 3D cell center coordinates and two estimated values per cell, density and magnetic susceptibility,
-              from a NumPy archive.</p>
-          </article>
-          <article class="job">
-            <svg class="mv" viewBox="0 0 300 120" role="img"
-              aria-label="A folder of map files listed in a table with path, type, size and modified date">
-              <title>A folder of map files listed in a table with path, type, size and modified date</title>
-              <path d="M12 36H40L46 28H100V100H12Z" fill="none" stroke="#141210" stroke-width="1.2" />
-              <path d="M20 48h16l7 7v27h-23z" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
-              <path d="M36 48v7h7" fill="none" stroke="#141210" stroke-width=".9" />
-              <line x1="24" y1="64" x2="38" y2="64" stroke="#A8863A" stroke-width="1.2" />
-              <line x1="24" y1="70" x2="38" y2="70" stroke="#A8863A" stroke-width="1.2" />
-              <path d="M44 54h16l7 7v27h-23z" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
-              <path d="M60 54v7h7" fill="none" stroke="#141210" stroke-width=".9" />
-              <line x1="48" y1="70" x2="62" y2="70" stroke="#A8863A" stroke-width="1.2" />
-              <line x1="48" y1="76" x2="62" y2="76" stroke="#A8863A" stroke-width="1.2" />
-              <path d="M62 46h16l7 7v27h-23z" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
-              <path d="M78 46v7h7" fill="none" stroke="#141210" stroke-width=".9" />
-              <line x1="66" y1="62" x2="80" y2="62" stroke="#A8863A" stroke-width="1.2" />
-              <line x1="66" y1="68" x2="80" y2="68" stroke="#A8863A" stroke-width="1.2" />
-              <line x1="108" y1="64" x2="134" y2="64" stroke="#A8863A" stroke-width="1.2" />
-              <polygon points="140,64 133,60.5 133,67.5" fill="#141210" /><text x="124.0" y="57"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
-                text-anchor="middle">CATALOG</text><text x="150" y="26" font-family="Inter,sans-serif" font-weight="600"
-                font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">PATH</text><text x="194" y="26"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
-                text-anchor="start">TYPE</text><text x="222" y="26" font-family="Inter,sans-serif" font-weight="600"
-                font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">SIZE</text><text x="252" y="26"
-                font-family="Inter,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
-                text-anchor="start">MODIFIED</text>
-              <line x1="148" y1="32" x2="288" y2="32" stroke="#141210" stroke-width="1" />
-              <rect x="150" y="38.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="38.5" width="18" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="222" y="38.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="252" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="148" y1="49" x2="288" y2="49" stroke="#A8863A" stroke-width=".7" />
-              <rect x="150" y="55.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="55.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="222" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="252" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="148" y1="66" x2="288" y2="66" stroke="#A8863A" stroke-width=".7" />
-              <rect x="150" y="72.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="72.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="222" y="72.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="252" y="72.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
-              <line x1="148" y1="83" x2="288" y2="83" stroke="#A8863A" stroke-width=".7" />
-              <rect x="150" y="89.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="194" y="89.5" width="18" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="222" y="89.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
-              <rect x="252" y="89.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
-            </svg>
-            <h3>USGS Geologic Map Schema (GeMS)</h3>
-            <p>Builds a metadata inventory of an extracted folder of USGS geologic map files in the GeMS format: file
-              path, name, type, size and last-modified date.
-            </p>
-          </article>
-        </div>
-      </section>
+        <!-- THE FOUR JOBS: copy one <article class="job"> to add another. Each has a mini visual (the <svg>). -->
+        <h3>Elevation (GeoTIFF)</h3>
+        <figure>
+          <svg class="mv" viewBox="0 0 300 120" role="img"
+            aria-label="Elevation raster grid reduced to a few points, then listed as longitude, latitude and elevation">
+            <title>Elevation raster grid reduced to a few points, then listed as longitude, latitude and elevation
+            </title>
+            <rect x="10" y="10" width="25" height="25" fill="#A8863A" fill-opacity="0.06" />
+            <rect x="35" y="10" width="25" height="25" fill="#A8863A" fill-opacity="0.15" />
+            <rect x="60" y="10" width="25" height="25" fill="#A8863A" fill-opacity="0.24" />
+            <rect x="85" y="10" width="25" height="25" fill="#A8863A" fill-opacity="0.10" />
+            <rect x="10" y="35" width="25" height="25" fill="#A8863A" fill-opacity="0.20" />
+            <rect x="35" y="35" width="25" height="25" fill="#A8863A" fill-opacity="0.28" />
+            <rect x="60" y="35" width="25" height="25" fill="#A8863A" fill-opacity="0.10" />
+            <rect x="85" y="35" width="25" height="25" fill="#A8863A" fill-opacity="0.20" />
+            <rect x="10" y="60" width="25" height="25" fill="#A8863A" fill-opacity="0.15" />
+            <rect x="35" y="60" width="25" height="25" fill="#A8863A" fill-opacity="0.06" />
+            <rect x="60" y="60" width="25" height="25" fill="#A8863A" fill-opacity="0.28" />
+            <rect x="85" y="60" width="25" height="25" fill="#A8863A" fill-opacity="0.15" />
+            <rect x="10" y="85" width="25" height="25" fill="#A8863A" fill-opacity="0.24" />
+            <rect x="35" y="85" width="25" height="25" fill="#A8863A" fill-opacity="0.20" />
+            <rect x="60" y="85" width="25" height="25" fill="#A8863A" fill-opacity="0.06" />
+            <rect x="85" y="85" width="25" height="25" fill="#A8863A" fill-opacity="0.28" />
+            <path
+              d="M10 10V110M10 10H110M15 10V110M10 15H110M20 10V110M10 20H110M25 10V110M10 25H110M30 10V110M10 30H110M35 10V110M10 35H110M40 10V110M10 40H110M45 10V110M10 45H110M50 10V110M10 50H110M55 10V110M10 55H110M60 10V110M10 60H110M65 10V110M10 65H110M70 10V110M10 70H110M75 10V110M10 75H110M80 10V110M10 80H110M85 10V110M10 85H110M90 10V110M10 90H110M95 10V110M10 95H110M100 10V110M10 100H110M105 10V110M10 105H110M110 10V110M10 110H110"
+              fill="none" stroke="#D8D0C2" stroke-width=".5" />
+            <circle cx="12.5" cy="12.5" r="2.2" fill="#B3202A" />
+            <circle cx="62.5" cy="12.5" r="2.2" fill="#B3202A" />
+            <circle cx="12.5" cy="62.5" r="2.2" fill="#B3202A" />
+            <circle cx="62.5" cy="62.5" r="2.2" fill="#B3202A" />
+            <line x1="116" y1="64" x2="146" y2="64" stroke="#A8863A" stroke-width="1.2" />
+            <polygon points="152,64 145,60.5 145,67.5" fill="#141210" /><text x="134.0" y="57"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
+              text-anchor="middle">KEEP 1 IN 10</text><text x="162" y="26" font-family="Archivo,sans-serif"
+              font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">LON</text><text
+              x="194" y="26" font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4"
+              fill="#5c554a" text-anchor="start">LAT</text><text x="226" y="26" font-family="Archivo,sans-serif"
+              font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">ELEV.</text><text
+              x="258" y="26" font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4"
+              fill="#5c554a" text-anchor="start">TILE</text>
+            <line x1="160" y1="32" x2="290" y2="32" stroke="#141210" stroke-width="1" />
+            <rect x="162" y="38.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="38.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="226" y="38.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="258" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="160" y1="49" x2="290" y2="49" stroke="#A8863A" stroke-width=".7" />
+            <rect x="162" y="55.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="55.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="226" y="55.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="258" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="160" y1="66" x2="290" y2="66" stroke="#A8863A" stroke-width=".7" />
+            <rect x="162" y="72.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="72.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="226" y="72.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="258" y="72.5" width="24" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="160" y1="83" x2="290" y2="83" stroke="#A8863A" stroke-width=".7" />
+            <rect x="162" y="89.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="89.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="226" y="89.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="258" y="89.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+          </svg>
+          <figcaption>The job keeps one cell in every ten in each direction and lists each kept cell's longitude,
+            latitude and elevation, with the tile it came from.
+          </figcaption>
+        </figure>
+        <p>
+          The job found the Laramie elevation files by paging through the bucket,
+          skipping hidden files that Mac computers add to zip archives. For each file, it read the elevation values,
+          removed cells marked as having no data (the value -999999), and converted each remaining cell's row and
+          column into longitude and latitude. It also kept only every tenth cell in each direction, a step called
+          <b>downsampling</b>. The original cells were roughly 1 meter wide, so this made them roughly 10 meters
+          wide and cut the number of rows by about 100 times, at the cost of detail. Longitude, latitude and elevation
+          were kept because they are what is needed to place each point on a map, and the tile name keeps track of where
+          each point came from. The output was one Parquet file per tile, with the coordinates, the elevation and the
+          name of the tile it came from. If a tile couldn't be read, the job stopped instead of skipping it, which made
+          a failure visible and avoided leaving a silent gap in the data. The tiles were all from one elevation dataset
+          and shared the same structure, so a bad file was less likely than with the well logs.
+          <br><br>
+        </p>
 
-      <section class="text-half">
+        <h3>Well Logs (JSON)</h3>
+        <figure>
+          <svg class="mv" viewBox="0 0 300 120" role="img"
+            aria-label="A borehole with three measurement curves, listed as one table row per curve">
+            <title>A borehole with three measurement curves, listed as one table row per curve</title>
+            <rect x="24" y="14" width="16" height="92" fill="none" stroke="#141210" stroke-width="1.2" />
+            <line x1="18" y1="22" x2="24" y2="22" stroke="#141210" stroke-width=".8" />
+            <line x1="18" y1="35" x2="24" y2="35" stroke="#141210" stroke-width=".8" />
+            <line x1="18" y1="48" x2="24" y2="48" stroke="#141210" stroke-width=".8" />
+            <line x1="18" y1="61" x2="24" y2="61" stroke="#141210" stroke-width=".8" />
+            <line x1="18" y1="74" x2="24" y2="74" stroke="#141210" stroke-width=".8" />
+            <line x1="18" y1="87" x2="24" y2="87" stroke="#141210" stroke-width=".8" />
+            <line x1="18" y1="100" x2="24" y2="100" stroke="#141210" stroke-width=".8" />
+            <polyline
+              points="63.1,14 60.1,17 56.7,20 53.5,23 51.5,26 51.1,29 52.3,32 55.0,35 58.4,38 61.7,41 64.1,44 65.0,47 64.2,50 61.9,53 58.6,56 55.2,59 52.5,62 51.1,65 51.4,68 53.3,71 56.4,74 59.8,77 62.9,80 64.7,83 64.9,86 63.4,89 60.6,92 57.1,95 53.9,98 51.7,101 51.0,104"
+              fill="none" stroke="#B3202A" stroke-width="1.4" />
+            <polyline
+              points="74.6,14 73.1,17 73.4,20 75.2,23 78.3,26 81.7,29 84.8,32 86.6,35 86.9,38 85.4,41 82.7,44 79.2,47 76.0,50 73.7,53 73.0,56 74.0,59 76.4,62 79.8,65 83.2,68 85.8,71 87.0,74 86.5,77 84.4,80 81.2,83 77.8,86 74.9,89 73.2,92 73.2,95 74.9,98 77.8,101 81.3,104"
+              fill="none" stroke="#A8863A" stroke-width="1.4" />
+            <polyline
+              points="98.3,14 101.7,17 105.0,20 107.7,23 108.9,26 108.5,29 106.5,32 103.3,35 99.9,38 96.9,41 95.2,44 95.2,47 96.8,50 99.7,53 103.2,56 106.3,59 108.4,62 109.0,65 107.8,68 105.2,71 101.8,74 98.5,77 96.0,80 95.0,83 95.7,86 98.0,89 101.2,92 104.6,95 107.4,98 108.9,101 108.7,104"
+              fill="none" stroke="#141210" stroke-width="1.4" />
+            <line x1="124" y1="64" x2="150" y2="64" stroke="#A8863A" stroke-width="1.2" />
+            <polygon points="156,64 149,60.5 149,67.5" fill="#141210" /><text x="140.0" y="50"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
+              text-anchor="middle">ONE ROW</text><text x="140.0" y="58" font-family="Archivo,sans-serif"
+              font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210" text-anchor="middle">PER
+              CURVE</text><text x="162" y="26" font-family="Archivo,sans-serif" font-weight="600" font-size="6.2"
+              letter-spacing=".4" fill="#5c554a" text-anchor="start">CURVE</text><text x="200" y="26"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
+              text-anchor="start">UNIT</text><text x="226" y="26" font-family="Archivo,sans-serif" font-weight="600"
+              font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">DEPTH</text><text x="258" y="26"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
+              text-anchor="start">POINTS</text>
+            <line x1="160" y1="32" x2="290" y2="32" stroke="#141210" stroke-width="1" />
+            <circle cx="166" cy="40.5" r="3" fill="#B3202A" />
+            <rect x="173" y="38.5" width="6" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="200" y="38.5" width="16" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="226" y="38.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="258" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="160" y1="49" x2="290" y2="49" stroke="#A8863A" stroke-width=".7" />
+            <circle cx="166" cy="57.5" r="3" fill="#A8863A" />
+            <rect x="173" y="55.5" width="11" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="200" y="55.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="226" y="55.5" width="22" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="258" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="160" y1="66" x2="290" y2="66" stroke="#A8863A" stroke-width=".7" />
+            <circle cx="166" cy="74.5" r="3" fill="#141210" />
+            <rect x="173" y="72.5" width="16" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="200" y="72.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="226" y="72.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="258" y="72.5" width="24" height="4" rx="2" fill="#141210" opacity=".3" />
+          </svg>
+          <figcaption>Each measurement curve becomes one row, with its unit, depth range and number of data points.
+            Files that fail are logged and skipped.</figcaption>
+        </figure>
+        <p>
+          Each Colorado well had one JSON file listing its measurement curves. The job turned every curve into one row,
+          with the curve name, its unit, the depth range and the number of data points, tagged with the well's ID from
+          the folder name. One row per curve fits how the JSON is organized, since each well file already holds a list
+          of curves, and it makes it easy to see which curves each well has. All of the rows went into a single Parquet
+          file. This builds a catalog of which curves each well has, and it doesn't store the measurements themselves.
+          If one file failed, the job logged the error and moved on to the next, so a single bad file didn't stop the
+          run. That mattered for this job because it read many small files, one per well, so a few bad ones were likely.
+          <br><br>
+        </p>
+
+        <h3>Joint Inversion (NPZ)</h3>
+        <figure>
+          <svg class="mv" viewBox="0 0 300 120" role="img"
+            aria-label="Layers of a three-dimensional model grid listed as one table row per cell with x, y, z, density and susceptibility">
+            <title>Layers of a three-dimensional model grid listed as one table row per cell with x, y, z, density and
+              susceptibility</title>
+            <rect x="34" y="28" width="48" height="48" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
+            <rect x="34" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="34" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="34" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="34" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="46" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="46" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="46" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="46" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="58" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="58" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="58" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="58" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="70" y="28" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="70" y="40" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="70" y="52" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="70" y="64" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="24" y="37" width="48" height="48" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
+            <rect x="24" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="24" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="24" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="24" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="36" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="36" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="36" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="36" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="48" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="48" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="48" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="48" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="60" y="37" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="60" y="49" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="60" y="61" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="60" y="73" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="14" y="46" width="48" height="48" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
+            <rect x="14" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="14" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="14" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="14" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="26" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="26" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="26" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="26" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="38" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="38" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="38" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="38" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.38" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="50" y="46" width="12" height="12" fill="#A8863A" fill-opacity="0.18" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="50" y="58" width="12" height="12" fill="#A8863A" fill-opacity="0.48" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="50" y="70" width="12" height="12" fill="#A8863A" fill-opacity="0.28" stroke="#D8D0C2"
+              stroke-width=".5" />
+            <rect x="50" y="82" width="12" height="12" fill="#A8863A" fill-opacity="0.08" stroke="#D8D0C2"
+              stroke-width=".5" /><text x="48" y="112" font-family="Archivo,sans-serif" font-weight="600"
+              font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="middle">3D MODEL CELLS</text>
+            <line x1="92" y1="64" x2="120" y2="64" stroke="#A8863A" stroke-width="1.2" />
+            <polygon points="126,64 119,60.5 119,67.5" fill="#141210" /><text x="109.0" y="50"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
+              text-anchor="middle">ONE ROW</text><text x="109.0" y="58" font-family="Archivo,sans-serif"
+              font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210" text-anchor="middle">PER
+              CELL</text><text x="138" y="26" font-family="Archivo,sans-serif" font-weight="600" font-size="6.2"
+              letter-spacing=".4" fill="#5c554a" text-anchor="start">X</text><text x="156" y="26"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
+              text-anchor="start">Y</text><text x="174" y="26" font-family="Archivo,sans-serif" font-weight="600"
+              font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">Z</text><text x="192" y="26"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
+              text-anchor="start">DENSITY</text><text x="240" y="26" font-family="Archivo,sans-serif" font-weight="600"
+              font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">SUSCEPT.</text>
+            <line x1="136" y1="32" x2="286" y2="32" stroke="#141210" stroke-width="1" />
+            <rect x="138" y="38.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="156" y="38.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="174" y="38.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="192" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="240" y="38.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="136" y1="49" x2="286" y2="49" stroke="#A8863A" stroke-width=".7" />
+            <rect x="138" y="55.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="156" y="55.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="174" y="55.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="192" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="240" y="55.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="136" y1="66" x2="286" y2="66" stroke="#A8863A" stroke-width=".7" />
+            <rect x="138" y="72.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="156" y="72.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="174" y="72.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="192" y="72.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="240" y="72.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="136" y1="83" x2="286" y2="83" stroke="#A8863A" stroke-width=".7" />
+            <rect x="138" y="89.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="156" y="89.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="174" y="89.5" width="8" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="192" y="89.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="240" y="89.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
+          </svg>
+          <figcaption>Each cell of the 3D model becomes one row, with its location and its two estimated values, density
+            and magnetic susceptibility.</figcaption>
+        </figure>
+        <p>
+          The job read one NPZ file of model results and laid out each 3D cell as a row, with its x, y, and z
+          location and its two estimated values, density and magnetic susceptibility. Each cell became a row because the
+          values that matter are its location and its two estimated properties. It used smaller 32-bit numbers to save
+          space. The output was a single Parquet file. Because this job read only one file, there was nothing to skip:
+          if that file couldn't be read, there would be no output, so stopping was the right outcome.
+          <br><br>
+        </p>
+
+        <h3>USGS Geologic Map Schema (GeMS)</h3>
+        <figure>
+          <svg class="mv" viewBox="0 0 300 120" role="img"
+            aria-label="A folder of map files listed in a table with path, type, size and modified date">
+            <title>A folder of map files listed in a table with path, type, size and modified date</title>
+            <path d="M12 36H40L46 28H100V100H12Z" fill="none" stroke="#141210" stroke-width="1.2" />
+            <path d="M20 48h16l7 7v27h-23z" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
+            <path d="M36 48v7h7" fill="none" stroke="#141210" stroke-width=".9" />
+            <line x1="24" y1="64" x2="38" y2="64" stroke="#A8863A" stroke-width="1.2" />
+            <line x1="24" y1="70" x2="38" y2="70" stroke="#A8863A" stroke-width="1.2" />
+            <path d="M44 54h16l7 7v27h-23z" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
+            <path d="M60 54v7h7" fill="none" stroke="#141210" stroke-width=".9" />
+            <line x1="48" y1="70" x2="62" y2="70" stroke="#A8863A" stroke-width="1.2" />
+            <line x1="48" y1="76" x2="62" y2="76" stroke="#A8863A" stroke-width="1.2" />
+            <path d="M62 46h16l7 7v27h-23z" fill="#F3EFE7" stroke="#141210" stroke-width=".9" />
+            <path d="M78 46v7h7" fill="none" stroke="#141210" stroke-width=".9" />
+            <line x1="66" y1="62" x2="80" y2="62" stroke="#A8863A" stroke-width="1.2" />
+            <line x1="66" y1="68" x2="80" y2="68" stroke="#A8863A" stroke-width="1.2" />
+            <line x1="108" y1="64" x2="134" y2="64" stroke="#A8863A" stroke-width="1.2" />
+            <polygon points="140,64 133,60.5 133,67.5" fill="#141210" /><text x="124.0" y="57"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.5" letter-spacing=".4" fill="#141210"
+              text-anchor="middle">CATALOG</text><text x="150" y="26" font-family="Archivo,sans-serif" font-weight="600"
+              font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">PATH</text><text x="194" y="26"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
+              text-anchor="start">TYPE</text><text x="222" y="26" font-family="Archivo,sans-serif" font-weight="600"
+              font-size="6.2" letter-spacing=".4" fill="#5c554a" text-anchor="start">SIZE</text><text x="252" y="26"
+              font-family="Archivo,sans-serif" font-weight="600" font-size="6.2" letter-spacing=".4" fill="#5c554a"
+              text-anchor="start">MODIFIED</text>
+            <line x1="148" y1="32" x2="288" y2="32" stroke="#141210" stroke-width="1" />
+            <rect x="150" y="38.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="38.5" width="18" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="222" y="38.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="252" y="38.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="148" y1="49" x2="288" y2="49" stroke="#A8863A" stroke-width=".7" />
+            <rect x="150" y="55.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="55.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="222" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="252" y="55.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="148" y1="66" x2="288" y2="66" stroke="#A8863A" stroke-width=".7" />
+            <rect x="150" y="72.5" width="20" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="72.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="222" y="72.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="252" y="72.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
+            <line x1="148" y1="83" x2="288" y2="83" stroke="#A8863A" stroke-width=".7" />
+            <rect x="150" y="89.5" width="25" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="194" y="89.5" width="18" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="222" y="89.5" width="15" height="4" rx="2" fill="#141210" opacity=".3" />
+            <rect x="252" y="89.5" width="10" height="4" rx="2" fill="#141210" opacity=".3" />
+          </svg>
+          <figcaption>The map files are listed in a table, with their path, type, size and date, without changing their
+            contents.</figcaption>
+        </figure>
+        <p>
+          This job didn't change the contents of the map files. It built an inventory of them, with each file's path,
+          name, type (from its extension), size, last-modified date and bucket. The output was a single Parquet file,
+          which makes it a metadata catalog of the files. Unlike the other formats, these files aren't a single table of
+          values. The shapefiles are groups of files and the geodatabase is a folder of internal files, so converting
+          their contents would have needed mapping tools. Instead, I built the inventory, which made the files easy to
+          find in the same database as the rest of the data. Because this job only listed each file's details and never
+          opened the files, there were no contents that could fail to read, so it didn't need to skip bad files.
+        </p>
+
         <h3 class="sub project">STEP THREE: LOAD</h3>
-        <p>The results go into a PostgreSQL database on AWS RDS, so the Data Visualization team can query the data
-          directly with SQL.</p>
+        <p>
+          All four jobs were connected to the database through a <b>JDBC</b> connection, which is a standard way for
+          programs to reach a relational database. In AWS Glue, a JDBC connection is a saved set of details that a job
+          uses to get to the database: its address, the type of database (here, PostgreSQL), the login details and the
+          network settings. The network settings matter because a database on RDS usually sits inside a
+          private network, and a job can only reach it if that network allows the connection. Attaching the same
+          connection to each job gave all four a route to the same database, so none of them needed its own setup.
+          <br><br>
+          I chose Amazon RDS because it was the simplest way to start with a standard relational database. Other AWS
+          services, such as <b>Amazon Aurora</b> and <b>Amazon Redshift</b>, are aimed at larger-scale performance and
+          heavy analytics, which went beyond what a first database needed. The data from each job is in a
+          <b>PostgreSQL</b> database on RDS, with one table per job and columns that match the Parquet files: the
+          elevation points, the well log catalog, the joint inversion cells and the inventory of geologic map files,
+          which is metadata only. I ran basic queries on the tables to confirm they weren't empty. The database was for
+          the Data Visualization team to build 3D visualizations.
+        </p>
         <h3 class="sub project">"What did you learn?"</h3>
         <p>
           This was my first time having to build infrastructure while accounting for security risks.
@@ -597,7 +604,8 @@
           There are many next steps to take to improve the pipeline. The highest priority improvement would be to
           automate data extraction. I manually imported the files from places like Slack or Dropbox into S3.
           <br><br>
-          The AWS ETL Pipeline was my first time building end-to-end data infrastructure. I have learned more about data
+          The AWS ETL Pipeline was my first time building end-to-end data infrastructure. I have learned more about
+          data
           engineering ever since.
           <br><br>
           There were other file types I had worked with but that weren't in use at the time, and the team could come
@@ -606,12 +614,19 @@
           Adding these three transformations to the pipeline would be a natural next step.
         </p>
       </section>
-      <!-- terms to add:
 
-       -->
       <section class="gloss">
         <div class="label red tag">Glossary</div>
         <dl class="glossary">
+          <div>
+            <dt>Amazon Aurora</dt>
+            <dd>An AWS relational database service built by Amazon that is compatible with PostgreSQL and MySQL. It is
+              designed for higher performance and scale than standard database engines.</dd>
+          </div>
+          <div>
+            <dt>Amazon Redshift</dt>
+            <dd>AWS data warehouse service for running analytical queries on very large datasets.</dd>
+          </div>
           <div>
             <dt>Amazon Relational Database Service (RDS)</dt>
             <dd>An Amazon Web Services product that runs a database in the cloud and takes care of setup, backups and
@@ -629,8 +644,14 @@
           </div>
           <div>
             <dt>AWS Glue</dt>
-            <dd>An Amazon Web Services tool for moving and reshaping data. You write scripts, in this project in Python,
+            <dd>An Amazon Web Services tool for moving and reshaping data. You write scripts, in this project in
+              Python,
               that read files, convert them into another format and save the results.</dd>
+          </div>
+          <div>
+            <dt>AWS Lambda</dt>
+            <dd>An AWS service that runs a piece of code on demand, without you managing a server. It is meant for short
+              tasks.</dd>
           </div>
           <div>
             <dt>borehole</dt>
@@ -638,8 +659,14 @@
               the rock around it.</dd>
           </div>
           <div>
+            <dt>boto3</dt>
+            <dd>The AWS software development kit for Python. It lets a Python script work with AWS services, such as
+              reading files from S3.</dd>
+          </div>
+          <div>
             <dt>Bouguer anomaly</dt>
-            <dd>A gravity measurement that has been corrected for the effects of elevation and the surrounding terrain.
+            <dd>A gravity measurement that has been corrected for the effects of elevation and the surrounding
+              terrain.
               What remains reflects differences in the density of the rock underground.</dd>
           </div>
           <div>
@@ -658,18 +685,35 @@
               Spreadsheet programs and databases can open it.</dd>
           </div>
           <div>
+            <dt>Crawler</dt>
+            <dd>An AWS Glue tool that scans a data store, such as an S3 bucket, and records what it finds, such as file
+              types and layout, so other tools can find and use the data.</dd>
+          </div>
+          <div>
             <dt>digital elevation model (DEM)</dt>
             <dd>A grid of ground elevation values, where each cell holds the height of the land at that location.</dd>
           </div>
           <div>
             <dt>digital twins</dt>
-            <dd>Virtual models of real places or objects, built from real data so they can be studied on a computer. In
+            <dd>Virtual models of real places or objects, built from real data so they can be studied on a computer.
+              In
               this project, a digital twin of the earth's layers beneath the ground.</dd>
           </div>
           <div>
+            <dt>downsampling</dt>
+            <dd>Reducing the amount of data by keeping only some of it, such as one cell in every ten. It makes the data
+              smaller but loses detail.</dd>
+          </div>
+          <div>
             <dt>Esri geodatabase</dt>
-            <dd>A database format from Esri, the company behind ArcGIS, for storing geographic data. A file geodatabase
+            <dd>A database format from Esri, the company behind ArcGIS, for storing geographic data. A file
+              geodatabase
               is a folder of files that together hold map layers and tables.</dd>
+          </div>
+          <div>
+            <dt>ETL jobs</dt>
+            <dd>ETL stands for extract, transform, load. An ETL job is a program that pulls data from a source, changes
+              it into a more useful form and loads it into a destination.</dd>
           </div>
           <div>
             <dt>extensible markup language (XML)</dt>
@@ -681,8 +725,15 @@
             <dd>Geologic Map Schema, the USGS standard format for publishing digital geologic maps.</dd>
           </div>
           <div>
+            <dt>geophysical survey</dt>
+            <dd>A set of measurements of physical properties of the Earth, such as gravity, magnetism or how sound
+              waves
+              travel, taken from the ground, the air or boreholes to learn what lies underground.</dd>
+          </div>
+          <div>
             <dt>GeoJSON</dt>
-            <dd>A version of JSON for geographic features. Each entry describes a point, line or polygon, along with its
+            <dd>A version of JSON for geographic features. Each entry describes a point, line or polygon, along with
+              its
               coordinates and any labels attached to it.</dd>
           </div>
           <div>
@@ -712,8 +763,14 @@
               it often has to be flattened to fit a table.</dd>
           </div>
           <div>
+            <dt>JDBC</dt>
+            <dd>Java Database Connectivity, a standard way for programs to connect to a relational database such as
+              PostgreSQL. In AWS Glue, a JDBC connection stores the details a job needs to reach the database.</dd>
+          </div>
+          <div>
             <dt>joint inversion</dt>
-            <dd>A method that uses two or more kinds of measurements together to estimate what lies underground, instead
+            <dd>A method that uses two or more kinds of measurements together to estimate what lies underground,
+              instead
               of interpreting each one separately.</dd>
           </div>
           <div>
@@ -738,7 +795,8 @@
           </div>
           <div>
             <dt>measurement curve</dt>
-            <dd>A record of one measurement taken along the depth of a well, such as natural radioactivity or electrical
+            <dd>A record of one measurement taken along the depth of a well, such as natural radioactivity or
+              electrical
               resistance.</dd>
           </div>
           <div>
@@ -759,42 +817,73 @@
             <dd>A compressed file that bundles several named NumPy grids of numbers into one file.</dd>
           </div>
           <div>
+            <dt>Parquet</dt>
+            <dd>A file format that stores data by column in compressed form, which makes large tables smaller and faster
+              to query than CSV or JSON.</dd>
+          </div>
+          <div>
+            <dt>PostgreSQL</dt>
+            <dd>A free, open-source relational database system that stores data in tables and is queried with SQL. It is
+              widely used and supports geographic data through add-ons.</dd>
+          </div>
+          <div>
             <dt>raster</dt>
             <dd>A grid of equal-sized cells (pixels) where each cell holds a value. In an elevation raster, each cell
               holds the height of the ground at that spot.</dd>
           </div>
           <div>
-            <dt>seismic data</dt>
-            <dd>Recordings of sound waves sent into the ground and reflected back from rock layers. They show where the
-              layers change and are used to map what lies underground.</dd>
+            <dt>remote sensing</dt>
+            <dd>Measuring the Earth's surface from a distance, usually from aircraft or satellites, without touching
+              the
+              ground. Elevation maps are one example.</dd>
+          </div>
+          <div>
+            <dt>reduced to the pole</dt>
+            <dd>A processing step for magnetic data that adjusts for the tilt of the Earth's magnetic field, so that
+              each magnetic feature appears directly above the rock that causes it.</dd>
+          </div>
+          <div>
+            <dt>seismic</dt>
+            <dd>Relating to waves that travel through the Earth. In a seismic survey, sound waves are sent into the
+              ground and the echoes that return from the rock layers are recorded. They show where the layers change
+              and
+              are used to map what lies underground.</dd>
           </div>
           <div>
             <dt>shapefile</dt>
-            <dd>A format from Esri that stores geographic shapes, such as points, lines and polygons, along with a table
+            <dd>A format from Esri that stores geographic shapes, such as points, lines and polygons, along with a
+              table
               of information about each one. It is a group of files that must be kept together.</dd>
+          </div>
+          <div>
+            <dt>Snappy</dt>
+            <dd>A compression method that makes files smaller and favors speed over the smallest possible size.</dd>
           </div>
           <div>
             <dt>Snowflake</dt>
             <dd>A cloud platform for storing and analyzing large amounts of data using SQL.</dd>
           </div>
           <div>
+            <dt>Spark</dt>
+            <dd>A system for processing very large datasets by spreading the work across many computers. AWS Glue can
+              run jobs on it.</dd>
+          </div>
+          <div>
             <dt>subsurface geology</dt>
-            <dd>The study of what lies underground: the layers of rock and sediment, what they are made of, and how they
+            <dd>The study of what lies underground: the layers of rock and sediment, what they are made of, and how
+              they
               are arranged beneath the surface.</dd>
           </div>
           <div>
-            <dt>traces</dt>
-            <dd>In seismic data, a trace is one recording of echoes at a single location, stored as a series of
-              measurements over time.</dd>
-          </div>
-          <div>
             <dt>USGS</dt>
-            <dd>The United States Geological Survey, a federal science agency that studies the country's land, water and
+            <dd>The United States Geological Survey, a federal science agency that studies the country's land, water
+              and
               geology. It publishes geologic maps and data.</dd>
           </div>
           <div>
             <dt>well</dt>
-            <dd>A hole drilled into the ground, such as to produce oil or gas or to measure the properties of the rock.
+            <dd>A hole drilled into the ground, such as to produce oil or gas or to measure the properties of the
+              rock.
               Well logs are the measurements recorded along it.</dd>
           </div>
         </dl>
