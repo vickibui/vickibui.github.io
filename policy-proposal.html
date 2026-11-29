@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Policy Proposal | Vicki Bui</title>
+  <link rel="icon" type="image/svg+xml" href="images\Planet_Mars-cropped.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/project.css">
+</head>
+<!-- data-root="../" tells main.js to build the menu links from the site's top folder -->
+
+<body data-page="work" data-root="../">
+  <div class="max">
+    <header id="masthead"></header>
+    <main>
+
+      <!-- TOP OF PAGE: back link, then title (left 40%) and images (right 60%). On phones the images drop below the title. -->
+      <section class="proj-top">
+        <a class="label back" href="../work.html">← The Features</a>
+        <div class="hero-split">
+          <div class="hero-text">
+            <div class="label red tag">VOLUNTEER</div> <!-- EDIT: feature number and category -->
+            <h1 class="proj-title">Policy Proposal</h1> <!-- EDIT: project title -->
+            <p>
+              A real submission to a Los Angeles Mayor campaign calling to increase the amount of initiatives and
+              programs from the Mayor’s Office of Community Safety instead of expanding law enforcement. Proposed ideas
+              and sources were adopted into the official policy platform.
+            </p> <!-- EDIT -->
+            <div class="byline label"></div>
+          </div>
+
+          <!-- IMAGES: one <figure class="slide"> per image.
+         ONE image: delete the second <figure>. The count shows 1/1 and the arrows hide.
+         TWO images: keep both. The count shows 1/2 and the arrows appear. -->
+          <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel"
+            aria-label="Project images">
+            <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="../images/work/work-4.jpg"
+                  alt="Person Holding Up Sign That Says &quot;WHO KEEPS US SAFE?! WE KEEP US SAFE!!!&quot;"
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>A person holds up a sign calling for community-led safety. Photo by Kelvin Taylor (@kjtphoto)
+                on Unsplash</figcaption>
+            </figure>
+            <!-- <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="../images/work-3b.jpg" alt="[Describe the second image]"
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>[Caption for the second image.]</figcaption>
+            </figure> -->
+            <div class="slider-bar"><span class="count" aria-live="polite">1/2</span></div>
+          </div>
+      </section>
+
+      <section class="text-half">
+        <p class="note"><em>The section headings on this page are quoted from <a
+              href="https://www.raeforla.com/real-safety/">Rae For LA</a>'s policy
+            platform. The proposal, research and
+            analysis beneath them are my own, and this page is an independent project.</em></p>
+        <p class="drop"></p>
+        <h3 class="sub project">"Real safety means a City that actually takes care of people through care,
+          accountability, and belonging, not fear."</h3>
+        <p></p>
+        <h3 class="sub project">"Deliver transformative change by establishing a permanent Department of Community
+          Safety."</h3>
+        <p>
+        </p>
+        <h3 class="sub project">"A prevention-first approach organized around three pillars."</h3>
+        <p>
+        </p>
+        <h3 class="sub project">"Scale proven initiatives."</h3>
+        <p>
+        </p>
+      </section>
+
+      <section class="gloss">
+        <div class="label red tag">Glossary</div>
+        <dl class="glossary">
+          <div>
+            <dt>(TERM)</dt>
+            <dd>(definition)</dd>
+          </div>
+          <div>
+            <dt>(TERM)</dt>
+            <dd>(definition)</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- FOLIO: the small running line at the foot of a magazine page -->
+      <div class="folio label"><span>Vicki Bui</span><i class="dia" aria-hidden="true"></i><span>The Features</span><i
+          class="dia" aria-hidden="true"></i><span>III</span></div>
+
+      <!-- NEXT / PREVIOUS: EDIT the links and titles -->
+      <nav class="pager label" aria-label="More features">
+        <a href="aws-etl-pipeline.html">← AWS ETL Pipeline</a>
+        <a href="../work.html#f1">EPA Noncompliance &amp; Enforcement →</a>
+      </nav>
+
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <script src="../js/main.js"></script>
+  <script src="../js/slider.js"></script>
+</body>
+
+</html>

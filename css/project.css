@@ -22,6 +22,16 @@ figcaption{margin:10px calc(var(--arrow) + 8px) 0;font-size:14px;line-height:1.5
 .single figcaption{margin-left:0;margin-right:0}
 .slider-bar{grid-area:2/1;text-align:center;margin-top:12px}
 .count{font:500 17px/1 var(--sans);letter-spacing:.04em;color:var(--ink)}
+/* all text */
+.text-half p a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--brass);
+}
+.text-half p a:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
 /* Opening text in two columns, with a boxed fact sheet beside it */
 .lede{display:grid;grid-template-columns:1fr 280px;gap:56px;padding-top:64px;align-items:start}
 .twocol{column-count:2;column-gap:48px;column-rule:1px solid var(--brass)}

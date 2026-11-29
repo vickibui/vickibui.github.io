@@ -71,7 +71,6 @@
           </div>
       </section>
 
-      <!-- OPENING TEXT: two columns with a drop cap, and a fact sheet on the right -->
       <section class="text-half">
         <p class="drop">One and a half years. That's about how long I was building 3D visualizations of
           <b>subsurface</b> <b>geologic</b> data on the Data Visualization team for a research project.
@@ -171,8 +170,8 @@
           Our data arrived from several scattered sources, such as Slack and Dropbox. Most of the files were shared in
           Slack, so I collected them and uploaded them by hand. I put the files into a single <b>Amazon S3</b> bucket so
           the data would be easy to find in one place, and so the rest of the pipeline could read from it. I chose S3
-          because the <a href="https://docs.unidata.ucar.edu/netcdf-c/4.9.3-rc1/md_cloud.html"
-            style="text-decoration:underline">NetCDF library's support for cloud storage was limited to S3</a>, and
+          because the <a href="https://docs.unidata.ucar.edu/netcdf-c/4.9.3-rc1/md_cloud.html">NetCDF library's support
+            for cloud storage was limited to S3</a>, and
           because it stores files of any format as they arrive, which suited the mix of scientific formats we received.
           Keeping the raw files in S3 and loading only the processed output into the database meant the originals stayed
           untouched, so a job could be fixed and re-run without collecting anything again. The bucket also had
@@ -211,7 +210,6 @@
           <br><br>
         </p>
 
-        <!-- THE FOUR JOBS: copy one <article class="job"> to add another. Each has a mini visual (the <svg>). -->
         <h3>Elevation (GeoTIFF)</h3>
         <figure>
           <svg class="mv" viewBox="0 0 300 120" role="img"
@@ -595,7 +593,6 @@
         </p>
         <h3 class="sub project">"What did you learn?"</h3>
         <p>
-        <p>
           <b>Working with AWS for the first time.</b> This was my first time using AWS. I learned the main services
           involved in a data pipeline, Amazon S3, AWS Glue and Amazon RDS, and how they connect to
           one another.
@@ -637,7 +634,6 @@
           each job ran or what the security fix involved. Writing down decisions, run times, fixes, and lessons as I
           work
           would have made this article much easier to write.
-        </p>
         </p>
         <h3 class="sub project">"What would you improve?"</h3>
         <p>
@@ -950,7 +946,7 @@
       <!-- NEXT / PREVIOUS: EDIT the links and titles -->
       <nav class="pager label" aria-label="More features">
         <a href="../work.html#f2">← Organization Impact Dashboard</a>
-        <a href="../work.html#f1">EPA Noncompliance &amp; Enforcement →</a>
+        <a href="policy-proposal.html">Policy Proposal →</a>
       </nav>
 
     </main>
