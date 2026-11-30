@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Organization Impact Data Ingestion & Dashboard | Vicki Bui</title>
+  <link rel="icon" type="image/svg+xml" href="images\Planet_Mars-cropped.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/project.css">
+</head>
+<!-- data-root="../" tells main.js to build the menu links from the site's top folder -->
+
+<body data-page="work" data-root="../">
+  <div class="max">
+    <header id="masthead"></header>
+    <main>
+
+      <!-- TOP OF PAGE: back link, then title (left 40%) and images (right 60%). On phones the images drop below the title. -->
+      <section class="proj-top">
+        <a class="label back" href="../work.html">← Selected Works</a>
+        <div class="hero-split">
+          <div class="hero-text">
+            <div class="label red tag">PROFESSIONAL</div> <!-- EDIT: feature number and category -->
+            <h1 class="proj-title">Organization Impact Data Ingestion & Dashboard</h1> <!-- EDIT: project title -->
+            <p>
+              Survey data from three sources is ingested, cleaned, transformed, and validated. The surveys collect
+              self-reported information from website users about the banks and credit unions they switched to because of
+              the website. The results feed an interactive dashboard that shows the organization's impact on consumers
+              and financial institutions, along with the estimated CO2e emissions avoided.
+            </p>
+            <div class="byline label"></div>
+          </div>
+
+          <!-- IMAGES: one <figure class="slide"> per image.
+         ONE image: delete the second <figure>. The count shows 1/1 and the arrows hide.
+         TWO images: keep both. The count shows 1/2 and the arrows appear. -->
+          <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel"
+            aria-label="Project images">
+            <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="../images/work/work-2.jpg" alt="A jar of coins with a plant growing from it."
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>A jar of coins with a plant growing from it. Photo by <a
+                  href="https://unsplash.com/@towfiqu999999?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Towfiqu
+                  barbhuiya</a> on <a
+                  href="https://unsplash.com/photos/a-glass-jar-filled-with-coins-and-a-plant-joqWSI9u_XM?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+              </figcaption>
+            </figure>
+            <!-- <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="../images/work-3b.jpg" alt="[Describe the second image]"
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>[Caption for the second image.]</figcaption>
+            </figure> -->
+            <div class="slider-bar"><span class="count" aria-live="polite">1/2</span></div>
+          </div>
+      </section>
+
+      <section class="text-half">
+        <p class="drop">Many of us think about where we spend our money. Fewer of us think about where our banks spend
+          it, including which causes and industries they fund. In 2026, I was looking for a bank to open a Roth IRA. I
+          knew that some banks avoid funding companies tied to private prisons or fossil fuels, and I wanted to bank
+          with one of them. That search led me to <a href="https://bank.green/">Bank.Green</a>, a nonprofit that helps
+          consumers find out which banks fund fossil fuels. Months later, I joined its Impact Team as a Data Scientist,
+          where I worked on measuring the impact of that work, from the survey data to the dashboard described below.
+        </p>
+        <h3 class="sub project">DATA INGESTION</h3>
+        <p>
+          More text here.
+        </p>
+        <h3 class="sub project">DASHBOARD</h3>
+        <p>
+          More text here.
+        </p>
+      </section>
+
+      <section class="notes">
+        <div class="label red tag">Notes</div>
+        <dl class="glossary">
+          <div>
+            <dd>1. Description here.
+            </dd>
+            <dd class="indent">
+              Citation here.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="gloss">
+        <div class="label red tag">Glossary</div>
+        <dl class="glossary">
+          <div>
+            <dt>TERM</dt>
+            <dd>DEFINITION</dd>
+          </div>
+          <div>
+            <dt>TERM</dt>
+            <dd>DEFINITION</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="folio label"><span>Vicki Bui</span><i class="dia" aria-hidden="true"></i><span>Selected Works</span><i
+          class="dia" aria-hidden="true"></i><span>III</span></div>
+
+      <nav class="pager label" aria-label="More features">
+        <a href="../work.html#f1">← EPA Noncompliance &amp; Enforcement</a>
+        <a href="aws-etl-pipeline.html">AWS ETL Pipeline →</a>
+      </nav>
+
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <script src="../js/main.js"></script>
+  <script src="../js/slider.js"></script>
+</body>
+
+</html>

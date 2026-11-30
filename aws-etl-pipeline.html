@@ -10,31 +10,26 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/project.css">
 </head>
-<!-- data-root="../" tells main.js to build the menu links from the site's top folder -->
 
 <body data-page="work" data-root="../">
   <div class="max">
     <header id="masthead"></header>
     <main>
 
-      <!-- TOP OF PAGE: back link, then title (left 40%) and images (right 60%). On phones the images drop below the title. -->
       <section class="proj-top">
         <a class="label back" href="../work.html">← Selected Works</a>
         <div class="hero-split">
           <div class="hero-text">
-            <div class="label red tag">PROFESSIONAL</div> <!-- EDIT: feature number and category -->
-            <h1 class="proj-title">AWS ETL Pipeline</h1> <!-- EDIT: project title -->
+            <div class="label red tag">PROFESSIONAL</div>
+            <h1 class="proj-title">AWS ETL Pipeline</h1>
             <p>
               A pipeline that collects subsurface geologic data from Slack, Dropbox and other sources,
               stores it in Amazon S3, and uses Python scripts in AWS Glue to convert different formats into Parquet.
               The results load into a PostgreSQL database on Amazon RDS, so the Data Visualization team can query
-              everything with SQL from one place.</p> <!-- EDIT -->
+              everything with SQL from one place.</p>
             <div class="byline label"></div>
           </div>
 
-          <!-- IMAGES: one <figure class="slide"> per image.
-         ONE image: delete the second <figure>. The count shows 1/1 and the arrows hide.
-         TWO images: keep both. The count shows 1/2 and the arrows appear. -->
           <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel"
             aria-label="Project images">
             <figure class="slide">
@@ -52,21 +47,6 @@
               </div>
               <figcaption>Database architecture diagram.</figcaption>
             </figure>
-            <!-- <figure class="slide">
-              <div class="stage">
-                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
-                    viewBox="0 0 14 26" aria-hidden="true">
-                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
-                  </svg></button>
-                <img src="../images/work-3b.jpg" alt="[Describe the second image]"
-                  onerror="this.parentNode.classList.add('missing');this.remove()">
-                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
-                    viewBox="0 0 14 26" aria-hidden="true">
-                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
-                  </svg></button>
-              </div>
-              <figcaption>[Caption for the second image.]</figcaption>
-            </figure> -->
             <div class="slider-bar"><span class="count" aria-live="polite">1/2</span></div>
           </div>
       </section>
@@ -945,11 +925,9 @@
         </dl>
       </section>
 
-      <!-- FOLIO: the small running line at the foot of a magazine page -->
       <div class="folio label"><span>Vicki Bui</span><i class="dia" aria-hidden="true"></i><span>Selected Works</span><i
           class="dia" aria-hidden="true"></i><span>III</span></div>
 
-      <!-- NEXT / PREVIOUS: EDIT the links and titles -->
       <nav class="pager label" aria-label="More features">
         <a href="../work.html#f2">← Organization Impact Dashboard</a>
         <a href="policy-proposal.html">Policy Proposal →</a>
