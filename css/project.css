@@ -33,11 +33,7 @@ figcaption{margin:10px calc(var(--arrow) + 8px) 0;font-size:14px;line-height:1.5
   color: var(--red);
   border-color: var(--red);
 }
-.notes { min-width: 0; }
-.notes a,
-.notes li {
-  overflow-wrap: anywhere;
-}
+.notes {min-width: 0; overflow-wrap: anywhere;}
 /* Opening text in two columns, with a boxed fact sheet beside it */
 .lede{display:grid;grid-template-columns:1fr 280px;gap:56px;padding-top:64px;align-items:start}
 .twocol{column-count:2;column-gap:48px;column-rule:1px solid var(--brass)}
