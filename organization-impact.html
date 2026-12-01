@@ -5,25 +5,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
-  <title>Organization Impact Data Ingestion & Dashboard | Vicki Bui</title>
+  <title>Organization Impact Data Pipeline & Dashboard | Vicki Bui</title>
   <link rel="icon" type="image/svg+xml" href="images\Planet_Mars-cropped.svg">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/project.css">
 </head>
-<!-- data-root="../" tells main.js to build the menu links from the site's top folder -->
 
 <body data-page="work" data-root="../">
   <div class="max">
     <header id="masthead"></header>
     <main>
 
-      <!-- TOP OF PAGE: back link, then title (left 40%) and images (right 60%). On phones the images drop below the title. -->
       <section class="proj-top">
         <a class="label back" href="../work.html">← Selected Works</a>
         <div class="hero-split">
           <div class="hero-text">
-            <div class="label red tag">PROFESSIONAL</div> <!-- EDIT: feature number and category -->
-            <h1 class="proj-title">Organization Impact Data Ingestion & Dashboard</h1> <!-- EDIT: project title -->
+            <div class="label red tag">PROFESSIONAL</div>
+            <h1 class="proj-title">Organization Impact Data Pipeline & Dashboard</h1>
             <p>
               Survey data from three sources is ingested, cleaned, transformed, and validated. The surveys collect
               self-reported information from website users about the banks and credit unions they switched to because of
@@ -83,6 +81,70 @@
           with one of them. That search led me to a nonprofit that helps consumers find out which banks fund fossil
           fuels. Months later, I joined its Impact Team as a Data Scientist, where I worked on measuring the impact of
           that work, from the survey data to the dashboard described below.
+        </p>
+        <h3 class="sub project">DATA TRANSFORMATION</h3>
+        <p>
+          Our website exists to move people away from banks that fund fossil fuels and toward banks that either avoid
+          fossil fuel financing or invest in clean energy, which we call Green Banks. The data for this project came
+          from the site's Switch Survey, an optional questionnaire where users tell us which Green Bank they chose and
+          which fossil fuel-funding bank they left. I was tasked with cleaning the older responses, which span 2022 to
+          2024 and were far messier than the data we collect now. Using the Python Pandas library, I wrote cleaning rules for
+          each field. Because the dataset was small enough, I then went through it by hand, column by column, to check
+          the cleaned values against the original responses.
+          <br><br>
+          The amount moved was the messiest field because respondents typed it in as free text. Answers ranged from "4k"
+          to "five or six thousand" to "$500 monthly," and some included unrelated numbers such as "4 years." I
+          converted number words to digits, standardized every way of writing thousands, stripped currency symbols and
+          garbled characters, and removed irrelevant numbers. For ranges and vague amounts like "five or six thousand,"
+          I used the lower bound so that the totals would not be overstated. A bare number such as the 5 in "between 5
+          and 6000" was read as 5,000, since that was the more plausible meaning. Monthly deposits were multiplied by 12
+          to get an annual figure, and when a respondent listed more than one amount, I added them together. I dropped
+          amounts of 1,000,000 or more after reviewing them by hand and finding they were not genuine answers. Each
+          local amount was then converted to USD using the exchange rate on the day of submission.
+          <br><br>
+        <figure class="data-fig">
+          <div class="data-fig-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Raw answer</th>
+                  <th scope="col">Cleaned value (annual, USD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>4k</td>
+                  <td>4,000</td>
+                </tr>
+                <tr>
+                  <td>$500 monthly</td>
+                  <td>6,000</td>
+                </tr>
+                <tr>
+                  <td>five or six thousand</td>
+                  <td>5,000</td>
+                </tr>
+                <tr>
+                  <td>between 5 and 6000</td>
+                  <td>5,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Examples of raw survey answers and their cleaned values, converted to annual USD.</figcaption>
+        </figure>
+        The other fields needed their own fixes. Some respondents left the switch status blank but described what they
+        had done in a comment box, so I used keyword rules to infer whether they had transferred or closed an account.
+        I also recovered bank names and amounts that had been entered in the wrong column. Currency had been collected
+        as seven separate columns, which I merged into one. Currency gave me a country for most responses, but the
+        euro is shared by many countries, so for European banks I assigned a country only when both reported banks
+        came from the same one. Many respondents named several banks in one cell, so I kept the largest, ranked by a
+        rough sense of size that blended total assets, customer count, and name recognition. I then checked every bank
+        against the site's list of rated banks and dropped any that were unrated or listed in the wrong column. Rows
+        that were entirely unusable after these steps were dropped: 274 of the 1,200, so I kept about 77% of the data.
+        Finally, I reordered the columns to match the dataset from our existing Python pipeline and applied its data
+        quality score, which measures how much of each response is usable. A response scores 100 when it has both a
+        valid switch state and a valid amount moved.
         </p>
         <h3 class="sub project">DATA INGESTION</h3>
         <p>

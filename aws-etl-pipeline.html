@@ -60,7 +60,7 @@
           Every time the data for a layer changed, I had to refactor the code by hand, which was the biggest bottleneck
           between receiving data and building the visualizations. Most layers faced 3-5 dataset adjustments, and some
           contained 70+ individual files. Some datasets covered a different <b>area of interest (AOI)</b>, the
-          geographic region the data describes. As the different AOI's added up, it became hard to keep track of which
+          geographic region the data describes. As the different AOIs added up, it became hard to keep track of which
           areas we were working with or what data was available for the specific region. On average, each dataset took
           about 3 hours to prepare. The files also arrived through informal channels like Slack and Dropbox.
           <br><br>
@@ -110,8 +110,8 @@
           plus descriptions of them in one file. Our seismic data came in this format.
           <br><br>
           <b>GeoTIFF (.tif).</b> An image file that also records where on Earth it sits. It is a <b>raster</b>, a grid
-          of cells, and each cell holds a value. Our elevation data for the Laramie, Wyoming acreage was a set of more
-          than 70 GeoTIFFs, where each cell held the ground elevation at that spot, known as <b>digital elevation model
+          of cells, and each cell holds a value. Our elevation data for an area in Wyoming was a set of more than 70
+          GeoTIFFs, where each cell held the ground elevation at that spot, known as <b>digital elevation model
             (DEM)</b> data. The gravity and magnetic folders held a form called Cloud Optimized GeoTIFF, built so
           programs
           can read just part of the file.
@@ -162,10 +162,8 @@
           files. Most of those files are parts of shapefiles: the oil and gas wells folder alone held about 250 well
           shapefiles, each made up of around 24 files. The folders were organized in two ways: by AOI, such as Colorado,
           Wyoming, or Texas, and by Earth layer, such as joint inversion or well logs. The largest was the GeoTIFF
-          folder
-          for the Laramie acreage elevation data, which held more than 70 individual files and about 23 GB, more than
-          half
-          of the total.
+          folder for the Wyoming elevation data, which held more than 70 individual files and about 23 GB, more than
+          half of the total.
         </p>
         <h3 class="sub project">STEP TWO: TRANSFORM</h3>
         <p>
@@ -174,7 +172,8 @@
           longer and larger jobs than Lambda, which suited our large files.
           <br><br>
           I began by running an AWS Glue <b>Crawler</b> over the bucket, which scans files and records what it finds,
-          and I ran it again by hand whenever new data was added, only scanned the new files. It recognized only CSV
+          and I ran it again by hand whenever new data was added, and it only scanned the new files. It recognized only
+          CSV
           and JSON files and labeled the rest as unknown, so it didn't help with most of our scientific formats. The
           transformation itself was four AWS Glue <b>ETL jobs</b>, one per kind of data, which I triggered manually.
           They ran for anywhere from a few minutes to under an hour each. Each job was a Python script,
@@ -255,8 +254,8 @@
           </figcaption>
         </figure>
         <p>
-          The job found the Laramie elevation files by paging through the bucket,
-          skipping hidden files that Mac computers add to zip archives. For each file, it read the elevation values,
+          The job found the elevation files by paging through the bucket, skipping hidden files that Mac computers add
+          to zip archives. For each file, it read the elevation values,
           removed cells marked as having no data (the value -999999), and converted each remaining cell's row and
           column into longitude and latitude. It also kept only every tenth cell in each direction, a step called
           <b>downsampling</b>. The original cells were roughly 1 meter wide, so this made them roughly 10 meters
@@ -581,14 +580,13 @@
           documentation and tutorials. Reading documentation carefully turned out to be a skill in itself, and it also
           shaped decisions, such as choosing S3 because the NetCDF library's cloud support was limited to it.
           <br><br>
-          <b>Security takes more than following the steps.</b> I followed the documentation and video tutorials, but
-          part of my setup still had a security gap that our AWS developer had to fix. It showed me that completing the
-          steps isn't the same as understanding the settings behind them. Access to each AWS service was also granted
-          person by person, which taught me how access is controlled in a shared project.
+          <b>Security takes more than following the steps.</b> I followed the documentation and video tutorials, but I
+          learned that completing the steps isn't the same as understanding the settings behind them, and I was glad to
+          have our AWS developer checking my setup. Access to each AWS service was also granted person by person, which
+          taught me how access is controlled in a shared project.
           <br><br>
-          <b>Working with people who know the platform.</b> Our AWS developer recommended Glue, fixed the security issue
-          and managed access, and a colleague on another team produced the Colorado well log tables. Asking questions
-          and taking recommendations from people with more experience saved time and prevented mistakes.
+          <b>Working with people who know the platform.</b> Our AWS developer recommended Glue, helped with security and
+          managed access, and a colleague on another team produced the Colorado well log tables.
           <br><br>
           <b>Building a data pipeline.</b> Before this, my data engineering experience was limited to querying with SQL.
           This was my first time building the other parts of a pipeline: collecting raw files, transforming them and
@@ -611,9 +609,7 @@
           missing data. Neither choice is simply right or wrong, and each one trades something for something else.
           <br><br>
           <b>Keep notes as you go.</b> Months later, I couldn't remember exactly why we chose Glue over Lambda, how long
-          each job ran or what the security fix involved. Writing down decisions, run times, fixes, and lessons as I
-          work
-          would have made this article much easier to write.
+          each job ran or what the security setup involved.
         </p>
         <h3 class="sub project">"What would you improve?"</h3>
         <p>
@@ -624,11 +620,12 @@
           would schedule the jobs to run on their own, or start them when new files arrive. That would remove the
           slowest and most error-prone part of the work.
           <br><br>
-          <b>Organize the files.</b> The bucket held about 8,700 files, and many of them were hard to work with:
-          irrelevant files, output images mixed in with data, some files that weren't in any folder, and folders named
-          with random letters and numbers. I would agree on a consistent naming convention and folder structure from the
-          start, such as one organized by area of interest, layer and file type, keep raw and processed files apart,
-          remove what isn't needed and add a short <b>README</b> describing what each folder holds.
+          <b>Organize the files.</b> TThe bucket grew to about 8,700 files without a set structure, which made some of
+          them hard to find and use: output images ended up alongside data files, a few files sat outside any folder,
+          and some folders had names that didn't describe their contents. I would agree on a consistent naming
+          convention and folder structure from the start, such as one organized by area of interest, layer and file
+          type, keep raw and processed files apart, remove what isn't needed and add a short <b>README</b> describing what each
+          folder holds.
           <br><br>
           <b>Fix the limitations in the jobs.</b> Several of the jobs could be stronger. The elevation job stops if one
           tile can't be read, so I would give it the same skip-and-log handling as the well log job, and report how many
