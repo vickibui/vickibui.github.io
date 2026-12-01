@@ -124,7 +124,10 @@ h2,.h{font:400 clamp(32px,4.2vw,52px)/1.05 var(--serif);margin:0}
     #contact{scroll-margin-top: 40px;}
     .text-half{width:100%;margin:0 auto}
     .featured-hero { gap: 8px; }
-    .foot .dia{display:none}}
+    .foot .dia{display:none}
+    /* About Page */
+    .pull{text-align:center}
+    .p{max-width:100%;color:#3a342b;margin:14px 0 0}}
 @media(max-width:700px){
     .top span:last-child{display:inline}.menu-btn{display:block}
     .dark.feature-block,.dark.feature-block.reverse{grid-template-columns:minmax(0,1fr)}
