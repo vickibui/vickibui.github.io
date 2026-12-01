@@ -12,7 +12,7 @@ const page=document.body.dataset.page;
 const ROOT=document.body.dataset.root||"";
 function fan(w){const h=w/2,r=h-2;let l="";for(let a=0;a<=180;a+=20){const t=a*Math.PI/180;l+=`<line x1="${w/2}" y1="${h}" x2="${(w/2+r*Math.cos(t)).toFixed(1)}" y2="${(h-r*Math.sin(t)).toFixed(1)}"/>`}
 return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" fill="none" stroke="#A8863A" stroke-width="1.5">${l}<path d="M2 ${h}A${r} ${r} 0 0 1 ${w-2} ${h}"/></svg>`}
-document.getElementById("masthead").innerHTML=`<div class="top label"><span class="fan">${fan(34)}Year 2026, No. 727</span><span>Data Scientist</span></div>
+document.getElementById("masthead").innerHTML=`<div class="top label"><span class="fan">${fan(34)}</span><span>Year 2026, No. 727</span><span>Data Scientist</span></div>
 <a class="name" href="index.html">Vicki Bui</a>
 <button class="menu-btn label" aria-expanded="false" aria-controls="menu">Menu</button>
 <div class="dr"></div><nav id="menu" aria-label="Main"><ul>${NAV.map(([n,h])=>`<li><a href="${h}"${page===n.toLowerCase()?' aria-current="page"':""}>${n}</a></li>`).join("")}</ul></nav><div class="dr"></div>`;
