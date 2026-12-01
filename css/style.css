@@ -129,6 +129,7 @@ h2,.h{font:400 clamp(32px,4.2vw,52px)/1.05 var(--serif);margin:0}
     .top {display: flex;justify-content: space-between;align-items: center;gap: 12px;}
     .top span:last-child {display: inline;text-align: right;white-space: nowrap;}
     .top .fan { min-width: 0; }
+    .menu-btn{display:block}
     .dark.feature-block,.dark.feature-block.reverse{grid-template-columns:minmax(0,1fr)}
     .feature-media{min-height:0;aspect-ratio:3/2}
     .dark.feature-block .home-text{padding:28px 24px}
