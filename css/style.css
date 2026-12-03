@@ -2,7 +2,7 @@
 @font-face{font-family:"Libre Caslon";src:url(../fonts/LibreCaslonText-Regular.ttf) format("ttf");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Libre Caslon";src:url(../fonts/LibreCaslonText-Italic.ttf) format("ttf");font-weight:400 700;font-style:italic;font-display:swap}
 @font-face{font-family:Archivo;src:url(../fonts/Archivo-VariableFont_wdth,wght.ttf) format("truetype");font-weight:400 600;font-style:normal;font-display:swap}
-:root{--taupe:#edebe7;--darkgrey:#312c26;--ink:#141210;--brass:#A8863A;--red:#B3202A;--mute:#5c554a;--ph:#D8D0C2;
+:root{--taupe:#efebe8;--darkgrey:#312c26;--ink:#141210;--brass:#A8863A;--red:#B3202A;--mute:#5c554a;--ph:#D8D0C2;
 --serif:"Libre Caslon",serif;--sans:Archivo,sans-serif;--v:Vanity,Archivo,sans-serif;--pad:clamp(20px,4.4vw,56px);
 --cut:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
 --cut2:polygon(0 0,calc(100% - 10.6px) 0,100% 10.6px,100% 100%,10.6px 100%,0 calc(100% - 10.6px));
