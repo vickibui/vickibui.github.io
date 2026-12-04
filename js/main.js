@@ -25,7 +25,7 @@ const list=document.getElementById("list");
 if(list){
  const roman=n=>["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"][n]||n;
  const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
- const sel={category:new Set(),skills:new Set(),tools:new Set()};
+ const sel={topic:new Set(),skills:new Set(),tools:new Set()};
  const panel=document.getElementById("panel"),fb=document.querySelectorAll("[data-filter]");
  panel.querySelector(".cols").innerHTML=Object.entries(GROUPS).map(([k,v])=>`<div><div class="label red tag">${k}</div>${v.map(x=>`<label><input type="checkbox" data-k="${k}" value="${x}">${x}</label>`).join("")}</div>`).join("");
  fb.forEach(b=>b.onclick=()=>{const o=panel.classList.toggle("open");fb.forEach(x=>{x.classList.toggle("on",o);x.setAttribute("aria-expanded",o)})});
@@ -66,3 +66,9 @@ document.querySelectorAll("[data-slider]").forEach(sl=>{
   sl.addEventListener("keydown",e=>{if(n<2)return;if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
   show(0);
 });
+
+// END OF BODY FAN
+(function () {
+  var endFanEl = document.getElementById("endfan");
+  if (endFanEl) endFanEl.innerHTML = fan(72);
+})();

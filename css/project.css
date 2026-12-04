@@ -64,10 +64,34 @@ h3.sub{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);margin:28px 0 12px}
 .glossary div{break-inside:avoid;margin:0 0 22px}
 .glossary dt{font:400 22px/1.2 var(--serif)}
 .glossary dd{margin:4px 0 0;color:#3a342b;font-size:15px}
-/* Closing text, folio and pager */
+/* Closing text and pager */
 .closing{padding-top:72px}
-.folio{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:72px var(--pad) 0;padding-top:14px;border-top:1px solid var(--brass);color:var(--mute)}
 .pager{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:20px var(--pad) 0;padding:22px 0;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass)}
+
+/* Folio */
+.folio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 72px var(--pad) 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--brass);
+  color: var(--mute);
+}
+.folio > span:first-child { grid-column: 1; justify-self: start; }
+.folio > span:last-child  { grid-column: 3; justify-self: end; }
+
+/* the title and diamonds leave the grid flow but center on the same row as the other text */
+.folio > span:nth-of-type(2),
+.folio .dia { position: absolute; grid-row: 1; grid-column: 1 / -1; align-self: center; }
+.folio > span:nth-of-type(2) { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.folio .dia { margin: 0; transform: translateX(-50%); }
+.folio .dia:nth-of-type(1) { left: 25%; }
+.folio .dia:nth-of-type(2) { left: 75%; }
+
+/* Mobile Version */
 @media(max-width:860px){
 .hero-split,.lede,.jobs{grid-template-columns:minmax(0,1fr)}
 .hero-split{gap:32px}.lede{gap:32px;padding-top:40px}.twocol{column-count:1;column-rule:0}
@@ -82,10 +106,10 @@ h3.sub{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);margin:28px 0 12px}
 
 /* Organization Impact Data Pipeline & Dashboard */
 .data-table {
-  font: 400 18px/1.5 var(--serif);   /* was 15px */
+  font: 400 18px/1.5 var(--serif);
   table-layout: fixed;
 }
-.data-table th { font-size: 14px; }  /* was 12px */
+.data-table th { font-size: 14px; }
 .data-table th:first-child,
 .data-table td:first-child { width: 55%; }
 .data-fig { margin: 0 0 28px; }
@@ -115,11 +139,8 @@ h3.sub{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);margin:28px 0 12px}
 /* AWS ETL Pipeline */
 .text-half figure {margin: 0 0 28px;}
 .mv{display:block;width:100%;height:auto;margin:0 auto 10px;background: #ffffff}
-/* paint SVG text with currentColor so selection can recolor it */
 .mv text { fill: currentColor; color: #141210; }
-.mv text[fill="#5c554a"] { color: #5c554a; }  /* the LON / LAT / ELEV. / TILE labels */
-
-/* match the site-wide selection style */
+.mv text[fill="#5c554a"] { color: #5c554a; }
 .mv text::selection {
   color: var(--taupe);
   fill: var(--taupe);
