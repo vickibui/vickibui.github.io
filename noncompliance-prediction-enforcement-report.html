@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Noncompliance Prediction & Enforcement Report | Vicki Bui</title>
+  <link rel="icon" type="image/svg+xml" href="images\Planet_Mars-cropped.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/project.css">
+</head>
+
+<body data-page="work" data-root="../">
+  <div class="max">
+    <header id="masthead"></header>
+    <main>
+
+      <section class="proj-top">
+        <a class="label back" href="../work.html">← The Collection</a>
+        <div class="hero-split">
+          <div class="hero-text">
+            <div class="label red tag">PERSONAL</div>
+            <h1 class="proj-title">Noncompliance Prediction & Enforcement Report</h1>
+            <p>
+              A machine learning model predicts EPA noncompliance. Statistical and criminological
+              analysis assesses offense, risk, and punishment fairness. A policy report and memo recommend
+              further action.
+            </p>
+            <div class="byline label"></div>
+          </div>
+
+          <!-- IMAGES: one <figure class="slide"> per image.
+         ONE image: delete the second <figure>. The count shows 1/1 and the arrows hide.
+         TWO images: keep both. The count shows 1/2 and the arrows appear. -->
+          <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel"
+            aria-label="Project images">
+            <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="../images/work/work-1.jpg" alt="Caption here."
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>Choropleth map of the United States measuring the percentage of facilities with violations per
+                state.
+              </figcaption>
+            </figure>
+            <!-- <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="../images/work-3b.jpg" alt="[Describe the second image]"
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>[Caption for the second image.]</figcaption>
+            </figure> -->
+            <div class="slider-bar"><span class="count" aria-live="polite">1/2</span></div>
+          </div>
+      </section>
+
+      <section class="text-half">
+        <p class="drop">
+          I wanted one technical project that could hold everything I care about. Not three side projects, but a single
+          piece of work that needed machine learning, mattered for sustainability, and asked the questions criminology
+          and policy ask about who gets watched and who gets punished. I also wanted to learn which of those pulls
+          hardest once the work is real and no longer hypothetical.
+          <br><br>
+          EPA's Enforcement and Compliance History Online (ECHO) turned out to be that project. It records the permits,
+          inspections, violations and penalties of facilities regulated under the Clean Air Act, the Clean Water Act and
+          the hazardous waste law RCRA. Corporate environmental violations are an odd kind of offense: the offender is a
+          facility, the victims are communities and ecosystems, and enforcement mostly arrives after the damage is done.
+          The data is public and tabular, which meant I could get to modeling quickly and spend my time on the
+          questions.
+          <br><br>
+          The project runs in two phases. Phase 1 is technical: I build a pipeline from the raw ECHO files, engineer
+          features, and train a machine learning model that predicts which facilities are likely to violate in the
+          coming year. That phase is judged on prediction. Phase 2 turns from the offenders to the enforcers. Taking
+          the facilities that did violate, I use statistics, criminology, and policy to ask whether penalties follow the
+          severity of the offense, or the size of the facility, the state, and the demographics of the surrounding
+          community. It is the question sentencing researchers ask of courts, applied to regulators, and it is judged on
+          explanation.
+        </p>
+        <h3 class="sub project">DOMAIN KNOWLEDGE</h3>
+        <p>
+          Before touching the data I needed to know who was doing the regulating, and under which laws. The EPA is the
+          federal agency charged with protecting health and the environment. It was established by the Nixon
+          administration with congressional approval, and it administers a stack of statutes. Three of them matter here,
+          and each one comes with its own regulated universe:
+          <br><br>
+          <b>Clean Air Act (CAA).</b> The comprehensive federal law that regulates air emissions from stationary and
+          mobile
+          sources. This project covers stationary sources such as factories and plants. The CAA sorts violations into
+          two types: high priority violations (HPVs), which meet the criteria in EPA's Enforcement Response to High
+          Priority Violations Policy, and federally reportable violations (FRVs), which state, local and tribal agencies
+          are required to report to EPA.
+          <br><br>
+          <b>Clean Water Act (CWA).</b> It regulates the discharge of pollutants to surface waters. Its permit system,
+          the
+          National Pollutant Discharge Elimination System (NPDES), was created in 1972 to regulate point sources that
+          discharge pollutants into waters of the United States. A permit is typically a license to discharge a
+          specified amount of a pollutant under certain conditions. Facilities report their own monitoring results, so a
+          water violation can mean exceeding a limit or failing to report at all.
+          <br><br>
+          <b>Resource Conservation and Recovery Act (RCRA).</b> Passed in 1976 to set up a framework for managing
+          hazardous
+          waste, it governs waste from "cradle to grave," including generation, transportation, treatment, storage and
+          disposal. The regulated parties are generators, transporters, and treatment, storage and disposal facilities.
+          <br><br>
+          One detail shaped the rest of the project: these are federal laws, but states do much of the work. EPA
+          authorizes state, tribal and territorial governments to carry out many of the permitting, administrative and
+          enforcement parts of the NPDES program, and keeps oversight. RCRA works the same way: EPA can authorize states
+          to take primary responsibility, but keeps its federal enforcement authority. So the data reflects dozens of
+          agencies with different habits, which matters for the fairness question in Phase 2.
+          <br><br>
+          It also matters for the label. Water violations come mostly from self-reported monitoring, while air and
+          hazardous waste violations come mostly from inspections. A facility with no recorded violation may be clean,
+          or it may simply never have been looked at. Criminology calls this the "dark figure" of crime, and it follows
+          this project throughout.
+        </p>
+        <h3 class="sub project">UNDERSTAND THE DATA</h3>
+        <p>
+          I assumed the ECHO Exporter would be enough. It wasn't. The Exporter has one row per facility and is a
+          snapshot of where each one stands now, which makes it excellent for who and poor for when. To predict
+          violations in a specific window I needed dated, event-level records from each program, which is why the
+          project draws on four downloads instead of one. Each program also has its own ID system, so the Exporter's
+          registry ID became the bridge between them. Here is what went wrong, dataset by dataset.
+          <br><br>
+          <b>ECHO Exporter.</b> It carries the registry ID plus a column of IDs for each program a facility belongs to
+          (NPDES_IDS, RCRA_IDS, and so on), and a single cell can hold several IDs, so they have to be split into
+          separate rows before joining. County FIPS codes arrived without their leading zeros, so California and the
+          other states with codes below 10 vanished from my first map until I padded them back to five characters.
+          <br><br>
+          <b>ICIS-Air.</b> The violation history table holds two kinds of records, HPVs and FRVs, each with its own date
+          column, and they don't behave the same way. About 16% of FRV records had no determination date, and the
+          discovery and notification dates never filled those gaps, so I dropped the rows. Some HPV records also carry
+          an FRV date, so I tested whether counting either date changed the label. It moved 10 facilities (0.26% of
+          positives). A handful of impossible dates were removed too. The facilities file looked useful but wasn't:
+          CURRENT_HPV is an undated snapshot, and the file has 19 columns, none of which gives the date a facility
+          closed or its status changed. I couldn't tell when "permanently closed" facilities stopped operating, so I
+          limited the cohort to facilities currently marked Operating.
+          <br><br>
+          <b>ICIS-NPDES (water).</b> This is the largest dataset, and it split across two downloads. The effluent
+          violations
+          file is 15 GB, which blew through my memory, so I read it in chunks and kept only what I needed. Several
+          tables looked right and weren't. The violation-enforcement table only covers violations that led to
+          enforcement and has no dates, and the violation-type description in the effluent file was almost empty. The
+          reportable noncompliance (RNC) date existed only for the subset of records flagged as RNC, so I used the
+          monitoring period end date, which is filled on every row. That date marks when a violation occurred, not when
+          it was detected, which differs from how the air and RCRA dates work.
+          <br><br>
+          <b>RCRAInfo (hazardous waste).</b> The RCRA tables identify facilities by their own handler IDs, which start
+          with a
+          state code, and none of them carry a registry ID, so every join went through the Exporter's RCRA_IDS column.
+          There were two candidates for the label: the evaluations table, with a Y/N "found violation" flag, and the
+          violations table. The flag values were padded with trailing spaces ('Y '), so a check for 'Y' matched nothing
+          until I stripped them. In my test year the two sources agreed for 99% of violating handlers, so I used the
+          violations table, whose dates were complete. The enforcement table records what happened after a violation, so
+          it belongs to Phase 2.
+          <br><br>
+          <b>Across all of them.</b> Joins inflated the row counts, which looked like an error and wasn't: a facility
+          with
+          several violations appears once per violation, and I collapsed back to one row per registry ID before
+          counting. I also had to check every join for IDs that failed to match, because a silent mismatch quietly turns
+          a violator into a clean facility. Choosing the right columns took longer than I expected, and it will probably
+          take longer than the modeling.
+        </p>
+      </section>
+
+      <section class="notes">
+        <div class="label red tag">Notes</div>
+        <dl class="glossary">
+          <div>
+            <dd>1. Description here.
+            </dd>
+            <dd class="indent">
+              Citation here.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="gloss">
+        <div class="label red tag">Glossary</div>
+        <dl class="glossary">
+          <div>
+            <dt>TERM</dt>
+            <dd>DEFINITION</dd>
+          </div>
+          <div>
+            <dt>TERM</dt>
+            <dd>DEFINITION</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="endfan" id="endfan"></div>
+
+      <div class="folio label"><span>Vicki Bui</span><i class="dia" aria-hidden="true"></i><span>The Collection</span><i
+          class="dia" aria-hidden="true"></i><span>III</span></div>
+
+      <nav class="pager label" aria-label="More features">
+        <a href="policy-proposal.html">← Policy Proposal</a>
+        <a href="organization-impact.html">Organization Impact Data Pipeline & Dashboard →</a>
+      </nav>
+
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <script src="../js/main.js"></script>
+  <script src="../js/slider.js"></script>
+  <script>document.getElementById("endfan").innerHTML = fan(72)</script>
+</body>
+
+</html>
