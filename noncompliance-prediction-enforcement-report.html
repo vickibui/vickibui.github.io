@@ -73,120 +73,344 @@
 
       <section class="text-half">
         <p class="drop">
-          I wanted one technical project that could hold everything I care about. Not three side projects, but a single
-          piece of work that needed machine learning, mattered for sustainability, and asked the questions criminology
-          and policy ask about who gets watched and who gets punished. I also wanted to learn which of those pulls
-          hardest once the work is real and no longer hypothetical.
+          Who gets watched, and who gets punished, when a company pollutes? <a href="https://echo.epa.gov/"><b>EPA</b>'s
+            <b>Enforcement and Compliance History Online (ECHO)</b></a>¹ holds the records needed to ask. It tracks the
+          permits, inspections, violations, and penalties of facilities regulated under laws including the <b>Clean Air
+          Act</b>², the <b>Clean Water Act</b>³, and the hazardous waste law RCRA⁴. Corporate environmental violations are an odd
+          kind of offense: the offender is a facility, the victims are communities and ecosystems, and enforcement
+          mostly arrives after the damage is done. The data is public and tabular, so I could get to modeling quickly
+          and spend my time on the questions.
           <br><br>
-          EPA's Enforcement and Compliance History Online (ECHO) turned out to be that project. It records the permits,
-          inspections, violations and penalties of facilities regulated under the Clean Air Act, the Clean Water Act and
-          the hazardous waste law RCRA. Corporate environmental violations are an odd kind of offense: the offender is a
-          facility, the victims are communities and ecosystems, and enforcement mostly arrives after the damage is done.
-          The data is public and tabular, which meant I could get to modeling quickly and spend my time on the
-          questions.
+          I chose it because I wanted one technical project that could hold everything I care about instead of pursuing
+          multiple side projects. Sustainability gives me the domain knowledge. Machine learning builds the prediction
+          model. Statistics and criminology drive the analysis of how facilities offend and how regulators respond.
+          Policy asks a different kind of question about what should change.
           <br><br>
           The project runs in two phases. Phase 1 is technical: I build a pipeline from the raw ECHO files, engineer
-          features, and train a machine learning model that predicts which facilities are likely to violate in the
-          coming year. That phase is judged on prediction. Phase 2 turns from the offenders to the enforcers. Taking
-          the facilities that did violate, I use statistics, criminology, and policy to ask whether penalties follow the
-          severity of the offense, or the size of the facility, the state, and the demographics of the surrounding
-          community. It is the question sentencing researchers ask of courts, applied to regulators, and it is judged on
-          explanation.
+          features, and train a model that predicts which facilities are likely to violate in the coming year. That
+          phase is judged on prediction. Phase 2 turns from the offenders to the enforcers. Taking the facilities that
+          did violate, I use statistics and criminology to ask whether penalties follow the severity of the offense, or
+          the size of the facility, the state, and the demographics of the surrounding community. It is the question
+          sentencing researchers ask of courts, applied to regulators, and it is judged on explanation. I then write a
+          policy report on what the findings suggest regulators should do.
         </p>
         <h3 class="sub project">DOMAIN KNOWLEDGE</h3>
         <p>
-          Before touching the data I needed to know who was doing the regulating, and under which laws. The EPA is the
-          federal agency charged with protecting health and the environment. It was established by the Nixon
-          administration with congressional approval, and it administers a stack of statutes. Three of them matter here,
-          and each one comes with its own regulated universe:
+          The EPA is the federal agency charged with protecting health and the environment. It was created in 1970
+          through a reorganization plan proposed by President Nixon.⁵ Three of the laws it enforces matter here, and
+          each one comes with its own regulated universe:
           <br><br>
           <b>Clean Air Act (CAA).</b> The comprehensive federal law that regulates air emissions from stationary and
-          mobile
-          sources. This project covers stationary sources such as factories and plants. The CAA sorts violations into
-          two types: high priority violations (HPVs), which meet the criteria in EPA's Enforcement Response to High
-          Priority Violations Policy, and federally reportable violations (FRVs), which state, local and tribal agencies
-          are required to report to EPA.
+          mobile sources. This project covers stationary sources such as factories and plants. The CAA sorts violations
+          into two types: high priority violations (HPVs), which meet the criteria in EPA's Timely and Appropriate
+          Enforcement Response to High Priority Violations policy, and federally reportable violations (FRVs), which
+          state, local and tribal agencies are required to report to EPA.⁶
           <br><br>
           <b>Clean Water Act (CWA).</b> It regulates the discharge of pollutants to surface waters. Its permit system,
-          the
-          National Pollutant Discharge Elimination System (NPDES), was created in 1972 to regulate point sources that
-          discharge pollutants into waters of the United States. A permit is typically a license to discharge a
+          the National Pollutant Discharge Elimination System (NPDES), was created in 1972 to regulate point sources
+          that discharge pollutants into waters of the United States.⁷ A permit is typically a license to discharge a
           specified amount of a pollutant under certain conditions. Facilities report their own monitoring results, so a
           water violation can mean exceeding a limit or failing to report at all.
           <br><br>
           <b>Resource Conservation and Recovery Act (RCRA).</b> Passed in 1976 to set up a framework for managing
-          hazardous
-          waste, it governs waste from "cradle to grave," including generation, transportation, treatment, storage and
-          disposal. The regulated parties are generators, transporters, and treatment, storage and disposal facilities.
+          hazardous waste, it governs waste from "cradle to grave," including generation, transportation, treatment,
+          storage and disposal. The regulated parties are generators, transporters, and treatment, storage and disposal
+          facilities. The most serious hazardous waste violators are labeled significant noncompliance (SNC), the term
+          used for both RCRA and the Clean Water Act, while the Clean Air Act uses HPV. Under EPA's Hazardous Waste
+          Civil Enforcement Response Policy, a violator is an SNC if it has caused actual exposure or a substantial
+          likelihood of exposure to hazardous waste, is a chronic or recalcitrant violator, or deviates substantially
+          from the terms of a permit, order or agreement or from RCRA requirements. The policy also tells regulators not
+          to consider a business's size or financial viability when deciding whether a violator is an SNC.⁸
+          <br><br>
+          I left out the Safe Drinking Water Act. Its violations are recorded against public water systems, not the
+          facilities in the other three programs, so it would need a different unit of analysis.
           <br><br>
           One detail shaped the rest of the project: these are federal laws, but states do much of the work. EPA
           authorizes state, tribal and territorial governments to carry out many of the permitting, administrative and
           enforcement parts of the NPDES program, and keeps oversight. RCRA works the same way: EPA can authorize states
-          to take primary responsibility, but keeps its federal enforcement authority. So the data reflects dozens of
+          to take primary responsibility, but keeps its federal enforcement authority.⁹ RCRAInfo also records violations
+          of state hazardous waste programs, which can be broader than the federal rules. So the data reflects dozens of
           agencies with different habits, which matters for the fairness question in Phase 2.
           <br><br>
-          It also matters for the label. Water violations come mostly from self-reported monitoring, while air and
-          hazardous waste violations come mostly from inspections. A facility with no recorded violation may be clean,
-          or it may simply never have been looked at. Criminology calls this the "dark figure" of crime, and it follows
-          this project throughout.
+          What happens after a violation matters as much as the violation, because Phase 2 is about penalties. EPA's
+          records separate informal actions from formal ones. Informal actions, such as notices of violation, often come
+          before a formal administrative or judicial case, and the formal cases are where penalties are recorded. One
+          caution is that informal actions were not recorded consistently until EPA issued a single definition in 2019,
+          and states differ in what reaches the national databases, so a facility with no recorded action may simply
+          have been handled informally.¹⁰
+          <br><br>
+          It also matters for what counts as a violation. Water violations come largely from self-reported monitoring,
+          while air and hazardous waste violations come largely from inspections. A facility with no recorded violation
+          may be clean, or it may simply never have been looked at. Criminology calls this the "dark figure" of crime,
+          and it follows this project throughout. What this project can measure is recorded violations, which depend on
+          who was inspected and who reported, not every violation that occurred.
         </p>
         <h3 class="sub project">UNDERSTAND THE DATA</h3>
         <p>
-          I assumed the ECHO Exporter would be enough. It wasn't. The Exporter has one row per facility and is a
-          snapshot of where each one stands now, which makes it excellent for who and poor for when. To predict
-          violations in a specific window I needed dated, event-level records from each program, which is why the
-          project draws on four downloads instead of one. Each program also has its own ID system, so the Exporter's
-          registry ID became the bridge between them. Here is what went wrong, dataset by dataset.
+          ECHO does not collect data itself. It pulls from EPA's program databases, mostly on a weekly basis: ICIS-Air
+          for Clean Air Act stationary sources, ICIS-NPDES for Clean Water Act permits and discharge monitoring,
+          RCRAInfo for hazardous waste handlers, and ICIS for federal enforcement cases and penalties. Each system has
+          its own reporting rules, which is one more reason the three laws cannot be compared on equal footing. I
+          downloaded everything in November 2026. EPA states that data reach its national systems in many ways and that
+          problems occasionally occur when data migrate into them, and it keeps a page of known data quality
+          problems.¹⁵
           <br><br>
-          <b>ECHO Exporter.</b> It carries the registry ID plus a column of IDs for each program a facility belongs to
-          (NPDES_IDS, RCRA_IDS, and so on), and a single cell can hold several IDs, so they have to be split into
-          separate rows before joining. County FIPS codes arrived without their leading zeros, so California and the
-          other states with codes below 10 vanished from my first map until I padded them back to five characters.
+          This project draws on four sources, because no single one covers both who a facility is and when violations
+          happened. Each program also has its own ID system, and ECHO's registry ID, which comes from EPA's Facility
+          Registry Service, is the common thread between them.¹¹ The penalty records from ICIS are not part of these
+          four. They are for Phase 2. Of the 3.2 million facilities in the Exporter, 266,651 carry an air ID, 1,073,409
+          an NPDES ID and 1,512,661 an RCRA ID, and 122,927 (about 4%) appear in two or more programs. Because a
+          facility can hold several IDs, these correspond to 280,546 air IDs, 1,260,897 NPDES IDs and 1,635,461 RCRA
+          handler IDs.
           <br><br>
-          <b>ICIS-Air.</b> The violation history table holds two kinds of records, HPVs and FRVs, each with its own date
-          column, and they don't behave the same way. About 16% of FRV records had no determination date, and the
-          discovery and notification dates never filled those gaps, so I dropped the rows. Some HPV records also carry
-          an FRV date, so I tested whether counting either date changed the label. It moved 10 facilities (0.26% of
-          positives). A handful of impossible dates were removed too. The facilities file looked useful but wasn't:
-          CURRENT_HPV is an undated snapshot, and the file has 19 columns, none of which gives the date a facility
-          closed or its status changed. I couldn't tell when "permanently closed" facilities stopped operating, so I
-          limited the cohort to facilities currently marked Operating.
-          <br><br>
-          <b>ICIS-NPDES (water).</b> This is the largest dataset, and it split across two downloads. The effluent
-          violations
-          file is 15 GB, which blew through my memory, so I read it in chunks and kept only what I needed. Several
-          tables looked right and weren't. The violation-enforcement table only covers violations that led to
-          enforcement and has no dates, and the violation-type description in the effluent file was almost empty. The
-          reportable noncompliance (RNC) date existed only for the subset of records flagged as RNC, so I used the
-          monitoring period end date, which is filled on every row. That date marks when a violation occurred, not when
-          it was detected, which differs from how the air and RCRA dates work.
-          <br><br>
-          <b>RCRAInfo (hazardous waste).</b> The RCRA tables identify facilities by their own handler IDs, which start
-          with a
-          state code, and none of them carry a registry ID, so every join went through the Exporter's RCRA_IDS column.
-          There were two candidates for the label: the evaluations table, with a Y/N "found violation" flag, and the
-          violations table. The flag values were padded with trailing spaces ('Y '), so a check for 'Y' matched nothing
-          until I stripped them. In my test year the two sources agreed for 99% of violating handlers, so I used the
-          violations table, whose dates were complete. The enforcement table records what happened after a violation, so
-          it belongs to Phase 2.
-          <br><br>
-          <b>Across all of them.</b> Joins inflated the row counts, which looked like an error and wasn't: a facility
-          with
-          several violations appears once per violation, and I collapsed back to one row per registry ID before
-          counting. I also had to check every join for IDs that failed to match, because a silent mismatch quietly turns
-          a violator into a clean facility. Choosing the right columns took longer than I expected, and it will probably
-          take longer than the modeling.
+        <figure class="data-fig">
+          <div class="data-fig-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dataset</th>
+                  <th scope="col">One Row Per</th>
+                  <th scope="col">Linking ID</th>
+                  <th scope="col">Date Field</th>
+                  <th scope="col">Rows</th>
+                  <th scope="col">Dates Covered</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ECHO Exporter</td>
+                  <td>Facility</td>
+                  <td>REGISTRY_ID</td>
+                  <td>None (snapshot)</td>
+                  <td>3,236,623</td>
+                  <td>Current as of download</td>
+                </tr>
+                <tr>
+                  <td>ICIS-Air facilities</td>
+                  <td>Air facility</td>
+                  <td>PGM_SYS_ID</td>
+                  <td>None</td>
+                  <td>280,600</td>
+                  <td>Current status only</td>
+                </tr>
+                <tr>
+                  <td>ICIS-Air violation history</td>
+                  <td>Violation</td>
+                  <td>PGM_SYS_ID</td>
+                  <td>HPV day-zero date or FRV determination date</td>
+                  <td>103,618</td>
+                  <td>1982 to 2026</td>
+                </tr>
+                <tr>
+                  <td>ICIS-NPDES effluent violations</td>
+                  <td>Violation</td>
+                  <td>NPDES_ID</td>
+                  <td>Monitoring period end date</td>
+                  <td>48,742,460</td>
+                  <td>1982 to 2026</td>
+                </tr>
+                <tr>
+                  <td>RCRAInfo violations</td>
+                  <td>Violation</td>
+                  <td>ID_NUMBER (handler ID)</td>
+                  <td>Date violation determined</td>
+                  <td>713,843</td>
+                  <td>1980 to 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>The five files this project draws on, from four sources. The Exporter and the
+            ICIS-Air facilities file are snapshots with no event dates. The violation files are the ones that say when
+            something happened. Row counts are as downloaded in November 2026. Dates covered are the plausible range: a
+            handful of rows carry impossible dates, such as the year 0001 or years after the download.</figcaption>
+        </figure>
+        <b>ECHO Exporter.</b> One row per facility, giving a snapshot of where each facility stands now. It carries
+        the registry ID, location and county information, and a column of program IDs for each law a facility is
+        covered by (NPDES_IDS, RCRA_IDS, and so on). A single cell can hold several IDs. Because it is a snapshot, it
+        says who a facility is but not when anything happened. About 22,000 rows (0.7%) have no registry ID, so they
+        cannot be linked to other programs through it.
+        <br><br>
+        <b>ICIS-Air.</b> Two files matter here. The violation history file holds two kinds of records, high priority
+        violations (HPVs) and federally reportable violations (FRVs), each with its own date columns. About 16% of FRV
+        records have no determination date, and the discovery and notification dates do not fill those gaps. Some HPV
+        records also carry an FRV date. The facilities file has 19 columns and includes an operating status, but
+        nothing that dates when a facility closed or changed status. Its CURRENT_HPV field is a snapshot with no date
+        attached. One more limit: FRVs are only required for a narrow set of sources (major sources, synthetic minors
+        near the major threshold, and sources with an HPV), and reporting for other sources is voluntary.¹² A small
+        source with no recorded violation may therefore not have been required to report one.
+        <br><br>
+        <b>ICIS-NPDES (water).</b> This is the largest dataset. ICIS-NPDES documents four violation tables: effluent,
+        permit schedule, compliance schedule and single event.¹³ The first download (301 MB) holds permit records,
+        facility records, industry codes (NAICS and SIC), inspections, and a violation-enforcement table. It does not
+        include the permit schedule, compliance schedule or single-event violation files. The violation-enforcement
+        table covers only violations that led to enforcement and has no dates, and inspection outcomes exist only for
+        facilities an inspector visited.
+        <br><br>
+        The effluent violations file is a second download (2.5 GB zipped, 15 GB unzipped, 48.7 million rows). ICIS
+        generates these records automatically from the monitoring data that facilities report, so a facility does not
+        need an inspector's visit to appear in it. About 93% of the rows are overdue-report violations (codes D80 and
+        D90), and only about 7% are measured limit exceedances (code E90). The violation-type description is almost
+        empty (under 0.2% filled), and the reportable noncompliance (RNC) date is filled for about 77% of rows. The
+        monitoring period end date is filled on every row and marks when the reporting period ended, not when the
+        violation was detected.
+        <br><br>
+        <b>RCRAInfo (hazardous waste).</b> The tables identify facilities by their own handler IDs, which start with a
+        state code. None of them carries a registry ID. The evaluations table has 1,172,592 rows covering 308,422
+        handlers. Each row has a found-violation flag. About 33% are Y (382,472) and about 67% are N (779,968).
+        Another 10,120 are U, which RCRAInfo defines as undetermined: the evaluation was done, but it was not
+        determined whether it found a violation.¹⁴ A further 32 rows carry an R, a code I could not find in the data
+        dictionary. The violations table lists 713,843 violations with their dates, and its dates are complete. The
+        enforcement table records what happened after a violation. It is for Phase 2.
+        <br><br>
+        The three violation files do not cover the same years equally. Hazardous waste violations are fairly steady from
+        about 1985, at roughly 15,000 to 22,000 a year. The swings come from how many handlers have a violation, not
+        from violations per handler, which stays between about 2.4 and 2.8 from 2006. Air violations run between about
+        1,800 and 2,600 a year from 1998 to 2013, then rise to about 3,200 to 5,600 a year after 2015, mainly because
+        many more facilities have federally reportable violations (about 730 in 2013 and about 2,400 in 2016). Water
+        effluent violations grow from about 20,000 rows a year in 1989 to more than 4 million in 2014 and 2015, then
+        settle between about 1.6 and 3.5 million. Most of the growth to 2012 comes from more permits appearing in the
+        file (about 1,100 in 1989 and about 29,500 in 2012). The 2013 to 2015 peak comes from one state: West Virginia
+        accounts for 61% of rows in 2013, 71% in 2014 and 68% in 2015, against 32% in 2012 and 35% in 2016. Without it,
+        the water file runs at about 1.1 to 1.4 million rows a year across those years. The extra rows are spread across
+        many permits, not a few: the ten largest West Virginia permits hold about 11% of the state's rows in 2014, and
+        all of their rows are overdue-report codes, with no measured exceedances. The counts cannot say whether
+        these changes reflect more violations, more reporting, or changes in how ICIS records them, and I have not
+        tested these explanations. The most recent year is incomplete in all three files.
         </p>
+        <h3 class="sub project">MODEL PREPARATION</h3>
       </section>
 
       <section class="notes">
         <div class="label red tag">Notes</div>
         <dl class="glossary">
           <div>
-            <dd>1. Description here.
+            <dd>1. EPA's public database of compliance and enforcement records for regulated facilities, including
+              inspections, violations, and penalties under laws such as the Clean Air Act, the Clean Water Act, and the
+              hazardous waste law RCRA. It is the data source for this project.
             </dd>
-            <dd class="indent">
-              Citation here.
+            <dd class="indent"> <i>Enforcement and Compliance History Online</i>, U.S. Environmental Protection Agency,
+              echo.epa.gov/.
+            </dd>
+          </div>
+          <div>
+            <dd>2. EPA's summary page for the Clean Air Act. It gives the statute's citation (42 U.S.C. §7401 et seq.)
+              and links to the official text, to EPA's air enforcement and compliance monitoring pages, and to the
+              history of the act, including the 1970 and 1990 versions. The Laws &amp; Regulations menu leads to
+              guidance, regulations, and executive orders by business sector and by topic.
+            </dd>
+            <dd class="indent">“Summary of the Clean Air Act.” <i>U.S. Environmental Protection Agency</i>,
+              www.epa.gov/laws-regulations/summary-clean-air-act.
+            </dd>
+          </div>
+          <div>
+            <dd>3. EPA's summary page for the Clean Water Act. It gives the statute's citation (33 U.S.C. §1251 et seq.)
+              and links to the act's text, to EPA's water enforcement and compliance monitoring pages, and to the
+              history of the act. The Laws &amp; Regulations menu leads to guidance, regulations, and executive orders
+              by business sector and by topic.
+            </dd>
+            <dd class="indent">“Summary of the Clean Water Act.” <i>U.S. Environmental Protection Agency</i>,
+              www.epa.gov/laws-regulations/summary-clean-water-act.
+            </dd>
+          </div>
+          <div>
+            <dd>4. EPA's summary page for the Resource Conservation and Recovery Act. It gives the statute's citation
+              (42 U.S.C. §6901 et seq.) and a link to the official text. The Laws &amp; Regulations menu leads to
+              compliance, enforcement, guidance, regulations, and executive orders by business sector and by topic.
+            </dd>
+            <dd class="indent">“Summary of the Resource Conservation and Recovery Act.” <i>U.S. Environmental Protection
+                Agency</i>, www.epa.gov/laws-regulations/summary-resource-conservation-and-recovery-act.
+            </dd>
+          </div>
+          <div>
+            <dd>5. The text of the 1970 plan that created EPA. It supports the date and the claim that the agency was
+              created by a reorganization plan.
+            </dd>
+            <dd class="indent">"Reorganization Plan No. 3 of 1970." <i>U.S. Environmental Protection
+                Agency</i>, www.epa.gov/archive/epa/aboutepa/reorganization-plan-no-3-1970.html.
+            </dd>
+          </div>
+          <div>
+            <dd>6. ECHO's help page for air violation reports. It defines HPV and FRV, the two kinds of air violation
+              records used in this project.
+            </dd>
+            <dd class="indent">"CAA Violation Report Help." <i>ECHO: Enforcement and Compliance History Online</i>, U.S.
+              Environmental Protection Agency, echo.epa.gov/node/682.
+            </dd>
+          </div>
+          <div>
+            <dd>7. EPA's 2003 hazardous waste enforcement policy. It sets the criteria for significant noncompliance and
+              tells regulators not to consider a business's size or financial viability.
+            </dd>
+            <dd class="indent">"Hazardous Waste Civil Enforcement Response Policy." <i>U.S. Environmental Protection
+                Agency</i>, 2003, www.epa.gov/node/36875.
+            </dd>
+          </div>
+          <div>
+            <dd>8. EPA's overview of the permit program. It gives the program's 1972 start under the Clean Water Act.
+            </dd>
+            <dd class="indent">"About NPDES." <i>U.S. Environmental Protection
+                Agency</i>, www.epa.gov/npdes/about-npdes.
+            </dd>
+          </div>
+          <div>
+            <dd>9. EPA's pages on how states are authorized to run the water and hazardous waste programs. They support
+              the point that states do much of the permitting and enforcement.
+            </dd>
+            <dd class="indent">"NPDES State Program Authorization Information." <i>U.S. Environmental Protection
+                Agency</i>, www.epa.gov/npdes/npdes-state-program-authorization-information.
+            </dd>
+          </div>
+          <div>
+            <dd>10. GAO's 2020 review of EPA enforcement data. It found that programs defined informal enforcement
+              actions differently until EPA issued a single definition in 2019.
+            </dd>
+            <dd class="indent">"Reorganization Plan No. 3 of 1970." U.S. Environmental Protection
+              Agency. <i>Environmental Protection: Additional Action Needed to Improve EPA Data on Informal Enforcement
+                and Compliance Assistance Activities</i>, www.gao.gov/products/gao-20-95.
+            </dd>
+          </div>
+          <div>
+            <dd>11. ECHO's data downloads page. It describes the Exporter and the program files, and shows where the
+              registry ID that links facilities across programs comes from.
+            </dd>
+            <dd class="indent">"Data Downloads." <i>ECHO: Enforcement and Compliance History Online</i>,
+              U.S. Environmental Protection Agency, echo.epa.gov/tools/data-downloads.
+            </dd>
+          </div>
+          <div>
+            <dd>12. EPA's 2014 guidance on which sources must report federally reportable violations. It explains why
+              small sources show few recorded air violations.
+            </dd>
+            <dd class="indent">U.S. Environmental Protection Agency. <i>Guidance on Federally-Reportable Violations for
+                Clean Air Act Stationary Sources</i>. 23 Sept. 2014,
+              www.epa.gov/sites/default/files/2013-10/documents/caastationary-guidance.pdf.
+            </dd>
+          </div>
+          <div>
+            <dd>13. ECHO's description of the water files and columns. It lists the four violation tables and defines
+              the D80, D90 and E90 codes.
+            </dd>
+            <dd class="indent">"ICIS-NPDES Download Summary and Data Element Dictionary." <i>ECHO: Enforcement and
+                Compliance History Online</i>, U.S. Environmental Protection Agency,
+              echo.epa.gov/tools/data-downloads/icis-npdes-download-summary.
+            </dd>
+          </div>
+          <div>
+            <dd>14. RCRAInfo's data element dictionary for compliance monitoring and enforcement. It defines the
+              found-violation flag as Y, N or U.
+            </dd>
+            <dd class="indent">"Data Element Dictionary: CM&E Reporting Tables." <i>RCRAInfo Help</i>, U.S.
+              Environmental Protection Agency,
+              rcrainfo.epa.gov/rcrainfo-help/application/ded/dataelementdictionary/ded-cmereportingtables.htm.
+            </dd>
+          </div>
+          <div>
+            <dd>15. EPA's page listing known data problems in ECHO, including problems that affect the completeness,
+              timeliness and accuracy of the data.
+            </dd>
+            <dd class="indent">"Known Data Problems." <i>ECHO: Enforcement and Compliance History Online</i>, U.S.
+              Environmental Protection Agency, echo.epa.gov/node/61.
             </dd>
           </div>
         </dl>
