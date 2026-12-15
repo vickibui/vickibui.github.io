@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Bayesian Analysis of Diabetes Risk Factors | Vicki Bui</title>
+  <link rel="icon" type="image/svg+xml" href="images\Planet_Mars-cropped.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/project.css">
+</head>
+
+<body class="work">
+  <div class="max">
+    <header id="masthead"></header>
+    <main>
+
+      <section class="proj-top">
+        <div class="hero-split">
+          <div class="hero-text">
+            <div class="label red tag">ACADEMIC</div>
+            <h1 class="proj-title">Bayesian Analysis of Diabetes Risk Factors</h1>
+            <p>
+              A Bayesian logistic regression models how lifestyle and health factors relate to diabetes in CDC survey
+              data. Competing models are compared on predictive fit, sensitivity, and accuracy.
+            </p>
+            <div class="byline label"></div>
+          </div>
+
+          <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel"
+            aria-label="Project images">
+            <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="images/archive/bayesian-analysis-of-diabetes-risk-factors.jpg"
+                  alt="Forest plot for odds ratios of the features selected for the model."
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>Forest plot for odds ratios of the features selected for the model.
+              </figcaption>
+            </figure>
+            <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="images/archive/bayesian-analysis-of-diabetes-risk-factors-2.jpg" alt="Forest plot for different combinations of factors and how they increase predicted chance of diabetes.
+            or diabetes." onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>Forest plot for different combinations of factors and how they increase predicted chance of
+                diabetes.</figcaption>
+            </figure>
+            <div class="slider-bar"><span class="count" aria-live="polite">1/2</span></div>
+          </div>
+      </section>
+
+      <section class="text-half">
+        <p class="drop">
+          <b>Diabetes</b> is a chronic disease that occurs when the pancreas does not produce insulin, or when the body
+          develops insulin resistance, and cannot effectively control blood sugar. This can be classified into two major
+          types, commonly known as Type 1 or Type 2 Diabetes. The exact causes are not fully understood, but in Type 2
+          diabetes, risk rises with factors such as excess weight and low physical activity.<sup>1</sup>
+          <br><br>
+          With 29.7 million people of all ages – approximately 8.9% of the US population diagnosed with
+          diabetes<sup>2</sup>, it's fairly important to consider the impact diabetes has caused on the day-to-day
+          aspects of patients. Our analysis aims to better understand this impact and the causes of diabetes by using
+          <b>Bayesian</b> statistical analysis to determine <b>correlation</b> between diabetes and lifestyle factors.
+        </p>
+        <h3 class="sub project">DATASET</h3>
+        <p>
+          Our dataset was the <b>Centers for Disease Control and Prevention (CDC)</b> Diabetes Health Indicators
+          Dataset. It contains 35 <b>features</b> on healthcare statistics, lifestyle survey information of U.S.
+          citizens, and diagnosis of diabetes.<sup>3</sup>
+
+        <figure>
+          <img src="images\archive\bayesian-response-variable-balance.png">
+          <figcaption>Figure 1. Bar chart of <code>Diabetes_binary</code>, the response variable. 0 = no diabetes, 1 =
+            prediabetes
+            or diabetes. Note that there is an imbalance of data.
+          </figcaption>
+        </figure>
+
+        The <b>response variable</b> is <code>Diabetes_binary</code>, which
+        classifies whether or not a person reports having been diagnosed with <b>prediabetes</b> or diabetes. The
+        dataset itself has 253,680 rows. However, for our analysis, we took a random sample of 10,000 rows.
+
+        <figure>
+          <img src="images\archive\bayesian-correlation-matrix.png">
+          <figcaption>Figure 2. Correlation matrix of the variables in the diabetes dataset. Each cell shows how
+            strongly two
+            variables move together, from -1 to 1. Colors are darker where the relationship is stronger. The color scale
+            ranges from dark red for negative correlation to dark blue for positive correlation.
+          </figcaption>
+        </figure>
+
+        For <b>feature selection</b>, we chose <code>HighBP</code>, <code>HighChol</code>,
+        <code>HeartDiseaseorAttack</code>, and <code>PhysActivity</code> as our main variables of interest towards our
+        response <code>Diabetes_binary</code>. We will use these features to fit several Bayesian models to estimate how
+        each factor relates to the chance of diabetes
+        </p>
+
+        <h3 class="sub project">MODEL SELECTION</h3>
+        <p>
+          <b>Logistic regression</b> is the most appropriate Bayesian model to use for this scenario. The outcome is a
+          yes-or-no diagnosis, and the model turns the factors into a probability between 0 and 1 while showing how each
+          factor relates to the odds of diabetes. The model uses <b>odds</b>, which compare the chance that someone has
+          diabetes with the chance that they do not. More specifically, it uses the <b>logarithm</b> of the odds, called
+          <b>log-odds</b>, so it can model outcomes using a straight-line equation without ever predicting impossible
+          probabilities below 0 or above 1. Our model will be represented in terms of log-odds: model <b>priors</b> and
+          outputs.
+          <br><br>
+          We fit 6 models total: 4 for each individual feature, 1 that combined all features, and 1 with all variables
+          except the response variable.
+        </p>
+
+        <h3 class="sub project">INFORMATIVE PRIORS</h3>
+        <p>
+          Model priors derive from information we already know or assume before looking at new data. To build the
+          priors, we conducted external research. Much of what we found reported its results as <b>odds ratios</b> with
+          95% <b>confidence intervals</b>. We wanted to turn each of these estimates and its interval into a normal
+          prior, a bell-shaped curve with a <b>mean (<i>&mu;</i>)</b> and a <b>standard deviation (<i>&sigma;</i>)</b>.
+        <figure>
+          <img src="images\archive\bayesian-prior-derivation.png">
+          <figcaption>Figure 3. Formula for prior derivation.
+          </figcaption>
+        </figure>
+        We got <i>&mu;</i> by converting each estimate to log-odds, and <i>&sigma;</i> by converting both ends of its
+        95% interval to log-odds and dividing the distance between them by 4, since a 95% interval spans about 4
+        standard deviations.
+        <br><br>
+        <code>Diabetes_binary prior_intercept</code>. We developed an informative prior of normal(-1.7585, 0.1273) as a
+        centered intercept prior. This is based on the CDC’s National Diabetes Statistics result, where the total
+        diabetes percentage is 14.7% with a 95% CI of (13.2, 16.4).
+        <br><br>
+        <code>Diabetes_binary ~ HighBP</code>. We developed an informative prior of normal(0.71609, 0.02715) to deduce
+        if High Blood Pressure (<code>HighBP</code>) is significantly correlated with <code>Diabetes_binary</code>.
+        Prior data was generated from the Journal of the American College of Cardiology which studied more than 4
+        million people.<sup>4</sup> People with high blood pressure have an almost 60% increased risk of developing type
+        2 diabetes with a 95% confidence interval of (58, 62).
+        <br><br>
+        <code>Diabetes_binary ~ HeartAttackorDisease</code>. We developed an informative prior of normal(0.7793, 0.028)
+        to deduce if our selected feature, <code>HeartAttackorDisease</code>, shows quantifiable evidence of statistical
+        correlation beyond the correlation matrix with our response <code>Diabetes_binary</code>. Based on conducted
+        research, we found that those with diabetes have twice the odds of contracting heart disease or
+        attacks.<sup>5</sup> More specifically, we sourced that the odds ratios associated with self-reported diabetes
+        for prevalent <b>ischemic</b> heart attack to be 2.18, with a 95% confidence interval of (2.06, 2.30). Although
+        using an odds ratio may not be preferred over odds since it is only a relative measure, we found it to be the
+        most accurate information for our prior since most research articles would provide vaguer evidence of the
+        relationship between diabetes and heart disease.
+        <br><br>
+        <code>Diabetes_binary ~ HighChol</code>. We developed an informative prior of normal(0.4033, 0.0615) to deduce
+        if our selected feature, <code>HighChol</code>, shows quantifiable evidence of statistical correlation beyond
+        the correlation matrix with our response <code>Diabetes_binary</code>. Based on New York data, we found that
+        65.7% of those with diabetes have high cholesterol, with a 95% confidence interval of (62.5, 69).<sup>6</sup>
+        However, we want the proportion having diabetes out of those with high cholesterol. Using <b>Bayes’ Rule</b>, we
+        land on a proportion of 20.5% with 95% CI (19.5, 21.5).
+        <br><br>
+        <code>Diabetes_binary ~ PhysActivity</code>. Our prior for physical activity is based on CDC’s National Diabetes
+        Statistics Report and a research article from the National Library of Medicine.<sup>7</sup> Physical activity
+        can reduce the risk of diabetes by 46%. Using this information, our prior for <code>PhysActivity</code> is
+        (-2.4511, 0.1178).
+        </p>
+        <h3 class="sub project">MODEL, RESULTS, & INTERPRETATION</h3>
+        <p>
+          We trained each model with the <code>stan_glm</code> function from the <code>rstanarm</code> package in R, set
+          up as a logistic regression with the normal priors described above and the training data, which was the random
+          sample of 10,000. The function fits the model with <b>Markov chain Monte Carlo (MCMC)</b>, a simulation that
+          draws thousands of plausible values for each factor's effect from the posterior. We ran 4 <b>chains</b>, which
+          are separate runs of the simulation that each start from different random values and ran for 10,000
+          iterations, with the first 5,000 discarded as warm-up. Running several chains lets us check whether they agree
+          on the same answer, which is one sign that the simulation has settled.
+        <figure>
+          <img src="images\archive\bayesian-model-results.png">
+          <figcaption>Figure 4. The output showing each model and its ELPD difference and SE difference compared to the
+            best
+            model.
+          </figcaption>
+        </figure>
+        To compare the models, we scored each one on how well it predicts data it has not seen, using the <b>expected
+          log predictive density (ELPD)</b> score. The figure shows how far each model's ELPD falls below the best
+        model's, with a bar showing the <b>standard error (SE) of that difference</b>. The best model sits at 0, and the
+        lower a model falls, the worse it predicts. When a model's gap is small compared with its SE, we
+        cannot say it is clearly worse. The model utilizing all variables has the highest ELPD score.
+        <figure>
+          <img src="images\archive\bayesian-individual-models.png">
+          <figcaption>Figure 5. The output showing each model and its ELPD difference and SE difference compared to the
+            best
+            model.
+          </figcaption>
+        </figure>
+        Each model's predictions are turned into a yes-or-no call with a cutoff of 0.15: a person is predicted to have
+        diabetes if the model puts their chance at 15% or higher. We chose 0.15 to match the 14.7% total diabetes
+        percentage in the CDC's National Diabetes Statistics Report. A cutoff of 0.5 would rarely flag anyone, because
+        diabetes is uncommon. The <b>confusion matrices</b> show how many people each model classified correctly and
+        incorrectly at this cutoff. The model with all of the variables had the highest sensitivity at 74.6%, catching
+        the most people with diabetes, though the high blood pressure model was extremely close at 74.4%. The heart
+        disease model had the highest accuracy at 83% and a specificity of about 92.8%, the highest of the models, but
+        its sensitivity was only about 21.8%, so it caught roughly 1 in 5 people with diabetes. Since most people do not
+        have diabetes, a model that rarely flags anyone is right about most of them, which raises accuracy, while it
+        misses most of the people who do have it.
+        <br><br>
+        To reflect on our analysis, our results show that high blood pressure, high cholesterol, a history of heart
+        disease or heart attack, and physical activity are each associated with diabetes. The study is a starting point
+        for adding more factors and for testing different priors.
+        </p>
+        <h3 class="sub project">LIMITATIONS</h3>
+        <p>
+          All of the variables we chose are binary. Using continuous measures, such as how far someone's blood pressure
+          is above the cutoff, could give more precise predictions. Our dataset is very large, so the data outweigh our
+          priors which have little influence on the results. The outcome is a self-reported diagnosis, so people with
+          undiagnosed diabetes count as not having it, and the survey is a single snapshot, so the results show
+          associations, not causes. One of our priors came from a study of Chinese adults, while the others were from
+          U.S. survey responses.
+        </p>
+      </section>
+
+      <section class="notes">
+        <div class="label red tag">Notes</div>
+        <dl class="glossary">
+          <div>
+            <dd>1. Endotext is a free online endocrinology textbook, hosted by the National Library of Medicine's
+              Bookshelf and published by MDText.com. It is made up of chapters by many different authors, organized by
+              topic and updated over time, and it covers diabetes, obesity, thyroid disease and other hormone-related
+              conditions. For this project, it provides the background on what diabetes is: how the body uses insulin,
+              the two main types, and what is and is not understood about their causes.
+            </dd>
+            <dd class="indent">
+              Feingold, Kenneth R., et al., editors. <i>Endotext</i>. MDText.com, 2000.
+            </dd>
+          </div>
+          <div>
+            <dd>2. "The National Diabetes Statistics Report provides up-to-date information on the prevalence and
+              incidence of diabetes and prediabetes, risk factors for complications, acute and long-term complications,
+              death, and costs."
+            </dd>
+            <dd class="indent">
+              “National Diabetes Statistics Report.” <i>Centers for Disease Control and Prevention</i>, Centers for
+              Disease Control and Prevention, usdss.cdc.gov/diabetes/report.html.
+            </dd>
+          </div>
+          <div>
+            <dd>3. "The Diabetes Health Indicators Dataset contains healthcare statistics and lifestyle survey
+              information about people in general along with their diagnosis of diabetes. The 35 features consist of
+              some demographics, lab test results, and answers to survey questions for each patient. The target variable
+              for classification is whether a patient has diabetes, is pre-diabetic, or healthy."
+            </dd>
+            <dd class="indent">
+              “CDC Diabetes Health Indicators.” <i>UCI Machine Learning Repository</i>,
+              archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators.
+            </dd>
+          </div>
+          <div>
+            <dd>4. Wise, Jacqui. “High Blood Pressure Is Linked to Increased Risk of Diabetes.” <i>The BMJ</i>,
+              www.bmj.com/content/351/bmj.h5167. Accessed 14 Dec. 2026.
+          </div>
+          <div>
+            <dd>5. Bragg, F et al. “Associations of blood glucose and prevalent diabetes with risk of cardiovascular
+              disease in 500 000 adult Chinese: the China Kadoorie Biobank.” <i>Diabetic medicine : a journal of the
+                British Diabetic Association</i> vol. 31,5 (2014): 540-51. doi:10.1111/dme.12392
+          </div>
+          <div>
+            <dd>6. “New York State Behavioral Risk Factor Surveillance System Brief.” <i>Department of Health</i>, New
+              York State, www.health.ny.gov/statistics/brfss/reports/docs/2025-02_brfss_high_cholesterol.pdf.
+          </div>
+          <div>
+            <dd>7. Ghaderpanahi, M et al. “Association of physical activity with risk of type 2 diabetes.” <i>Iranian
+                journal of public health</i> vol. 40,1 (2011): 86-93.
+          </div>
+        </dl>
+      </section>
+
+      <section class="gloss">
+        <div class="label red tag">Glossary</div>
+        <dl class="glossary">
+          <div>
+            <dt>accuracy</dt>
+            <dd>The share of all predictions the model gets right, counting both people with diabetes and people
+              without. Accuracy can be misleading when one outcome is much more common than the other, because a model
+              that mostly predicts the common outcome still scores high.
+            </dd>
+          </div>
+          <div>
+            <dt>Bayesian</dt>
+            <dd>An approach to statistics that expresses uncertainty about an unknown quantity as a probability. It
+              starts with a prior, an initial belief about the quantity, and updates it with the observed data to
+              produce a posterior, a revised belief that gives a range of plausible values instead of a single estimate.
+            </dd>
+          </div>
+          <div>
+            <dt>Bayes' Rule</dt>
+            <dd>A probability formula that shows how to update the likelihood of a hypothesis or event when you get new
+              evidence.
+            </dd>
+          </div>
+          <div>
+            <dt>Centers for Disease Control and Prevention (CDC)</dt>
+            <dd>The U.S. federal public health agency, part of the Department of Health and Human Services, and based in
+              Atlanta. It tracks diseases and health threats, responds to outbreaks, and collects and publishes national
+              health data.</dd>
+          </div>
+          <div>
+            <dt>chain</dt>
+            <dd>One run of an MCMC simulation used to estimate a posterior. Running several chains from different
+              starting points makes it possible to check whether they reach the same answer.</dd>
+          </div>
+          <div>
+            <dt>confidence interval</dt>
+            <dd>A range of values that likely contains the true value of what is being estimated.</dd>
+          </div>
+          <div>
+            <dt>confusion matrix</dt>
+            <dd>A table that compares a model's predictions with what actually happened. It counts how many people were
+              correctly identified as having the condition, correctly identified as not having it, wrongly flagged as
+              having it, and missed. Sensitivity, specificity and accuracy are all calculated from these four counts.
+            </dd>
+          </div>
+          <div>
+            <dt>correlation</dt>
+            <dd>A measure of how closely two variables move together, from -1 (as one rises, the other falls) to 1 (they
+              rise and fall together). A correlation shows that two things are related, not that one causes the other.
+            </dd>
+          </div>
+          <div>
+            <dt>correlation matrix</dt>
+            <dd>A table that shows the correlation between every pair of variables in a dataset. Each cell holds a
+              number from -1 to 1, and the diagonal is always 1 because each variable is perfectly correlated with
+              itself.
+            </dd>
+          </div>
+          <div>
+            <dt>diabetes</dt>
+            <dd>A chronic disease in which the body cannot control blood sugar, either because the pancreas does not
+              make enough insulin or because the body does not respond to insulin well. The two main types are Type 1,
+              in which the immune system destroys the cells that make insulin, and Type 2, which is far more common and
+              is linked to factors such as excess weight and low physical activity.</dd>
+          </div>
+          <div>
+            <dt>expected log predictive density (ELPD)</dt>
+            <dd>A score for how well a model predicts new data it has not seen, estimated by repeatedly leaving out part
+              of the data and predicting it. Higher is better, and the score is used to compare models.</dd>
+          </div>
+          <div>
+            <dt>feature</dt>
+            <dd>A measured characteristic of each person or case that a model uses to make its prediction.</dd>
+          </div>
+          <div>
+            <dt>feature selection</dt>
+            <dd>The process of choosing which variables to include in a model. A good selection keeps the factors most
+              useful for prediction and leaves out ones that add little or repeat information already in other
+              variables.</dd>
+          </div>
+          <div>
+            <dt>ischemic</dt>
+            <dd>Caused by a shortage of blood flow to part of the body, usually because an artery is narrowed or
+              blocked. In ischemic heart disease, the heart muscle does not get enough blood, and an ischemic stroke is
+              caused by a blocked artery in the brain.</dd>
+          </div>
+          <div>
+            <dt>logarithm</dt>
+            <dd>The exponent you need to raise a base number to in order to get a certain value, essentially reversing
+              an exponent. If b<sup>y</sup> = x, then log<sub>b</sub>(x) = y. Log-odds use the natural logarithm which
+              has the base e (~2.718).</dd>
+          </div>
+          <div>
+            <dt>logistic regression</dt>
+            <dd>A model for predicting a yes-or-no outcome. It combines the input variables into a probability between 0
+              and 1, and each variable's effect shows how it changes the odds of the outcome.</dd>
+          </div>
+          <div>
+            <dt>log-odds</dt>
+            <dd>The natural logarithm of the odds that an outcome happens, where the odds are the chance it happens
+              divided by the chance it does not. Logistic regression models the log-odds as a straight-line combination
+              of the input variables, then converts the result back into a probability between 0 and 1.</dd>
+          </div>
+          <div>
+            <dt>mean (<i>&mu;</i>)</dt>
+            <dd>The average of a set of numbers, found by adding them all up and dividing by how many there are.</dd>
+          </div>
+          <div>
+            <dt>Markov chain Monte Carlo (MCMC)</dt>
+            <dd>A way of estimating a posterior by running a simulation that draws many plausible values for each
+              unknown quantity, in proportion to how likely the data and the prior make them.</dd>
+          </div>
+          <div>
+            <dt>odds</dt>
+            <dd>The chance that something happens divided by the chance that it does not. A probability of 50% is odds
+              of 1 to 1, and a probability of 75% is odds of 3 to 1.</dd>
+          </div>
+          <div>
+            <dt>odds ratio</dt>
+            <dd>A comparison of the odds of an outcome between two groups. An odds ratio of 2 means the odds are 2 times
+              as high in one group as in the other, and an odds ratio of 1 means there is no difference.</dd>
+          </div>
+          <div>
+            <dt>prediabetes</dt>
+            <dd>A condition in which blood sugar is higher than normal but not high enough to be diagnosed as diabetes.
+              It raises the risk of developing Type 2 diabetes, though it does not always lead to it.</dd>
+          </div>
+          <div>
+            <dt>prior</dt>
+            <dd>What a Bayesian model assumes about a quantity before it sees the data, such as how large a factor's
+              effect is likely to be. The data then updates the prior to produce the posterior.</dd>
+          </div>
+          <div>
+            <dt>response variable</dt>
+            <dd>The outcome a model tries to predict or explain.</dd>
+          </div>
+          <div>
+            <dt>sensitivity</dt>
+            <dd>How well a test or model catches the cases it is looking for: the share of true cases that it correctly
+              identifies. A high sensitivity means few cases are missed.</dd>
+          </div>
+          <div>
+            <dt>specificity</dt>
+            <dd>How well a test or model rules out the cases it is not looking for: the share of non-cases that it
+              correctly identifies as such. A high specificity means few false alarms.</dd>
+          </div>
+          <div>
+            <dt>standard deviation (<i>&sigma;</i>)</dt>
+            <dd>A measure of how spread out a set of numbers is around their mean. A small standard deviation means most
+              values are close to the average, and a large one means they are more scattered.</dd>
+          </div>
+          <div>
+            <dt>standard error (SE) of the difference</dt>
+            <dd>How uncertain the ELPD difference is. The standard error (SE) measures how much an estimate would change
+              if the analysis were repeated on a different sample. When the ELPD difference is small compared with its
+              SE, the models are not clearly different. A common rule of thumb is that the difference should be at least
+              about twice the SE before you treat one model as better.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="endfan" id="endfan"></div>
+
+      <div class="folio label"><span>Vicki Bui</span><i class="dia" aria-hidden="true"></i><span>The Archive</span><i
+          class="dia" aria-hidden="true"></i><span>III</span></div>
+
+      <nav class="pager label" aria-label="More features">
+        <a href="bridge-collapse-machine-learning-model.html">← Bridge Collapse Machine Learning Model</a>
+        <a href="archive.html">Local Farm Advocacy →</a>
+      </nav>
+
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <script src="../js/main.js"></script>
+  <script src="../js/slider.js"></script>
+</body>
+
+</html>

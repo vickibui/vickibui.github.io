@@ -12,15 +12,18 @@
 .slide{grid-area:1/1;margin:0;visibility:hidden}
 .slide.is-active{visibility:visible}
 .stage{display:flex;align-items:center;gap:8px}
-.stage img{order:1;flex:0 1 auto;min-width:0;max-width:100%;margin:0 auto;display:block;height:auto}
+.stage img{order:1;flex:0 1 auto;min-width:0;width:var(--w,auto);max-width:100%;aspect-ratio:var(--ar,auto);height:auto;object-fit:scale-down;background:#fff;margin:0 auto;display:block}
 .stage .prev{order:0}.stage .next{order:2}
-.stage.missing::before{content:"Image goes here";order:1;flex:0 1 auto;width:640px;max-width:100%;margin:0 auto;display:flex;align-items:flex-end;padding:12px;aspect-ratio:3/2;background:var(--ph);color:#3f392f;font:700 12px var(--v);letter-spacing:.06em;text-transform:uppercase}
+.stage.missing::before{content:"Image goes here";order:1;flex:0 1 auto;width:640px;max-width:100%;margin:0 auto;display:flex;align-items:flex-end;padding:12px;aspect-ratio:3/2;background:var(--ph);color:#3f392f;font:700 12px var(--serif);letter-spacing:.06em;text-transform:uppercase}
 .arrow{flex:none;width:var(--arrow);height:56px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
 .arrow[hidden]{display:none}
 .arrow:hover{color:var(--red)}.arrow:focus-visible{outline:2px solid var(--red)}
 .single figcaption{margin-left:0;margin-right:0}
 .slider-bar{grid-area:2/1;text-align:center;margin-top:12px}
 .count{font:500 17px/1 var(--sans);letter-spacing:.04em;color:var(--ink)}
+.slider{--gap:8px}
+.stage{gap:var(--gap)}                       /* replaces gap:8px */
+.slider:not(.single) figcaption{margin-left:calc(var(--arrow) + var(--gap));margin-right:calc(var(--arrow) + var(--gap))}
 /* all text */
 .text-half p a {
   color: inherit;
@@ -83,7 +86,6 @@ h3.sub{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);margin:28px 0 12px}
 .folio > span:first-child { grid-column: 1; justify-self: start; }
 .folio > span:last-child  { grid-column: 3; justify-self: end; }
 
-/* the title and diamonds leave the grid flow but center on the same row as the other text */
 .folio > span:nth-of-type(2),
 .folio .dia { position: absolute; grid-row: 1; grid-column: 1 / -1; align-self: center; }
 .folio > span:nth-of-type(2) { left: 50%; transform: translateX(-50%); white-space: nowrap; }
@@ -133,6 +135,10 @@ h3.sub{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);margin:28px 0 12px}
 }
 .data-table td:last-child { font-weight: 700; }
 .data-table tbody tr:last-child td { border-bottom: 0; }
+
+
+/* Image in Body */
+img{width: 100%; margin: 28px 0 0}
 
 /* AWS ETL Pipeline */
 .text-half figure {margin: 0 0 28px;}

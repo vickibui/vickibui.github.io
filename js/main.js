@@ -1,4 +1,4 @@
-// REFRESH SCROLL TO TOP
+// All Pages: Refreshing Page Scrolls to Top
 if (history.scrollRestoration) {
     history.scrollRestoration = 'manual';
 } else {
@@ -7,6 +7,7 @@ if (history.scrollRestoration) {
     }
 }
 
+// All Pages: Header
 const NAV=[["Work","work.html"],["Archive","archive.html"],["About","about.html"],["Blog","blog.html"],["Contact","index.html#contact"]];
 const page=document.body.dataset.page;
 const ROOT=document.body.dataset.root||"";
@@ -17,14 +18,32 @@ document.getElementById("masthead").innerHTML=`<div class="top label"><span clas
 <button class="menu-btn label" aria-expanded="false" aria-controls="menu">Menu</button>
 <div class="dr"></div><nav id="menu" aria-label="Main"><ul>${NAV.map(([n,h])=>`<li><a href="${h}"${page===n.toLowerCase()?' aria-current="page"':""}>${n}</a></li>`).join("")}</ul></nav><div class="dr"></div>`;
 const dia='<i class="dia" aria-hidden="true"></i>';
+
+// All Pages: Open Links in New Tab
+function openExternal(){
+  document.querySelectorAll('a[href^="http"]').forEach(a=>{
+    if(a.hostname!==location.hostname){a.target="_blank";a.rel="noopener noreferrer"}
+  });
+}
+openExternal();
+
+// All Pages: End of Body Fan
+(function () {
+  var endFanEl = document.getElementById("endfan");
+  if (endFanEl) endFanEl.innerHTML = fan(72);
+})();
+
+// All Pages: Footer
 document.getElementById("footer").innerHTML=`<div class="dr"></div><div class="foot label"><span>© 2026 Vicki Bui</span>${dia}<span>Available for contract and full-time roles</span>${dia}<span><a href="mailto:vickibui3@gmail.com">Email</a> | <a href="https://www.linkedin.com/in/vickibui">LinkedIn</a> | <a href="https://github.com/vickibui">GitHub</a> | <a href="https://thegroundedtechjournal.substack.com/">Substack</a> | <a href="${ROOT}privacy.html">Privacy</a></span></div>
 <p class="colophon"><em>Colophon.</em> Set in Vanity by Hendrick Rolandez, with background colors and serif headlines inspired by <i>The Tortured Poets Department</i>, and Archivo for 1960s-esque text. Subtle Art Deco elements. Coded in VS Code and hosted on GitHub Pages.</p>`;
 const mb=document.querySelector(".menu-btn"),nv=document.getElementById("menu");
 mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+
+// Archive Page: List
 const list=document.getElementById("list");
+const roman=n=>["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"][n]||n;
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 if(list){
- const roman=n=>["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"][n]||n;
- const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const sel={topic:new Set(),skills:new Set(),tools:new Set()};
  const panel=document.getElementById("panel"),fb=document.querySelectorAll("[data-filter]");
  panel.querySelector(".cols").innerHTML=Object.entries(GROUPS).map(([k,v])=>`<div><div class="label red tag">${k}</div>${v.map(x=>`<label><input type="checkbox" data-k="${k}" value="${x}">${x}</label>`).join("")}</div>`).join("");
@@ -35,7 +54,7 @@ if(list){
  function render(){
   const items=ARCHIVE.filter(ok);let n=0,h="";
   ["Project","Paper"].forEach(t=>{const g=items.filter(p=>p.type===t);if(!g.length)return;
-   h+=`<div class="label red sec">${t}s</div>`+g.map(p=>`<a class="row" href="${p.url||"#"}"><span class="label red">${roman(++n)}</span><span class="t">${p.title}</span><span class="label mute k">${p.type}</span><span class="label y">${p.date}</span></a>`).join("")+'<div class="gap"></div>'});
+   h+=`<div class="label red sec">${t}s</div>`+g.map(p=>`<a class="row" href="${p.url||"#"}"><span class="label red">${roman(++n)}</span><span class="t">${p.title}</span><span class="label y">${p.date}</span></a>`).join("")+'<div class="gap"></div>'});
   list.innerHTML=h||'<p class="mute">Nothing matches those filters.</p>';
   const tok=++rt;
   Promise.all(items.map((p,i)=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalHeight/im.naturalWidth);im.onerror=()=>r([.75,1.33,1][i%3]);im.src=`images/archive/${slug(p.title)}.jpg`}))).then(rs=>{
@@ -45,16 +64,23 @@ if(list){
  }
  render();
 }
+(function(){
+ const key=document.body.dataset.entry; if(!key) return;
+ const i=ARCHIVE.findIndex(p=>slug(p.title)===key); if(i<0) return;
+ const p=ARCHIVE[i];
+ const meta=document.getElementById("entry-meta");
+ if(meta) meta.innerHTML=["topic","skills","tools"].filter(k=>p[k]&&p[k].length)
+   .map(k=>`<div><div class="label red">${k}</div><div>${p[k].join(", ")}</div></div>`).join("");
+ const nav=document.getElementById("entry-nav");
+ if(nav){
+  const a=ARCHIVE[i-1],b=ARCHIVE[i+1];
+  nav.innerHTML=(a&&a.url?`<a href="${a.url}">← ${a.title}</a>`:"<span></span>")
+   +`<a href="archive.html">Archive</a>`
+   +(b&&b.url?`<a href="${b.url}">${b.title} →</a>`:"<span></span>");
+ }
+})();
 
-// OPEN LINKS IN NEW TAB
-function openExternal(){
-  document.querySelectorAll('a[href^="http"]').forEach(a=>{
-    if(a.hostname!==location.hostname){a.target="_blank";a.rel="noopener noreferrer"}
-  });
-}
-openExternal();
-
-// PROJECT PAGE IMAGE SLIDER
+// Project Page: Image Slider
 document.querySelectorAll("[data-slider]").forEach(sl=>{
   const slides=[...sl.querySelectorAll(".slide")],count=sl.querySelector(".count"),
         arrows=[...sl.querySelectorAll(".arrow")],n=slides.length;
@@ -66,9 +92,12 @@ document.querySelectorAll("[data-slider]").forEach(sl=>{
   sl.addEventListener("keydown",e=>{if(n<2)return;if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
   show(0);
 });
-
-// END OF BODY FAN
-(function () {
-  var endFanEl = document.getElementById("endfan");
-  if (endFanEl) endFanEl.innerHTML = fan(72);
-})();
+document.querySelectorAll(".slider").forEach(s=>{
+ const imgs=[...s.querySelectorAll(".stage img")];
+ const size=()=>{
+  const W=Math.max(...imgs.map(i=>i.naturalWidth)),H=Math.max(...imgs.map(i=>i.naturalHeight));
+  if(W&&H){s.style.setProperty("--w",W+"px");s.style.setProperty("--ar",W/H)}
+ };
+ imgs.forEach(i=>i.complete?size():i.addEventListener("load",size));
+ size();
+});
