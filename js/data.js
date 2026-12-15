@@ -3,7 +3,7 @@ const GROUPS={
   skills:["Dashboard","Data Analytics","Data Visualization","Machine Learning","Optimization","Public Speaking","Research","Statistics","Writing","3D Modeling"],
   tools:["Microsoft Excel","Python","R","SQL","Tableau"]};
 const ARCHIVE=[
- {title:"Digital Twins",type:"Project",date:"Dec 2025",topic:["Data Science","Earth / Sustainability"],skills:["Data Visualization","Research","3D Modeling"],tools:["Python"]},
+ {title:"Digital Twins",type:"Project",date:"Dec 2025",url:"digital-twins.html",topic:["Data Science","Earth / Sustainability"],skills:["Data Visualization","Research","3D Modeling"],tools:["Python"]},
  {title:"Bridge Collapse Machine Learning Model",type:"Project",date:"May 2024",url:"bridge-collapse-machine-learning-model.html",topic:["Data Science"],skills:["Machine Learning"],tools:["Python"]},
  {title:"Bayesian Analysis of Diabetes Risk Factors",type:"Project",date:"Mar 2024",url:"bayesian-analysis-of-diabetes-risk-factors.html",topic:["Data Science"],skills:["Public Speaking","Research", "Statistics"],tools:["R"]},
  {title:"Local Farm Advocacy",type:"Project",date:"Mar 2024",topic:["Earth / Sustainability"],skills:["Public Speaking","Research", "Writing"],tools:[]},
@@ -15,4 +15,4 @@ const ARCHIVE=[
  {title:"High Speed Rail",type:"Paper",date:"May 2024",url:"high-speed-rail.html",topic:["Earth / Sustainability"],skills:[,"Research","Writing"],tools:[]},
  {title:"Government Funding & Racial Disparities",type:"Paper",date:"Jul 2023",url:"government-funding-racial-disparities.html",topic:["Criminology, Law, & Society"],skills:["Research","Writing"],tools:[]},
  {title:"Police Reform: Advocacy",type:"Paper",date:"Dec 2020",url:"police-reform-advocacy.html",topic:["Criminology, Law, & Society"],skills:["Research","Writing"],tools:[]},
- {title:"Police Reform: Context",type:"Paper",date:"Nov 2020",topic:["Criminology, Law, & Society"],skills:["Research","Writing"],tools:[]}];
+ {title:"Police Reform: Context",type:"Paper",date:"Nov 2020",url:"police-reform-context.html",topic:["Criminology, Law, & Society"],skills:["Research","Writing"],tools:[]}];
