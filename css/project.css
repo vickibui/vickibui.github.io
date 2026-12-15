@@ -140,6 +140,9 @@ h3.sub{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);margin:28px 0 12px}
 /* Image in Body */
 img{width: 100%; margin: 28px 0 0}
 
+/* PDF */
+.pdf{margin-top:28px;width:100%;height:90vh;min-height:600px;border:0}
+
 /* AWS ETL Pipeline */
 .text-half figure {margin: 0 0 28px;}
 .mv{display:block;width:100%;height:auto;margin:0 auto 10px;background: #ffffff}
