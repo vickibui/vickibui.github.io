@@ -141,7 +141,13 @@ h3.sub{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif);margin:28px 0 12px}
 img{width: 100%; margin: 28px 0 0}
 
 /* PDF */
-.pdf{margin-top:28px;width:100%;height:90vh;min-height:600px;border:0}
+.pdf{margin-top:28px;width:100%;height:80vh;min-height:600px;border:0}
+.pdf-pages{display:none}
+.pdf-pages canvas{display:block;width:100%;height:auto;margin-bottom:12px;background:#fff}
+@media (hover:none) and (pointer:coarse){
+  .pdf{display:none}
+  .pdf-pages{display:block;margin-top:28px;width:100%}
+}
 
 /* AWS ETL Pipeline */
 .text-half figure {margin: 0 0 28px;}

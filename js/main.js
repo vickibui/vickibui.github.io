@@ -39,6 +39,33 @@ document.getElementById("footer").innerHTML=`<div class="dr"></div><div class="f
 const mb=document.querySelector(".menu-btn"),nv=document.getElementById("menu");
 mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
 
+// All Project Pages: PDF
+(function(){
+ const boxes=document.querySelectorAll(".pdf-pages");
+ if(!boxes.length||!matchMedia("(hover:none) and (pointer:coarse)").matches) return;
+ const s=document.createElement("script");
+ s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+ s.onload=()=>{
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  boxes.forEach(async box=>{
+   try{
+    const pdf=await pdfjsLib.getDocument(box.dataset.src).promise;
+    const dpr=window.devicePixelRatio||1;
+    for(let n=1;n<=pdf.numPages;n++){
+     const page=await pdf.getPage(n);
+     const base=page.getViewport({scale:1});
+     const vp=page.getViewport({scale:(box.clientWidth/base.width)*dpr});
+     const c=document.createElement("canvas");
+     c.width=vp.width;c.height=vp.height;
+     await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+     box.appendChild(c);
+    }
+   }catch(e){box.remove()}
+  });
+ };
+ document.head.appendChild(s);
+})();
+
 // Archive Page: List
 const list=document.getElementById("list");
 const roman=n=>["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"][n]||n;
