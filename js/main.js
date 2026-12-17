@@ -42,7 +42,7 @@ mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expand
 // All Project Pages: PDF
 (function(){
  const boxes=document.querySelectorAll(".pdf-pages");
- if(!boxes.length||!matchMedia("(hover:none) and (pointer:coarse)").matches) return;
+ if(!boxes.length||!matchMedia("(hover:none) and (pointer:coarse), (max-width:900px)").matches) return;
  const s=document.createElement("script");
  s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
  s.onload=()=>{
