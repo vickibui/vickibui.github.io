@@ -22,8 +22,10 @@
             <div class="label red tag">ACADEMIC</div>
             <h1 class="proj-title">Machine Learning Classification on CIFAR-10 Dataset</h1>
             <p>
-              Description here.
-            </p> <!-- EDIT -->
+              Four classifiers (k-nearest neighbors, logistic regression, a feedforward neural network and a
+              convolutional neural network) are compared on image classification with CIFAR-10. The convolutional neural
+              network is the most accurate, and the simpler models do better than expected.
+            </p>
             <div class="byline label"></div>
           </div>
 
@@ -35,42 +37,196 @@
                     viewBox="0 0 14 26" aria-hidden="true">
                     <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
                   </svg></button>
-                <img src="../images/archive/cifar-knn.jpg"
-                  alt="Caption here."
+                <img src="../images/archive/machine-learning-classification-on-cifar-10-dataset.jpg"
+                  alt="The 10 classes of the CIFAR-10 dataset and some example images."
                   onerror="this.parentNode.classList.add('missing');this.remove()">
                 <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
                     viewBox="0 0 14 26" aria-hidden="true">
                     <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
                   </svg></button>
               </div>
-              <figcaption>Caption here.
+              <figcaption>The 10 classes of the CIFAR-10 dataset and some example images.
               </figcaption>
-            </figure>
-            <figure class="slide">
-              <div class="stage">
-                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
-                    viewBox="0 0 14 26" aria-hidden="true">
-                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
-                  </svg></button>
-                <img src="../images/archive/cifar-regularization.jpg" alt="[Describe the second image]"
-                  onerror="this.parentNode.classList.add('missing');this.remove()">
-                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
-                    viewBox="0 0 14 26" aria-hidden="true">
-                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
-                  </svg></button>
-              </div>
-              <figcaption>[Caption for the second image.]</figcaption>
             </figure>
             <div class="slider-bar"><span class="count" aria-live="polite">1/2</span></div>
           </div>
       </section>
 
       <section class="text-half">
-        <p class="drop">Text here.
+        <p class="drop">
+          CIFAR-10 is one of the most widely used datasets<sup>1</sup> in <b>machine learning</b> and with the growing
+          societal interest in object recognition and image <b>classification</b>, we were interested in exploring this
+          dataset further. In this study, we conducted 4 classification methods on the dataset to measure the accuracy
+          of the tasks: <b>k-Nearest Neighbors (kNN)</b>, <b>Logistic Regression (LR)</b>, <b>Feedforward Neural Network
+            (NN)</b>, and <b>Convolutional Neural Network (CNN)</b>. We found the highest accuracy in our CNN as
+          hypothesized because of its ability to detect patterns in images, but we were also surprised at the accuracy
+          of the much weaker classifiers, kNN and LR, to be higher than expected.
         </p>
-        <h3 class="sub project">HEADER</h3>
+        <h3 class="sub project">DATA DESCRIPTION</h3>
         <p>
-          More text here.
+          The CIFAR-10 dataset is a popular dataset widely used in machine learning for object recognition and is a
+          collection of 60,000 color images of size 32x32. There are 10 possible <b>classes</b> for these images, each
+          class consists of 6,000 images. After exploring the data by printing values, reshaping the images, and
+          displaying them using <code>scikit-learn</code><sup>2</sup> functions, we found that each image contains 3 x
+          32 x 32 = 3072 <b>features</b> (1024 for each color channel). Each image belongs to one of 10 classes
+          {airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck} and the values of each feature ranges
+          from 0 to 255 representing pixel values.
+        <figure>
+          <img src="images\archive\machine-learning-classification-on-cifar-10-dataset.jpg">
+          <figcaption>Figure 1. The 10 classes of the CIFAR-10 dataset and some example images.
+          </figcaption>
+        </figure>
+        </p>
+        <h3 class="sub project">CLASSIFERS</h3>
+        <p>
+          <b>k-Nearest Neighbors.</b> kNN is a classification algorithm in machine learning that
+          estimates the likelihood that a datapoint will belong to a class label based on the class that
+          the nearest data point belongs to. This algorithm is similar to a majority voting algorithm,
+          where new data is predicted by computing its distance to the nearest k data points and
+          voting on the most frequent label within those k points. We utilized <code>scikit-learn</code>’s
+          <code>kNeighborsClassifier</code> with the <b>hyperparameters</b> <b><code>n_neighbors</code></b>,
+          <b><code>weights</code></b>, <b><code>algorithm</code></b>, <b><code>leaf_size</code></b>,
+          <b><code>p</code></b>, <b><code>metric</code></b>, <b><code>metric_params</code></b>, and
+          <b><code>n_jobs</code></b>. We chose <code>n_jobs = -1</code> so our model can use all processors. In addition
+          to that, we investigated <code>n_neighbors</code> (number of neighbors, k)
+          <code>= {3, 6, 9, 12, 14, 16}</code> and <code>p</code> (power) = <code>{1, 2}</code> while keeping the weight
+          at default <code>‘uniform’</code>.
+          <br><br>
+          <b>Logistic Regression.</b> LR is also a classification algorithm that applies a <b>logistic</b> function to
+          transform <b>input</b> features into probability, which represents the model’s certainty that a specific
+          feature belongs to a class. LR classifier used for this paper is from the
+          <code>scikit-learn LogisticRegression</code> library with the hyperparameters:
+          <b><code>penalty</code></b>, <b><code>dual</code></b>, <b><code>tol</code></b>, <b><code>C</code></b>,
+          <b><code>fit_intercept</code></b>, <b><code>intercept_scaling</code></b>, <b><code>class_weight</code></b>,
+          <b><code>random_state</code></b>, <b><code>solver</code></b>, <b><code>max_iter</code></b>,
+          <b><code>multi_class</code></b>, <b><code>verbose</code></b>, <b><code>warm_start</code></b>,
+          <code>n_jobs</code>, <b><code>l1_ratio</code></b>. We chose <code>n_jobs</code> = -1 so our model can use all
+          processors. We were most interested in <code>C</code> (<b>regularization strength</b>), <code>penalty</code>,
+          and <code>solver</code> (algorithm to solve for <b>optimization</b>). We explored
+          <code>C = {0, 0.1, 1, 10}</code>, <code>penalty = {‘none’, ‘l1’, ‘l2’, ‘<b>elasticnet</b>’}</code>, and
+          <code>solver = {‘<b>lbfgs</b>’, ‘<b>liblinear</b>’, ‘<b>sag</b>’, ‘<b>saga</b>’}</code>.
+          <br><br>
+          <b>Feedforward Neural Network.</b> NN is a network where the information is passed forwards, but not in
+          cycles, through input and hidden layers where an <b>activation function</b> is applied and the result flows to
+          the output layer. The output layer is then composed of the final predictions for the inputs. The NN explored
+          for this assignment is the <code>MLPClassifier</code> from the <code>scikit-learn</code> library.
+          Its hyperparameters includes: <b><code>hidden_layer_sizes</code></b>, <b><code>activation</code></b>,
+          <b><code>*</code></b>, <code>solver</code>, <b><code>alpha</code></b>, <b><code>batch_size</code></b>,
+          <b><code>learning_rate</code></b>, <b><code>learning_rate_init</code></b>, <b><code>power_t</code></b>,
+          <code>max_iter</code>, <b><code>shuffle</code></b>, <code>random_state</code>, <code>tol</code>,
+          <code>verbose</code>, <code>warm_start</code>, <b><code>momentum</code></b>,
+          <b><code>nesterovs_momentum</code></b>, <b><code>early_stopping</code></b>,
+          <b><code>validation_fraction</code></b>, <b><code>beta_1</code></b>, <b><code>beta_2</code></b>,
+          <b><code>epsilon</code></b>, <b><code>n_iter_no_change</code></b>, <b><code>max_fun</code></b>. The
+          <b>parameters</b> explored in this assignment are: <code><b>depth</b> = {65, 80}</code>,
+          <code><b>width</b> = 65</code>, <code>max_iters = {200, 500}</code>,
+          <code>learning_rate = {0.005, 0.002}</code>, <code><b>regularization</b> = {none, 0.1, 1, 2, 3, 4}</code>,
+          <code>activation = ‘<b>relu’</b></code>, and <code>batch_size = 350</code>.
+          <br><br>
+          <b>Convolutional Neural Network.</b> CNN are a type of specialized neural networks, but the layers differ from
+          feedforward neural networks in that they are responsible for detecting patterns in inputs. Activation
+          functions are also used, similar to feedforward networks, and the final layer in the network is also used for
+          predictions. We used the PyTorch framework to train the CNN with 2 <b>convolution</b>
+          layers of various <code><b>in</b> = {3, 6, 12, 20, 24, 30, 60, 100, 150, 200}</code>,
+          <code>out = {6, 9, 12, 15, 24, 30, 60, 80, 100, 150, 200, 400}</code>, and <code><b>size</b> = 5x5</code>,
+          <code>learning_rate = {0.001, 0.002, 0.003, 0.005}</code>, <code>batch_size = {2, 4, 6}</code>,
+          <code>regularization = none</code>, and <code>activation = ‘relu’</code>.
+          <br><br>
+        </p>
+        <h3 class="sub project">EXPERIMENTAL SETUP</h3>
+        <p>
+          Our CIFAR-10 dataset was first split randomly into a <b>train set</b> with 40,000 images, <b>validation
+            set</b> of 10,000 images, and a <b>test set</b> of 10,000 images making the train set ~67%, validation set
+          ~16%, and test set of ~16% of the total images. All 3 sets were then scaled using a standard scaler for the
+          kNN, LR, and NN models. We didn’t scale for CNN because we followed PyTorch’s guide and created <b>data
+            loaders</b> for CNN that didn't scale the data. The training set was used to train the models, while the
+          validation set was used to <b>tune</b> the hyperparameters. The <code>random_state</code> for all models and
+          splits were set to a <code>seed = 4242</code>, except for CNN because we couldn’t find a way to set a random
+          state to this classifier. We’ll also explore kNN and LR on a grayscale dataset to avoid the <b>curse of
+            dimensionality</b> by decreasing the features from 3072 to 1024. In this experiment, we chose to focus on
+          classification accuracy on all 4 models. We explored the hyperparameters that are included in
+          <code>scikit-learn</code>'s functions’ parameters: kNN, LR, and NN. For CNN, most hyperparameters were
+          manually replaced within PyTorch’s network class (“Net”)<sup>3</sup> while the rest were explored when
+          defining the <b>optimizer</b> as in the figure below.
+        <figure>
+          <img src="images\archive\cifar-cnn-hyperparameters-optimizer.png">
+          <figcaption>Figure 2. Hyperparameters defined by our CNN class and optimizer.
+          </figcaption>
+        </figure>
+        </p>
+        <h3 class="sub project">EXPERIMENTAL RESULTS</h3>
+        <p>
+          Overall, we found the highest accuracy with the CNN method, followed closely by NN, then LR, and lastly kNN
+          model. We tried grayscaling the images to decrease the <b>dimensionality</b> of the dataset from 3072 to 1024
+          but that resulted in significantly lower accuracy for kNN and LR so all of the classifiers will be fitted on
+          3072 features.
+          <b>k-Nearest Neighbors.</b> We measured higher accuracy when using Power = 1 (<b>Manhattan distance</b>)
+          rather than the default Power = 2 (<b>Euclidean distance</b>). We then experimented with different k values
+          and found that k = 14 had the highest validation accuracy as seen in the graph “kNN Classifier”.
+        <figure>
+          <img src="images\archive\cifar-knn.jpg">
+          <figcaption>Figure 3. Training and validation accuracy vs number of neighbors (<i>k</i>) graph for
+            <code>power = 1</code>.
+          </figcaption>
+        </figure>
+        As a result, this configuration yielded a testing accuracy of 35.38%, which we consider the best result among
+        the combinations tested. Interestingly, although using Manhattan distance increased the validation set
+        accuracy by ~4%, the time it took to train and predict the training/validation dataset was greater than 10 times
+        it took when using Euclidean distance.
+        <br><br>
+        <b>Logistic Regression.</b> A various combination of regularization strength, penalty, and solvers were explored
+        when experimenting with LR. We found the highest validation accuracy when <code>solver = ‘lbfgs’</code>,
+        <code>penalty = ‘l2’</code>, and
+        <code>C=1.0</code> with a training accuracy of 46.7% and a validation accuracy of 40.26%.
+        <figure>
+          <img src="images\archive\cifar-regularization.jpg">
+          <figcaption>Figure 4. LR accuracy vs regularization strength for <code>solver = ‘lbfgs’</code> and
+            <code>penalty = ‘l2’</code>.
+          </figcaption>
+        </figure>
+        The final testing accuracy with the same hyperparameters yielded a 39.47% accuracy rate. We found that when
+        exploring our hyperparameters, the graphs of accuracy often did not have much fluctuation which might mean that
+        LR may not be the best suited for a large and multidimensional image classification project.
+        <br><br>
+        <b>Feedforward Neural Network.</b> We trained a <b>Multilayer Perceptron (MLP)</b> NN with the hyperparameters:
+        <code>hidden_layer_sizes = (65, 65)</code>, <code>activation = "relu"</code>, <code>batch_size = 350</code>,
+        <code>alpha = 4</code>, <code>solver = "sgd"</code>, <code>learning_rate_init = 0.002</code>, and a random state
+        of 4242. The model achieved a training set accuracy of 69.375% and a validation set accuracy of 52.04%. On the
+        testing set, the model obtained an accuracy of 51.83%. The slightly lower testing accuracy compared to the
+        training and validation accuracies suggests potential overfitting, indicating a need for further refinement or
+        optimization of the model. Overall, the MLP model's performance highlights the presence of overfitting and the
+        need for improvements in generalization ability.
+        <br><br>
+        <b>Convolutional Neural Network.</b> The CNN used for this study was tuned by various hyperparameters, and we
+        found the highest validation accuracy when the parameters were set to:
+        <code><b>conv_1_size</b> = (3, 150, 5)</code>, <code><b>conv_2_size</b> = (150, 300, 5)</code>,
+        <code><b>max_pool</b> = (2x2)</code>, <code><b>fc_1</b> = (7, 500, 500)</code>,
+        <code><b>fc_2</b> = (500, 200)</code>, <code><b>fc_3</b> = (200, 10)</code>, <code>learning_rate = 0.002</code>,
+        <code>regularization = none</code>, <code>activation = ‘relu’</code>, and <code>batch_size = 4</code>. We found
+        a training accuracy of 74.78%, a validation accuracy of 68.97%, and a testing accuracy of 68.63%. Compared to
+        our other 3 models, CNN produced the highest testing accuracy on the CIFAR-10 dataset.
+        <br><br>
+        <figure>
+          <img src="images\archive\cifar-accuracy-by-class.png">
+          <figcaption>Figure 5. Accuracy by class for each model.
+          </figcaption>
+        </figure>
+        Training classifiers require an immense amount of time and computing power. CNN and NN performed as well as
+        expected due to its ability to capture more complex patterns in data. The ability for neural networks to capture
+        more complex data is due to their nonlinearity and automatic feature extraction. Surprisingly, kNN and LR
+        performed better than we hypothesized. Although a result of ~30% accuracy isn’t great, the methodology of kNN
+        and LR seemed unsuitable for colored images, but they still prove to be viable classifiers that have a
+        significantly higher accuracy than to randomly guess labels. The difference in performance between kNN and LR
+        against NN and CNN may be due to the high dimensionality of the feature space. Specifically, LR models struggle
+        against nonlinear data which is something neural networks specialize in. The superior performance of NN and CNN
+        suggests their effectiveness in image classification tasks and we expect them to perform equally well in other
+        real-life domains such as facial recognition, object detection, and more - though training these networks would
+        take quite a while and classification may not be available in real time. In comparison, although kNN and LR
+        models may perform worse on the CIFAR-10 dataset, we know that these models would likely perform better on
+        linear data and smaller datasets while being comparatively computational cheaper. Another observation is that
+        across all of the classifiers, they all do a better job at labeling vessels such as ship and plane, as seen in
+        the figures below. Our assumption is that plane and ship images are usually taken in a unique environment (water
+        or sky) that distinguishes them from other images with a blue background.
         </p>
       </section>
 
@@ -78,29 +234,578 @@
         <div class="label red tag">Notes</div>
         <dl class="glossary">
           <div>
-            <dd>1. Description here.
+            <dd>1. CIFAR-10 is a collection of 60,000 small color images (32 by 32 pixels) in ten classes, such as
+              airplanes, cats and ships, with 6,000 images per class. It is split into 50,000 training images and 10,000
+              test images and is widely used as a standard benchmark for image classification. It was assembled by
+              researchers at the University of Toronto as a labeled subset of a larger set of tiny images.
             </dd>
-            <dd class="indent">
-              Citation here.
+            <dd class="indent">Krizhevsky, Alex. <i>Learning Multiple Layers of Features from Tiny Images</i>.
+              University of Toronto, 2009.
+            </dd>
+          </div>
+          <div>
+            <dd>2. scikit-learn is a free, open-source Python library for machine learning. It provides ready-made tools
+              for classification, regression, clustering and model evaluation.
+            </dd>
+            <dd class="indent">Pedregosa, F., et al. "Scikit-learn: Machine Learning in Python." <i>Journal of Machine
+                Learning Research</i>, vol. 12, 2011, pp. 2825–30.
+            </dd>
+          </div>
+          <div>
+            <dd>3. PyTorch's beginner tutorial for training an image classifier on CIFAR-10, which defines a small
+              convolutional network (in a class called Net) and an optimizer. For our CNN, most hyperparameters were
+              changed directly in that network class, and the rest were set when defining the optimizer, as shown in the
+              images below.
+            </dd>
+            <dd class="indent">“Training a Classifier.” <i>PyTorch Tutorials 2.15.0+cu132 Documentation</i>, 20 July
+              2022, docs.pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html.
             </dd>
           </div>
         </dl>
       </section>
 
+      <!--
+-->
+
       <section class="gloss">
         <div class="label red tag">Glossary</div>
         <dl class="glossary">
           <div>
-            <dt>TERM</dt>
-            <dd>DEFINITION</dd>
+            <dt>activation</dt>
+            <dd>Which activation function the hidden layers of a neural network use, such as relu.
+            </dd>
           </div>
           <div>
-            <dt>TERM</dt>
-            <dd>DEFINITION</dd>
+            <dt>activation function</dt>
+            <dd>A function applied to the number each unit in a neural network produces, which lets the network learn
+              curved, complicated patterns instead of only straight-line ones.
+            </dd>
+          </div>
+          <div>
+            <dt>algorithm</dt>
+            <dd>As a hyperparameter, it represents the method used to search for the nearest neighbors. The options are
+              a brute-force comparison with every example, two kinds of tree structure that speed up the search (ball
+              tree and k-d tree), or an automatic choice.
+            </dd>
+          </div>
+          <div>
+            <dt>alpha</dt>
+            <dd>The strength of the regularization penalty in a neural network. Larger values push the network's weights
+              toward smaller values, which helps prevent overfitting. It works in the opposite direction to C: a larger
+              alpha means stronger regularization.
+            </dd>
+          </div>
+          <div>
+            <dt>batch_size</dt>
+            <dd>The number of training examples the model looks at before it updates its weights. Smaller batches give
+              noisier but more frequent updates.
+            </dd>
+          </div>
+          <div>
+            <dt>beta_1</dt>
+            <dd>A setting of the Adam optimizer that controls how long it remembers the direction of recent updates when
+              deciding where to step next. Values closer to 1 give it a longer memory.
+            </dd>
+          </div>
+          <div>
+            <dt>beta_2</dt>
+            <dd>A setting of the Adam optimizer, like beta_1, that controls how long it remembers the typical size of
+              recent updates. Values closer to 1 give it a longer memory.
+            </dd>
+          </div>
+          <div>
+            <dt>C</dt>
+            <dd>As a hyperparameter, it means inverse regularization strength. Controls how strongly a model is kept
+              from becoming too complex. In scikit-learn's logistic regression it works backwards: a smaller C means
+              stronger regularization, and a larger C lets the model fit the training data more closely.
+            </dd>
+          </div>
+          <div>
+            <dt>class</dt>
+            <dd>One of the categories a model can assign, such as "cat" or "ship." A label is the correct class attached
+              to an example in the data, which the model learns from during training and is checked against afterward.
+            </dd>
+          </div>
+          <div>
+            <dt>classification</dt>
+            <dd>The task of assigning each item to one of a set of categories, such as deciding whether an image shows a
+              cat, a ship or a truck. A classifier is a model that does this.</dd>
+          </div>
+          <div>
+            <dt>class_weight</dt>
+            <dd>How much each class counts when the model is trained. By default, all classes count equally. Setting it
+              to "balanced" gives more weight to rarer classes, so the model does not simply favor the common ones. Many
+              scikit-learn classifiers share this setting.
+            </dd>
+          </div>
+          <div>
+            <dt>conv_1_size</dt>
+            <dd>The settings for the first convolution layer, given as three numbers: how many channels come in (a color
+              image has 3: red, green and blue), how many filters the layer uses, and how large each filter is, in
+              pixels.
+            </dd>
+          </div>
+          <div>
+            <dt>conv_2_size</dt>
+            <dd>The same three settings for the second convolution layer. Its number of input channels matches the
+              number of filters in the first layer, since it works on the patterns the first layer found.
+            </dd>
+          </div>
+          <div>
+            <dt>convolutional neural network (CNN)</dt>
+            <dd>A neural network designed for images. It scans small patches of an image for simple patterns, such as
+              edges and textures, and combines them into larger ones, which makes it good at recognizing objects
+              wherever they appear in the picture.</dd>
+          </div>
+          <div>
+            <dt>convolution layer</dt>
+            <dd>A layer in a convolutional neural network that slides a small grid of numbers, called a filter, across
+              an image and records how strongly each patch matches a pattern, such as an edge or a texture. Its main
+              settings are the number of filters and the filter's size.
+            </dd>
+          </div>
+          <div>
+            <dt>curse of dimensionality</dt>
+            <dd>The problem that as the number of features grows, the data become spread thin across a huge space, so
+              examples that look alike are far apart and distances stop being meaningful. A model then needs far more
+              examples to learn well. It especially affects methods like k-Nearest Neighbors, which depend on distances,
+              and images have thousands of features.
+            </dd>
+          </div>
+          <div>
+            <dt>data loaders</dt>
+            <dd>A tool in PyTorch that feeds a dataset to a model in small batches. It can also shuffle the examples
+              each pass and load them in parallel to save time.
+            </dd>
+          </div>
+          <div>
+            <dt>depth</dt>
+            <dd>The number of layers in a neural network. A deeper network can learn more complicated patterns but is
+              harder to train.
+            </dd>
+          </div>
+          <div>
+            <dt>dimensionality</dt>
+            <dd>The number of features that describe each example. For example, a 32-by-32 color image has 3,072 (32 ×
+              32 pixels × 3 color channels), so it has a dimensionality of 3,072.
+            </dd>
+          </div>
+          <div>
+            <dt>dual</dt>
+            <dd>Chooses between two mathematically equivalent ways of setting up the optimization problem. The dual form
+              can be faster when there are many more features than examples, but only certain models and settings
+              support it.
+            </dd>
+          </div>
+          <div>
+            <dt>early_stopping</dt>
+            <dd>Whether to stop training when the model's score on held-out validation data stops improving, so it
+              doesn't keep memorizing the training data.
+            </dd>
+          </div>
+          <div>
+            <dt>elastic net</dt>
+            <dd>A type of regularization that combines the l1 and l2 penalties. It can shrink some of a model's values
+              to zero, removing those features, as l1 does, while also shrinking the rest smoothly, as l2 does. A
+              setting called l1_ratio controls how much of each is used.</dd>
+          </div>
+          <div>
+            <dt>epsilon</dt>
+            <dd>A tiny number added in the Adam optimizer's calculations to avoid dividing by zero. It is rarely
+              changed.
+            </dd>
+          </div>
+          <div>
+            <dt>Euclidean distance</dt>
+            <dd>The straight-line distance between two points. It is found by squaring the difference in each feature,
+              adding the results, and taking the square root. It is the distance measure you get when p is 2.
+            </dd>
+          </div>
+          <div>
+            <dt>fc_1</dt>
+            <dd>The settings for the first fully connected layer, given as the number of values coming in and the number
+              of units. Those values come from the convolution layers, and every unit connects to every incoming value.
+            </dd>
+          </div>
+          <div>
+            <dt>fc_2</dt>
+            <dd>The settings for the second fully connected layer, given as the number of values coming in and the
+              number of units. The incoming values are the first fully connected layer's outputs.
+            </dd>
+          </div>
+          <div>
+            <dt>fc_3</dt>
+            <dd>The settings for the final fully connected layer, given as the number of values coming in and the number
+              of outputs. For classification, it has one output for each class, and the class with the highest score is
+              the model's prediction.
+            </dd>
+          </div>
+          <div>
+            <dt>feature</dt>
+            <dd>A measured characteristic of an example that a model uses to make its prediction. For an image, the
+              features are its pixel values.</dd>
+          </div>
+          <div>
+            <dt>feedforward neural network (NN)</dt>
+            <dd>A neural network made of layers of connected units, in which information moves in one direction, from
+              the input to the output. Each layer combines the values it receives into new ones, which lets the network
+              learn patterns that simpler models miss. Unlike a convolutional network, it treats an image as a plain
+              list of pixel values.</dd>
+          </div>
+          <div>
+            <dt>fit_intercept</dt>
+            <dd>Whether the model includes a constant starting value, called the intercept or bias, in addition to the
+              contributions of the features. Many scikit-learn models share this setting.
+            </dd>
+          </div>
+          <div>
+            <dt>hidden_layer_sizes</dt>
+            <dd>The number of units in each hidden layer, given as a list. For example, (100, 50) means two hidden
+              layers, with 100 units and then 50.
+            </dd>
+          </div>
+          <div>
+            <dt>hyperparameter</dt>
+            <dd>A setting chosen before training that controls how a model learns or works, as opposed to the values the
+              model learns from the data itself.</dd>
+          </div>
+          <div>
+            <dt>in</dt>
+            <dd>The number of values coming into a layer: the number of channels for a convolution layer (3 for a color
+              image) or the number of features for a linear layer. It has to match what the previous layer outputs.
+            </dd>
+          </div>
+          <div>
+            <dt>input</dt>
+            <dd>The data given to a model, with one set of feature values for each example. For image classification,
+              the input is an image's pixel values.
+            </dd>
+          </div>
+          <div>
+            <dt>intercept_scaling</dt>
+            <dd>A setting used with the liblinear solver when an intercept is fitted. It treats the intercept as an
+              extra feature with a constant value, and a larger value reduces how much regularization shrinks the
+              intercept.
+            </dd>
+          </div>
+          <div>
+            <dt>k-Nearest Neighbors (kNN)</dt>
+            <dd>A classifier that labels an item by looking at the k most similar examples in the training data and
+              choosing the category most of them share. It does not learn rules in advance. It compares each new item
+              with the examples it has stored.</dd>
+          </div>
+          <div>
+            <dt>l1_ratio</dt>
+            <dd>The mix of the two penalties in elastic-net regularization, between 0 and 1. A value of 0 is the same as
+              an l2 penalty and 1 is the same as an l1 penalty. It is used only when the penalty is "elasticnet." Other
+              models, such as elastic-net regression, use it as well.
+            </dd>
+          </div>
+          <div>
+            <dt>lbfgs</dt>
+            <dd>
+              A solver that uses an approximation of how the error curves to take well-aimed steps while keeping memory
+              use low. It works well for small and medium datasets and is available for both logistic regression, where
+              it is the usual default, and neural networks in scikit-learn.
+            </dd>
+          </div>
+          <div>
+            <dt>leaf_size</dt>
+            <dd>For the tree-based search methods, the number of examples at which a branch stops splitting. It changes
+              how fast the search runs and how much memory it uses, but not the predictions.</dd>
+          </div>
+          <div>
+            <dt>learning_rate</dt>
+            <dd>In scikit-learn's neural network, the schedule for how the step size changes during training, such as
+              staying constant or shrinking over time. It applies only to the stochastic gradient descent solver. The
+              step size itself is learning_rate_init.
+            </dd>
+          </div>
+          <div>
+            <dt>learning_rate_init</dt>
+            <dd>The initial step size the model takes each time it updates its weights. A step that is too large can
+              overshoot, and one that is too small makes training slow. PyTorch's optimizers call this setting lr.
+            </dd>
+          </div>
+          <div>
+            <dt>liblinear</dt>
+            <dd>
+              A logistic regression solver suited to small datasets that supports both l1 and l2 penalties. It is the
+              one to use for an l1 penalty on smaller data.
+            </dd>
+          </div>
+          <div>
+            <dt>logistic</dt>
+            <dd>Refers to the logistic function, an S-shaped curve that turns any number into a value between 0 and 1,
+              so that it can be read as a probability. Logistic regression is named after it.
+            </dd>
+          </div>
+          <div>
+            <dt>logistic regression (LR)</dt>
+            <dd>A model that predicts a category by combining the input values into a probability. For more than two
+              categories, it assigns a probability to each one and picks the most likely. It is simple and fast, and it
+              uses a straight-line combination of the inputs.</dd>
+          </div>
+          <div>
+            <dt>machine learning</dt>
+            <dd>A way of building software that learns patterns from examples instead of following rules written by
+              hand. A model is trained on data and then used to make predictions about new data.</dd>
+          </div>
+          <div>
+            <dt>Manhattan distance</dt>
+            <dd>The distance between two points found by adding up the absolute difference in each feature, like walking
+              along city blocks instead of cutting straight across. It is the distance measure you get when p is 1.
+            </dd>
+          </div>
+          <div>
+            <dt>max_fun</dt>
+            <dd>Used only with the lbfgs solver: the maximum number of times the solver may calculate the model's error
+              before it stops.
+            </dd>
+          </div>
+          <div>
+            <dt>max_iter</dt>
+            <dd>The maximum number of steps an optimization is allowed to take before it stops, whether or not it has
+              finished improving. Many models that train step by step, including neural networks, have this setting.
+            </dd>
+          </div>
+          <div>
+            <dt>max_pool</dt>
+            <dd>The size of the window used by the max pooling layer, which shrinks an image by keeping only the largest
+              value in each window of that size. This makes the network faster and less sensitive to exactly where a
+              pattern appears.
+            </dd>
+          </div>
+          <div>
+            <dt>metric</dt>
+            <dd>The way distance between two examples is measured, such as Euclidean distance or Manhattan distance. It
+              decides which examples count as the nearest neighbors.
+            </dd>
+          </div>
+          <div>
+            <dt>metric_params</dt>
+            <dd>Extra settings passed to the distance measure. Most distance measures do not need them.
+            </dd>
+          </div>
+          <div>
+            <dt>momentum</dt>
+            <dd>Used with stochastic gradient descent, a value between 0 and 1 that sets how much of the previous update
+              carries into the next one. It smooths the steps and can speed up training.
+            </dd>
+          </div>
+          <div>
+            <dt>multi_class</dt>
+            <dd>How the model handles more than two classes. The "ovr" option trains one yes-or-no model for each class,
+              and "multinomial" fits all the classes together and gives probabilities that add up to 1.
+            </dd>
+          </div>
+          <div>
+            <dt>Multilayer Perceptron</dt>
+            <dd>A feedforward neural network with one or more hidden layers between its input and its output. In
+              scikit-learn, the MLPClassifier is this kind of network.
+            </dd>
+          </div>
+          <div>
+            <dt>nesterovs_momentum</dt>
+            <dd>Whether to use Nesterov's version of momentum, which looks ahead to where the momentum would take the
+              weights and corrects from there. It applies only to stochastic gradient descent with momentum.
+            </dd>
+          </div>
+          <div>
+            <dt>neural network</dt>
+            <dd>A machine learning model made of layers of connected units, loosely inspired by the brain. Each unit
+              combines the numbers it receives and passes the result on, and during training the model adjusts the
+              strength of those connections until its predictions improve. This lets it learn complicated patterns from
+              examples.</dd>
+          </div>
+          <div>
+            <dt>n_iter_no_change</dt>
+            <dd>How many training passes in a row may go by without a meaningful improvement before training stops.
+            </dd>
+          </div>
+          <div>
+            <dt>n_jobs</dt>
+            <dd>How many processor cores a model may use at once. Several scikit-learn models share this setting, and a
+              value of -1 means all available cores. It changes how fast the model runs, not what it predicts.</dd>
+          </div>
+          <div>
+            <dt>n_neighbors</dt>
+            <dd>The number of nearest examples, called k, that vote on a new item's class. The default is 5.</dd>
+          </div>
+          <div>
+            <dt>optimization</dt>
+            <dd>The process of adjusting a model's values step by step to make its errors as small as possible on the
+              training data.
+            </dd>
+          </div>
+          <div>
+            <dt>optimizer</dt>
+            <dd>The algorithm that adjusts a model's parameters step by step to reduce its errors during training.
+            </dd>
+          </div>
+          <div>
+            <dt>out</dt>
+            <dd>The number of values a layer produces: the number of filters for a convolution layer or the number of
+              units for a linear layer. It is a design choice, and the next layer's input must match it.
+            </dd>
+          </div>
+          <div>
+            <dt>p</dt>
+            <dd>The power used when the differences between two examples are combined into one distance. A value of 1
+              gives Manhattan distance, which adds up the differences along each feature, and a value of 2 gives
+              Euclidean distance, the straight-line distance.
+            </dd>
+          </div>
+          <div>
+            <dt>parameter</dt>
+            <dd>A value that a model learns from the data during training, such as the weights in a neural network or
+              the coefficients in logistic regression. Parameters differ from hyperparameters, which you set before
+              training.
+            </dd>
+          </div>
+          <div>
+            <dt>penalty</dt>
+            <dd>The type of regularization added to the model, which discourages large values. An "l1" penalty adds up
+              the absolute sizes of the model's values, and it can shrink some of them to exactly zero, which removes
+              those features. An "l2" penalty adds up their squares, which shrinks all of them smoothly toward zero
+              without removing any. "elasticnet" is a mix of the two, set by l1_ratio.
+            </dd>
+          </div>
+          <div>
+            <dt>power_t</dt>
+            <dd>The exponent that sets how quickly the step size shrinks when the learning rate schedule is set to
+              shrink over time. It applies only to stochastic gradient descent.
+            </dd>
+          </div>
+          <div>
+            <dt>random_state</dt>
+            <dd>A number that fixes the random choices a model makes, such as shuffling the data, so that it gives the
+              same results each time it runs. Many scikit-learn models have this setting.
+            </dd>
+          </div>
+          <div>
+            <dt>regularization</dt>
+            <dd>A technique that keeps a model from becoming too complex by adding a penalty on the size of its values.
+              It helps prevent overfitting, where a model learns the training data too closely and does worse on new
+              data.
+            </dd>
+          </div>
+          <div>
+            <dt>regularization strength</dt>
+            <dd>How firmly the regularization penalty is applied. Stronger regularization gives a simpler model that may
+              miss real patterns, and weaker regularization lets the model fit the training data more closely but risks
+              overfitting.
+            </dd>
+          </div>
+          <div>
+            <dt>relu</dt>
+            <dd>A simple activation function that outputs 0 for any negative number and passes positive numbers through
+              unchanged. It is fast and is a very common choice.
+            </dd>
+          </div>
+          <div>
+            <dt>sag (stochastic average gradient)</dt>
+            <dd>A logistic regression solver that is fast on large datasets with many examples and many features. It
+              supports only an l2 penalty, and it works best when the features are on similar scales.
+            </dd>
+          </div>
+          <div>
+            <dt>saga</dt>
+            <dd>An improved version of sag that also supports l1 and elastic-net penalties, which makes it the most
+              flexible of the four. Like sag, it is fast on large datasets and works best when the features are on
+              similar scales.
+            </dd>
+          </div>
+          <div>
+            <dt>seed</dt>
+            <dd>A starting number for the computer's random number generator. Using the same seed repeats the same
+              random choices, such as how the data are shuffled or split, so results can be reproduced. In scikit-learn,
+              this is the random_state setting.
+            </dd>
+          </div>
+          <div>
+            <dt>shuffle</dt>
+            <dd>Whether to reshuffle the order of the training examples on each pass, so the model doesn't learn from
+              their order.
+            </dd>
+          </div>
+          <div>
+            <dt>size</dt>
+            <dd>The width and height of the filter in a convolution layer, in pixels. A size of 5 means a 5-by-5 grid.
+            </dd>
+          </div>
+          <div>
+            <dt>solver</dt>
+            <dd>The algorithm that finds the best values for the model, which is the optimization step. The available
+              solvers differ by model, and for logistic regression the choice affects speed and which penalties can be
+              used.
+            </dd>
+          </div>
+          <div>
+            <dt>test set</dt>
+            <dd>Data held back until the very end and used once to measure how well the final model works on examples it
+              has never seen. It gives an honest estimate of performance.
+            </dd>
+          </div>
+          <div>
+            <dt>tol</dt>
+            <dd>How small an improvement has to be before the optimization decides it has finished and stops. A smaller
+              value makes it run longer and settle more precisely. Many models that train step by step have this
+              setting.
+            </dd>
+          </div>
+          <div>
+            <dt>train set</dt>
+            <dd>The part of the data a model learns from. Its parameters are adjusted to fit these examples.
+            </dd>
+          </div>
+          <div>
+            <dt>tune</dt>
+            <dd>To try different hyperparameter values and keep the ones that give the best results on the validation
+              set. To fine-tune is to make smaller, more careful adjustments after a first rough search, or, in deep
+              learning, to continue training a model that was already trained on a new set of data.
+            </dd>
+          </div>
+          <div>
+            <dt>validation_fraction</dt>
+            <dd>The share of the training data set aside to check the model's progress for early stopping. It is used
+              only when early stopping is on.
+            </dd>
+          </div>
+          <div>
+            <dt>validation set</dt>
+            <dd>Data held out from training and used to compare models and settings, so that hyperparameters can be
+              chosen without touching the test set. Early stopping uses it to decide when to stop training.
+            </dd>
+          </div>
+          <div>
+            <dt>verbose</dt>
+            <dd>How much progress information the model prints while it trains. Higher values print more. Many
+              scikit-learn models share this setting.
+            </dd>
+          </div>
+          <div>
+            <dt>warm_start</dt>
+            <dd>Whether training starts from the values left by the previous run instead of starting over. This can save
+              time when a model is fitted repeatedly. Some solvers don't support it.
+            </dd>
+          </div>
+          <div>
+            <dt>weights</dt>
+            <dd>In k-Nearest Neighbors, how much each neighbor's vote counts. With uniform weights, all neighbors count
+              equally, and with distance weights, closer neighbors count more. This is a hyperparameter you set. In a
+              neural network, weights are the strengths of the connections between units. The network learns those
+              during training, so they are not hyperparameters.</dd>
+          </div>
+          <div>
+            <dt>width</dt>
+            <dd>The number of units in a layer of a neural network, or the number of filters in a convolution layer. A
+              wider layer can pick up more patterns at once.
+            </dd>
           </div>
         </dl>
       </section>
-      
+
       <div class="endfan" id="endfan"></div>
 
       <div class="folio label"><span>Vicki Bui</span><i class="dia" aria-hidden="true"></i><span>The Archive</span><i
