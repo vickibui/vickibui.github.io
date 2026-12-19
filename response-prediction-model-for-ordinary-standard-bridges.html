@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Response Prediction Model for Ordinary Standard Bridges | Vicki Bui</title>
+  <link rel="icon" type="image/svg+xml" href="images\Planet_Mars-cropped.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/project.css">
+</head>
+
+<body data-page="work" data-root="../">
+  <div class="max">
+    <header id="masthead"></header>
+    <main>
+
+      <section class="proj-top">
+        <div class="hero-split">
+          <div class="hero-text">
+            <div class="label red tag">ACADEMIC</div>
+            <h1 class="proj-title">Response Prediction Model for Ordinary Standard Bridges</h1>
+            <p>
+              Machine learning models that predict a bridge's ductility demand and collapse risk in an earthquake from
+              the earthquake, site, and bridge properties, without the intensity measure hazard curves that current
+              methods require.
+            </p>
+            <div class="byline label"></div>
+          </div>
+
+          <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel"
+            aria-label="Project images">
+            <figure class="slide">
+              <div class="stage">
+                <button class="arrow prev" data-prev aria-label="Previous image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M12 2L2 13l10 11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+                <img src="images\archive\response-prediction-model-for-ordinary-standard-bridges.jpg" alt="The project vignette, a report of the full analysis. It opens with exploratory
+                scatterplots and box plots showing the distribution of selected features. A random forest classification
+                section follows, with feature importance, a classification report, and confusion matrices for two
+                models. A linear regression section ends it, with the model's assumptions, a prediction error plot, and
+                residuals of the predicted ductility demand, the response variable."
+                  onerror="this.parentNode.classList.add('missing');this.remove()">
+                <button class="arrow next" data-next aria-label="Next image"><svg width="14" height="26"
+                    viewBox="0 0 14 26" aria-hidden="true">
+                    <path d="M2 2l10 11L2 24" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg></button>
+              </div>
+              <figcaption>The project vignette, a report of the full analysis. It opens with exploratory
+                scatterplots and box plots showing the distribution of selected features. A random forest classification
+                section follows, with feature importance, a classification report, and confusion matrices for two
+                probability thresholds. A linear regression section ends it, with the model's assumptions, a prediction
+                error plot, and residuals of the predicted ductility demand, the response variable.
+              </figcaption>
+            </figure>
+            <div class="slider-bar"><span class="count" aria-live="polite">1/2</span></div>
+          </div>
+      </section>
+
+      <section class="text-half">
+        <p class="drop">
+          Current models that are used to estimate the <b>Engineering Demand Parameter (EDP)</b> require the use of
+          <b>Intensity Measure (IM) Hazard Curves</b>. We aim to develop a Response Prediction Model (RPM) that will
+          help bypass this IM curve to directly estimate the EDP, <b>ductility demand</b>. Ductility demand is a
+          parameter used to determine the collapse of a bridge. This project introduces a methodology to develop
+          RPMs for <b>Ordinary Standard Bridges (OSBs)</b>. The RPMs relate the <b>seismic response demand
+            parameter</b>, <b>Column Drift Ratio (CDR)</b>, to <b>seismic source parameters</b> (<b>magnitude</b>,
+          <b>rupture distance</b>, <b>fault type</b>), <b>site parameters</b> (<b>shear-wave velocity</b>, <b>basin
+            depth</b>), and <b>bridge parameters</b> (<b>yield</b> and <b>ductility</b> capacities). The RPMs are
+          intended to bypass the need for IM hazard curves, allowing engineers to directly compute EDPs for a target
+          hazard within a <b>Probabilistic Seismic Hazard Analysis (PSHA)</b> framework.
+          <br><br>
+          We will be working with two kinds of models: <b>classification</b> and <b>regression</b>. The classification
+          model will be used to determine whether or not a bridge collapses based on ductility demand (greater than 4 is
+          collapse). The regression model will be used to estimate the ductility demand by using bridge and earthquake
+          properties. In the dataset, ductility demand is calculated by <code><b>Rot100CDR</b></code> divided by
+          <code><b>delta_y</b></code>.
+        </p>
+        <h3 class="sub project">EXPLORATORY DATA ANALYSIS</h3>
+        <p>
+          We began with exploratory data analysis to understand how each <b>feature</b> is distributed, whether bridges
+          that collapse look different from those that do not, and how the features relate to one another. We made three
+          sets of figures: <b>scatter plots</b> colored by collapse, <b>box plots</b> of each feature and the
+          <b>response variable</b>, and scatter plots of the features against each other. The features we visualized
+          were <b>W (km)</b>, <b>Rjb (km)</b>, <b>A (km)</b>, Magnitude, <b>Ry</b>, and <b>L (km)</b>.
+        <figure>
+          <img src="images\archive\response-eda-scatter-plot.png">
+          <figcaption>Figure 1. Scatter plots showing distribution of features (W and Rjb) with respect to collapse vs
+            non-collapse (ductility demand).
+          </figcaption>
+        </figure>
+        In the first set of scatter plots, each point is one record in the dataset, colored by the classification label,
+        with collapse coded as 1 and non-collapse as 0. The coloring uses the label, not the value of the ductility
+        demand. Across the plots, the non-collapse points are concentrated at the lower end, while the collapse points
+        are all larger, so the plots show a clear link between these variables and collapse.
+        <figure>
+          <img src="images\archive\response-eda-box-plot.png">
+          <figcaption>Figure 2. Box plots showing distribution of features (A, Magnitude, and L) and the response
+            variable (Ductility Demand), emphasizing right-skew and presence of outliers.
+          </figcaption>
+        </figure>
+        The box plots show the spread of each feature and of the response variable, ductility demand. Several of them
+        are right-skewed, meaning most values are small and a long tail stretches toward larger ones, and they contain
+        outliers, a few extreme values far from the rest. These features can affect the linear regression, whose
+        assumptions we check later, so it was useful to know about them early.
+        <figure>
+          <img src="images\archive\response-eda-predictor-relationships.png">
+          <figcaption>Figure 3. Scatter plots showing relationships between different features used as predictors.
+          </figcaption>
+        </figure>
+        The last set of scatter plots compares the predictors with one another, to check whether any of them move
+        together. Some pairs form a narrow curve, such as A or L with Magnitude, some form a roughly straight line, such
+        as A and L, and in others the points stack into columns, such as A, L, or Magnitude with Ry, which happens when
+        one of the two features takes only a few distinct values. A tight curve or line means that one feature is
+        closely tied to the other, and features that overlap this strongly can matter for a linear regression. The
+        curves between rupture size (A and L) and magnitude are expected, since larger earthquakes rupture larger
+        faults.
+        <br><br>
+        In hindsight, the colored scatter plots were the most informative, since they show how collapse separates from
+        non-collapse. The box plots and the predictor relationship scatter plots are harder to read and show little
+        about
+        how the features relate to collapse. Part of the problem is that some of the variables are discrete numeric,
+        meaning they take only a few distinct values, and I chose plots suited to continuous data. A scatter plot of a
+        discrete variable stacks the points into columns, and a scatter plot of a binary variable puts every point in
+        one of a few spots. Bar charts of the count or the share of collapses at each value, or box plots of a numeric
+        feature split by the value of the discrete one, would have shown these relationships more clearly. For the
+        skewed continuous variables, plotting on a log scale, which spreads out the crowded small values so that a few
+        large ones do not squash the rest of the plot, would have made the plots easier to read.
+        </p>
+        <h3 class="sub project">CLASSIFICATION</h3>
+        <p>
+          We used a <b>random forest classifier</b> to classify each record as collapse (1) or non-collapse (0), where
+          collapse means a ductility demand above 4. A random forest builds many <b>decision trees</b> on different
+          samples of the data and combines their votes into one prediction. For each record, it gives a probability of
+          collapse, and a cutoff on that probability decides which class the record is placed in.
+        <figure>
+          <img src="images\archive\response-first-classification-report.png">
+          <figcaption>Figure 4. Accuracy, precision and recall of the random forest classifier at the default
+            probability cutoff, for collapse and non-collapse cases.
+          </figcaption>
+        </figure>
+        The model performs very well on non-collapse cases but not as well on collapse cases. Overall accuracy is 99%,
+        but this largely reflects how rare collapse is: only 188 of the 13,944 test records, about 1.3%, are collapses.
+        <b>Precision</b> for collapse is 0.86, meaning that most records predicted to collapse really did. <b>Recall</b>
+        is 0.63, so the model correctly predicts 63.30% of collapse cases and misses about 1/3 of them. Of the 188
+        actual collapses, it caught 119 and missed 69, and it raised only 19 false alarms.
+        <figure>
+          <img src="images\archive\response-first-confusion-matrix.png">
+          <figcaption>Figure 5. Confusion matrix of the random forest classifier at the default probability cutoff,
+            showing how many collapse and non-collapse cases were classified correctly and incorrectly.
+          </figcaption>
+        </figure>
+        The <b>confusion matrix</b> shows the same pattern in counts: 119 collapses were classified correctly, 69 were
+        missed, and 19 non-collapse records were wrongly flagged as collapse. In a collapse model, a missed collapse is
+        the more costly kind of error.
+        <br><br>
+        Because we would rather overpredict collapse than miss it, we lowered the <b>probability threshold</b> for
+        separating collapse from non-collapse from the default of 0.5 to 0.1, without retraining the model. Records with
+        a predicted probability of collapse of 0.1 or higher are classified as collapse. Lowering the threshold flags
+        more records as collapse, which catches more real collapses but also raises the number of false alarms. With the
+        adjusted threshold, the model correctly predicts 87.77% of collapse cases.
+        <figure>
+          <img src="images\archive\response-second-classification-report.png">
+          <figcaption>Figure 6. Accuracy, precision and recall of the random forest classifier after adjusting the
+            probability cutoff, for collapse and non-collapse cases.
+          </figcaption>
+        </figure>
+        Recall for collapse rose from 63.30% to 87.77%, while precision fell from 0.86 to 0.48, so fewer than half of
+        the predicted collapses were real. Overall accuracy stayed at 99%.
+        <figure>
+          <img src="images\archive\response-second-confusion-matrix.png">
+          <figcaption>Figure 7. Confusion matrix of the random forest classifier after adjusting the probability cutoff.
+          </figcaption>
+        </figure>
+        The confusion matrix shows the trade: 46 fewer collapses were missed (69 down to 23), at the cost of 158 more
+        false alarms (19 up to 177).
+        <figure>
+          <img src="images\archive\response-feature-importance.png">
+          <figcaption>Figure 8. Importance of each feature to the random forest's predictions.
+          </figcaption>
+        </figure>
+        The model also shows which features it relied on most. Ry and <b>Rrup</b> are distance measures between the
+        bridge and the fault, L and A measure the size of the rupture, and Magnitude measures the size of the
+        earthquake. Ry was the most important feature, followed by L, A, Magnitude, and Rrup. Rupture size (L and A) and
+        Magnitude are strongly related to each other, so the model can share credit among them, and their order should
+        not be over-read. Importance shows how much the model relied on a feature, not that the feature causes collapse.
+        </p>
+        <h3 class="sub project">REGRESSION</h3>
+        <p>
+          We used <b>linear regression</b> to predict the ductility demand, the response variable, from the earthquake,
+          site and bridge features. Linear regression finds the straight-line combination of the features that best
+          matches the response. Its results can only be trusted when certain assumptions hold, so we checked those
+          first using <b>diagnostic plots</b>, charts that show how well each assumption holds, to check the model
+          before trusting its results.
+        <figure>
+          <img src="images\archive\response-linear-regression-assumptions.png">
+          <figcaption>Figure 8. Diagnostic plots for the linear regression assumptions: linearity, independence and
+            constant variance, normality, multicollinearity, and outliers.
+          </figcaption>
+        </figure>
+        Each assumption protects something different. <b>Linearity</b> means the response changes in a straight line
+        with the features, so the model's straight line has the right shape. <b>Constant variance</b> means the errors
+        are about the same size across all predictions, so the model is equally reliable everywhere. <b>Independence</b>
+        means the records do not influence one another. <b>Normality</b> means the errors follow a bell-shaped curve,
+        which keeps the model's uncertainty estimates reliable. <b>Multicollinearity</b> is the problem of features that
+        overlap too much, which makes their individual effects hard to separate, and outliers are extreme points that
+        can pull the line away from the rest of the data. Linearity and constant variance were somewhat violated, and a
+        <b>log transformation</b> of the response is the usual remedy. Multicollinearity was also somewhat violated, so
+        we removed features with a <b>variance inflation factor</b> above 10, a common rule for features that are too
+        closely tied to others. Normality and outliers were tolerable. These fixes were applied after the model reported
+        here was fit, so its results reflect the original, untransformed response and all of the features.
+        <br><br>
+        The linear regression has a <b>root mean squared error (RMSE)</b> of 0.6529. RMSE is the typical size of the
+        model's errors, in the same units as the response, so its predictions of ductility demand are typically off by
+        about 0.65.
+        <figure>
+          <img src="images\archive\response-prediction-error-plot.png">
+          <figcaption>Figure 9. Prediction error plot of the linear regression, comparing the predicted ductility demand
+            with the actual value for each record.
+          </figcaption>
+        </figure>
+        The <b>prediction error plot</b> compares the predicted ductility demand with the actual value for each
+        record. If the predictions were perfect, every point would fall on a diagonal line. The points show a
+        positive relationship: records with higher actual values tend to get higher predictions. Lower values are
+        tightly clustered around the line, while higher values deviate more, so the model is less reliable at higher
+        ductility demands.
+        <figure>
+          <img src="images\archive\response-residual-plot.png">
+          <figcaption>Figure 10. Residual plot of the linear regression, showing the error of each prediction against
+            the predicted ductility demand.
+          </figcaption>
+        </figure>
+        A <b>residual</b> is the actual value minus the predicted value, so each point on the residual plot shows how
+        far off one prediction was. A well-fitting model gives a shapeless cloud of points around zero, with about the
+        same spread everywhere. A curve suggests the straight-line assumption is off, and a spread that widens suggests
+        the errors grow with the prediction. Most of the values here are concentrated between 0.0 and 5.0, and the
+        higher values deviate more than the lower ones. This is the non-constant variance we found in the assumption
+        checks, and it is the reason a log transformation was needed. It also matters for collapse, which is defined as
+        a ductility demand above 4, because the model is least reliable at the higher values.
+        <br><br>
+        We also fit a <b>mixed effects model</b>, which extends the regression by combining two kinds of effects. The
+        <b>fixed effects</b> are the features, such as magnitude and distance, whose effect on ductility demand is
+        assumed to be the same for every earthquake. The <b>random effects</b> capture how much each earthquake differs
+        from that overall pattern. Records from the same earthquake share a source and are not fully independent, so we
+        grouped the records by earthquake. Each earthquake got its own baseline, and the effects of two features,
+        <b>Vy/W</b> and Ductility, were allowed to vary from one earthquake to the next. The model's RMSE was 0.6555 and
+        its R<sup>2</sup> was 0.6138, so it explains about 61% of the variation in ductility demand, and its error was
+        about the same as the linear regression's 0.6529.
+        </p>
+        <h3 class="sub project">FACTOR ANALYSIS</h3>
+        <p>
+
+          Many of the features in our data overlap. As the scatter plots showed, rupture length and area move together,
+          and several of the distance measures do too. <b>Factor analysis</b> addresses this by grouping features that
+          vary together into a smaller number of underlying factors. We used it to describe the structure of the
+          features and to train models on the factors instead of on every feature separately.
+        <figure>
+          <img src="images\archive\response-factor-analysis-scree-plot.png">
+          <figcaption>Figure 11. Scree plot of the factors from the factor analysis, comparing the actual data with
+            resampled data.
+          </figcaption>
+        </figure>
+        A <b>scree plot</b> shows how much of the variation in the data each factor explains, from the most important
+        factor to the least. To decide how many factors to keep, we compared the actual data with resampled data, which
+        has the same shape as our data but no real structure. A factor is worth keeping only if the actual data is above
+        the resampled data at that point. The actual data stayed above the resampled data for six factors, so we kept
+        six.
+        <br><br>
+        Each factor groups the features that load onto it. Factor 1 contains L, A, W, Magnitude, Ry, <b>Strike</b>, and
+        <b>Dip</b>. Factor 2 contains Rjb, Rrup, and <b>HypD</b>. Factor 3 contains <b>Period</b>, Vy/W, and Ductility.
+        Factor 4 contains <b>Dhyp</b> and <b>Ztor</b>. Factor 5 contains <b>Region</b> and <b>SJ</b>. Factor 6 contains
+        <b>Z2.5</b> and <b>Vs30</b>.
+        <figure>
+          <img src="images\archive\response-factor-analysis-cronbachs-alpha.png">
+          <figcaption>Figure 12. Cronbach's alpha for each of the six factors.
+          </figcaption>
+        </figure>
+        <b>Cronbach's alpha</b> measures how consistently the features within a factor move together, from 0 to 1, with
+        higher values meaning the features measure the same underlying thing. A common rule of thumb treats values above
+        0.7 as acceptable. Only factors 2 and 4 are above it, and the other four are below. Factors with only two or
+        three features also give less stable estimates.
+        <figure>
+          <img src="images\archive\response-factor-analysis-composite-reliability.png">
+          <figcaption>Figure 13. Composite reliability for each of the six factors.
+          </figcaption>
+        </figure>
+        <b>Composite reliability</b> is a second check on the same question, calculated from how strongly each feature
+        loads onto its factor. It uses the same 0 to 1 scale, and 0.7 is again a common benchmark. Factors 2 and 5 are
+        above it, factors 1 and 6 are slightly below it, between about 0.6 and 0.7, and the rest are far below. Only
+        factor 2 is above 0.7 on both measures, so most of the factors are not reliable groupings, and their results
+        should be read with caution.
+        <figure>
+          <img src="images\archive\response-factor-analysis-confusion-matrix.png">
+          <figcaption>Figure 14. Confusion matrix of the classification model trained on the six factors.
+          </figcaption>
+        </figure>
+        The classification model trained on the factors has a recall of 0.568, so it catches 56.8% of collapses, and a
+        precision of 0.779, so 77.9% of the records it predicts to collapse really do. For reference, the random forest
+        at the default threshold had a recall of 0.63 and a precision of 0.86.
+        <figure>
+          <img src="images\archive\response-factor-analysis-regression.png">
+          <figcaption>Figure 15. Prediction error plot and residual plot of the regression model trained on the six
+            factors.
+          </figcaption>
+        </figure>
+        The regression model trained on the factors has an RMSE of 0.9973, higher than the 0.6529 of the linear
+        regression on the original features, so grouping the features into factors reduced the accuracy of the
+        predictions. In the prediction error plot, the actual values are concentrated at the lower end, with the higher
+        actual values appearing as outliers, while the predicted values stay about the same across the whole range. The
+        model therefore does not follow the higher actual values. In the residual plot, the points drift downward into
+        negative values, so the errors are not evenly scattered around zero.
+        </p>
+        <h3 class="sub project">CONCLUSION</h3>
+        <p>
+          We built classification and regression models to estimate the collapse risk of bridges in earthquakes without
+          relying on intensity measure hazard curves. After lowering the probability threshold, the random forest
+          classifier predicted 99% of records correctly overall and caught 87.77% of the collapse cases. This came with
+          more false alarms, since fewer than half of the predicted collapses were real, which is a trade-off we chose
+          because missing a collapse is the costlier error. For predicting the ductility demand, the linear regression
+          had an RMSE of 0.6529, and the mixed effects model, which accounts for records that share an earthquake, had
+          an RMSE of 0.6555 and an R<sup>2</sup> of 0.6138, so it did not improve on the simpler model. Both regressions
+          were least reliable at the higher ductility demands, which are the ones that matter most for collapse.
+        </p>
+      </section>
+
+      <section class="gloss">
+        <div class="label red tag">Glossary</div>
+        <dl class="glossary">
+          <div>
+            <dt>A (rupture area)</dt>
+            <dd>The area of the fault surface that slipped during the earthquake. Larger ruptures generally produce
+              larger earthquakes.
+            </dd>
+          </div>
+          <div>
+            <dt>baseline</dt>
+            <dd>The starting value a model predicts before it accounts for the effects of any features. In a mixed
+              effects model, each group gets its own baseline.
+            </dd>
+          </div>
+          <div>
+            <dt>basin depth</dt>
+            <dd>How deep the soft sediments lie beneath a site, in a bowl-shaped layer of the earth's crust called a
+              basin. Deeper basins can amplify and prolong earthquake shaking.
+            </dd>
+          </div>
+          <div>
+            <dt>box plot</dt>
+            <dd>A chart that summarizes the spread of a variable. A box marks the middle half of the values, a line
+              inside it marks the median, and whiskers and separate points show the extremes and outliers.
+            </dd>
+          </div>
+          <div>
+            <dt>bridge parameter</dt>
+            <dd>A property of the bridge itself that affects how it responds to an earthquake. In this project, the
+              bridge parameters are its yield and ductility capacities.
+            </dd>
+          </div>
+          <div>
+            <dt>classification</dt>
+            <dd>The task of assigning each item to one of a set of categories, such as whether an image shows a cat or
+              whether a bridge collapses. A classifier is a model that does this.
+            </dd>
+          </div>
+          <div>
+            <dt>Column Drift Ratio (CDR)</dt>
+            <dd>How far the top of a bridge column moves sideways during shaking, divided by the column's height. A
+              larger ratio means more sideways movement and more damage.
+            </dd>
+          </div>
+          <div>
+            <dt>composite reliability</dt>
+            <dd>A measure of how consistently the features in a factor reflect the same underlying thing, calculated
+              from how strongly each feature loads onto the factor. It runs from 0 to 1, and 0.7 is a common benchmark.
+            </dd>
+          </div>
+          <div>
+            <dt>confusion matrix</dt>
+            <dd>A table that compares a model's predictions with what actually happened. It counts how many records were
+              correctly identified as collapse, correctly identified as non-collapse, wrongly flagged as collapse, and
+              missed. Precision, recall and accuracy are all calculated from these four counts.
+            </dd>
+          </div>
+          <div>
+            <dt>constant variance</dt>
+            <dd>An assumption that a model's errors are about the same size across all of its predictions, so the model
+              is equally reliable everywhere. When errors grow or shrink with the prediction, the assumption is
+              violated.
+            </dd>
+          </div>
+          <div>
+            <dt>Cronbach's alpha</dt>
+            <dd>A measure of how consistently the features in a group move together, from 0 to 1. Higher values mean the
+              features measure the same underlying thing, and a common rule of thumb treats values above 0.7 as
+              acceptable.
+            </dd>
+          </div>
+          <div>
+            <dt>decision tree</dt>
+            <dd>A model that makes a prediction by asking a series of yes-or-no questions about the features, such as
+              whether the magnitude is above a certain value, and following the answers to a final prediction.
+            </dd>
+          </div>
+          <div>
+            <dt>delta_y (yield drift)</dt>
+            <dd>The column drift ratio at which a bridge column reaches its yield point, where it starts to deform
+              permanently. It is the bridge's own threshold, set by its design.
+            </dd>
+          </div>
+          <div>
+            <dt>diagnostic plot</dt>
+            <dd>A chart used to check whether a model's assumptions hold and where it fits poorly, such as a residual
+              plot.
+            </dd>
+          </div>
+          <div>
+            <dt>dip</dt>
+            <dd>The angle at which a fault slopes down from the surface, measured in degrees from horizontal.
+            </dd>
+          </div>
+          <div>
+            <dt>ductility</dt>
+            <dd>How much a bridge can bend or deform past its yield point before it fails, measured as a ratio to the
+              deformation at yield. A higher capacity means the bridge can absorb more shaking.
+            </dd>
+          </div>
+          <div>
+            <dt>ductility demand</dt>
+            <dd>How much deformation an earthquake forces on a bridge beyond its yield point, measured as a ratio to the
+              deformation at yield. In this project, a ductility demand above 4 is counted as collapse.
+            </dd>
+          </div>
+          <div>
+            <dt>Engineering Demand Parameter (EDP)</dt>
+            <dd>A measure of how a structure responds to loading, such as drift or ductility demand, used to judge how
+              much damage it will suffer.
+            </dd>
+          </div>
+          <div>
+            <dt>factor analysis</dt>
+            <dd>A method that groups features that vary together into a smaller number of underlying factors, which
+              reduces overlap between features.
+            </dd>
+          </div>
+          <div>
+            <dt>fault type</dt>
+            <dd>The style of movement of the earthquake's fault, such as strike-slip, normal or reverse. It affects how
+              strong the shaking is.
+            </dd>
+          </div>
+          <div>
+            <dt>feature</dt>
+            <dd>A measured characteristic of each example that a model uses to make its prediction.
+            </dd>
+          </div>
+          <div>
+            <dt>fixed effects</dt>
+            <dd>The effects of features that are assumed to be the same across all groups in the data.
+            </dd>
+          </div>
+          <div>
+            <dt>independence</dt>
+            <dd>An assumption that each record's error is not influenced by any other record's, so that the records are
+              separate pieces of evidence. It is violated when records are related, such as repeated measurements from
+              the same source.
+            </dd>
+          </div>
+          <div>
+            <dt>Intensity Measure (IM) Hazard Curves</dt>
+            <dd>A curve showing how often shaking of each strength is expected at a site. An intensity measure is a
+              number that describes the strength of shaking, such as peak ground acceleration. Current methods use these
+              curves as a step between the earthquake hazard and the structure's response.
+            </dd>
+          </div>
+          <div>
+            <dt>L (rupture length)</dt>
+            <dd>The length of the fault rupture along the surface, in kilometers.
+            </dd>
+          </div>
+          <div>
+            <dt>linearity</dt>
+            <dd>An assumption that the response changes in a straight line as a feature changes, so that a straight-line
+              model has the right shape.
+            </dd>
+          </div>
+          <div>
+            <dt>log transformation</dt>
+            <dd>Replacing each value with its logarithm. It pulls in a long tail of large values, which can reduce skew,
+              straighten curved relationships, and make a model's errors more even.
+            </dd>
+          </div>
+          <div>
+            <dt>magnitude</dt>
+            <dd>A measure of the size of an earthquake, on a logarithmic scale. Each whole number up is about 32 times
+              more energy released.
+            </dd>
+          </div>
+          <div>
+            <dt>mixed effects model</dt>
+            <dd>A regression that includes both fixed effects and random effects, used when records are grouped and
+              records in the same group are not fully independent.
+            </dd>
+          </div>
+          <div>
+            <dt>multicollinearity</dt>
+            <dd>A problem that arises when features overlap too much, because they are strongly related to each other.
+              It makes the effect of each one hard to separate.
+            </dd>
+          </div>
+          <div>
+            <dt>normality</dt>
+            <dd>An assumption that a model's errors follow a bell-shaped curve. It keeps the model's uncertainty
+              estimates reliable.
+            </dd>
+          </div>
+          <div>
+            <dt>Ordinary Standard Bridges (OSBs)</dt>
+            <dd>A category of bridges with typical, regular designs, as opposed to unusual or especially important
+              structures, which are held to stricter requirements.
+            </dd>
+          </div>
+          <div>
+            <dt>precision</dt>
+            <dd>Of the records the model predicts to be in a class, the share that really are. A high precision means
+              few false alarms.
+            </dd>
+          </div>
+          <div>
+            <dt>prediction error plot</dt>
+            <dd>A chart that compares a model's predicted values with the actual values, one point per record, along
+              with a diagonal line showing where perfect predictions would fall. The farther the points are from the
+              line, the larger the errors.
+            </dd>
+          </div>
+          <div>
+            <dt>Probabilistic Seismic Hazard Analysis (PSHA)</dt>
+            <dd>A method for estimating how likely it is that a site will experience ground shaking of various strengths
+              over a period of time, taking into account all the earthquakes that could occur, their sizes, locations
+              and how often they happen.
+            </dd>
+          </div>
+          <div>
+            <dt>probability threshold</dt>
+            <dd>The cutoff on a model's predicted probability that decides which class a record is placed in. Records at
+              or above the threshold are put in the positive class, such as collapse. Lowering it flags more records as
+              positive, which raises recall but lowers precision.
+            </dd>
+          </div>
+          <div>
+            <dt>random effects</dt>
+            <dd>Differences between groups, such as individual earthquakes, that are allowed to shift a model's baseline
+              or the effect of a feature, rather than being treated as the same for every group.
+            </dd>
+          </div>
+          <div>
+            <dt>random forest classifier</dt>
+            <dd>A model that builds many decision trees, each on a different random sample of the data, and combines
+              their votes into one prediction. Averaging many trees makes the result more stable than any single tree,
+              and the share of trees that vote for a class gives a probability.
+            </dd>
+          </div>
+          <div>
+            <dt>recall</dt>
+            <dd>Of the records that really are in a class, the share the model correctly identifies. A high recall means
+              few are missed. It is the same measure as sensitivity.
+            </dd>
+          </div>
+          <div>
+            <dt>regression</dt>
+            <dd>The task of predicting a number, such as the ductility demand on a bridge, as opposed to a category.
+            </dd>
+          </div>
+          <div>
+            <dt>residual</dt>
+            <dd>The difference between a record's actual value and the model's predicted value. It is the model's error
+              for that record.
+            </dd>
+          </div>
+          <div>
+            <dt>response variable</dt>
+            <dd>The outcome a model tries to predict or explain.
+            </dd>
+          </div>
+          <div>
+            <dt>Rjb (Joyner-Boore distance)</dt>
+            <dd>The shortest horizontal distance from a site to the point on the ground surface directly above the
+              rupture. It is one of several ways to measure how far a site is from an earthquake.
+            </dd>
+          </div>
+          <div>
+            <dt>root mean squared error (RMSE)</dt>
+            <dd>A measure of the typical size of a model's errors. It squares each error, averages the results, and
+              takes the square root, which puts it back in the same units as the response. Smaller is better, and large
+              errors count for more than small ones.
+            </dd>
+          </div>
+          <div>
+            <dt>Rot100CDR (RotD100 column drift ratio)</dt>
+            <dd>The largest column drift ratio a bridge experiences when the earthquake's two horizontal motions are
+              rotated through every possible direction. It captures the worst-case sideways movement, regardless of
+              which way the bridge happens to be oriented.
+            </dd>
+          </div>
+          <div>
+            <dt>Rrup</dt>
+            <dd>The shortest distance from a site to the part of the fault surface that ruptured during the earthquake.
+              It is one way to measure rupture distance.
+            </dd>
+          </div>
+          <div>
+            <dt>rupture distance</dt>
+            <dd>The distance from a site to the nearest part of the fault surface that slipped during the earthquake.
+              Shaking generally weakens with distance.
+            </dd>
+          </div>
+          <div>
+            <dt>Ry</dt>
+            <dd>A distance that locates a site along the direction the fault runs, measured parallel to the fault's
+              strike. It is usually measured from the end of the rupture, and it complements other distance measures
+              that describe how far a site is from the fault.
+            </dd>
+          </div>
+          <div>
+            <dt>scatter plot</dt>
+            <dd>A chart that shows each record as a point, placed by the values of two variables, to reveal how the two
+              are related.
+            </dd>
+          </div>
+          <div>
+            <dt>seismic response demand parameter</dt>
+            <dd>A number measuring how much an earthquake asks of a structure, such as how far it moves or how much it
+              deforms. In this project, it is the column drift ratio.
+            </dd>
+          </div>
+          <div>
+            <dt>seismic source parameter</dt>
+            <dd>A property of the earthquake that produces the shaking. In this project, these are magnitude, rupture
+              distance and fault type.
+            </dd>
+          </div>
+          <div>
+            <dt>shear-wave velocity</dt>
+            <dd>How fast shear waves travel through the ground. Lower speeds indicate softer soil, which tends to shake
+              more strongly.
+            </dd>
+          </div>
+          <div>
+            <dt>site parameter</dt>
+            <dd>property of the ground at the bridge's location that affects shaking. In this project, these are
+              shear-wave velocity and basin depth.
+            </dd>
+          </div>
+          <div>
+            <dt>strike</dt>
+            <dd>The compass direction of the line where a fault meets the surface, measured in degrees from north.
+            </dd>
+          </div>
+          <div>
+            <dt>variance inflation factor (VIF)</dt>
+            <dd>A measure of how much a feature overlaps with the other features, used to detect multicollinearity. A
+              common rule treats values above 10 as a problem.
+            </dd>
+          </div>
+          <div>
+            <dt>Vs30</dt>
+            <dd>The average speed of shear waves in the top 30 meters of ground, in meters per second. Lower values
+              indicate softer soil.
+            </dd>
+          </div>
+          <div>
+            <dt>Vy/W (yield capacity)</dt>
+            <dd>The bridge's yield strength, meaning the sideways force at which its columns start to deform
+              permanently, divided by the bridge's weight. A higher value means the bridge is stronger relative to its
+              weight.
+            </dd>
+          </div>
+          <div>
+            <dt>W (rupture width)</dt>
+            <dd>The width of the fault rupture, measured down the slope of the fault from the top of the rupture to the
+              bottom, in kilometers.
+            </dd>
+          </div>
+          <div>
+            <dt>yield</dt>
+            <dd>The point at which a material or structure begins to deform permanently instead of springing back to its
+              original shape.
+            </dd>
+          </div>
+          <div>
+            <dt>Z2.5</dt>
+            <dd>The depth, in kilometers, at which shear waves reach a speed of 2.5 kilometers per second. It is a
+              measure of basin depth.
+            </dd>
+          </div>
+          <div>
+            <dt>Ztor</dt>
+            <dd>The depth, in kilometers, from the surface to the top of the part of the fault that ruptured.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="endfan" id="endfan"></div>
+
+      <div class="folio label"><span>Vicki Bui</span><i class="dia" aria-hidden="true"></i><span>The Archive</span><i
+          class="dia" aria-hidden="true"></i><span>II</span></div>
+
+      <nav class="pager label" aria-label="More features">
+        <a href="archive.html">← Digital Twins</a>
+        <a href="bayesian-analysis-of-diabetes-risk-factors.html">Bayesian Analysis of Diabetes Risk Factors →</a>
+      </nav>
+
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <script src="../js/main.js"></script>
+  <script src="../js/slider.js"></script>
+</body>
+
+</html>

@@ -1,10 +1,10 @@
 const GROUPS={
   topic:["Criminology, Law, & Society","Data Science","Earth / Sustainability"],
-  skills:["Dashboard","Data Analytics","Data Visualization","Machine Learning","Optimization","Public Speaking","Research","Statistics","Writing","3D Modeling"],
+  skills:["Dashboard","Data Analytics","Data Visualization","Exploratory Data Analysis","Machine Learning","Optimization","Public Speaking","Research","Statistics","Writing","3D Modeling"],
   tools:["Microsoft Excel","Python","R","SQL","Tableau"]};
 const ARCHIVE=[
- {title:"Digital Twins",type:"Project",date:"Dec 2025",url:"digital-twins.html",topic:["Data Science","Earth / Sustainability"],skills:["Data Visualization","Research","3D Modeling"],tools:["Python"]},
- {title:"Bridge Collapse Machine Learning Model",type:"Project",date:"May 2024",url:"bridge-collapse-machine-learning-model.html",topic:["Data Science"],skills:["Machine Learning"],tools:["Python"]},
+ {title:"Digital Twins",type:"Project",date:"Dec 2025",topic:["Data Science","Earth / Sustainability"],skills:["Data Visualization","Research","3D Modeling"],tools:["Python"]},
+ {title:"Response Prediction Model for Ordinary Standard Bridges",type:"Project",date:"June 2024",url:"response-prediction-model-for-ordinary-standard-bridges.html",topic:["Data Science"],skills:["Exploratory Data Analysis","Machine Learning"],tools:["Python"]},
  {title:"Bayesian Analysis of Diabetes Risk Factors",type:"Project",date:"Mar 2024",url:"bayesian-analysis-of-diabetes-risk-factors.html",topic:["Data Science"],skills:["Public Speaking","Research", "Statistics"],tools:["R"]},
  {title:"Local Farm Advocacy",type:"Project",date:"Mar 2024",topic:["Earth / Sustainability"],skills:["Public Speaking","Research", "Writing"],tools:[]},
  {title:"Bus Route Optimization",type:"Project",date:"Dec 2023",topic:["Data Science"],skills:["Machine Learning","Optimization"],tools:["Python"]},
