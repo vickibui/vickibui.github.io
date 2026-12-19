@@ -12,7 +12,7 @@ const ARCHIVE=[
  {title:"Marketing Reach, Cost, Quality Analysis",type:"Project",date:"Aug 2023",topic:["Data Science"],skills:["Data Analytics","Data Visualization","Public Speaking"],tools:["Microsoft Excel","Python","SQL"]},
  {title:"Marketing Email Campaign Dashboard",type:"Project",date:"Jul 2023",topic:["Data Science"],skills:["Dashboard","Data Analytics","Data Visualization"],tools:["Microsoft Excel","Tableau"]},
  {title:"Machine Learning Classification on CIFAR-10 Dataset",type:"Project",date:"June 2023",url:"machine-learning-classification-on-cifar-10-dataset.html",topic:["Data Science"],skills:["Machine Learning","Writing"],tools:["Python"]},
- {title:"High Speed Rail",type:"Paper",date:"May 2024",url:"high-speed-rail.html",topic:["Earth / Sustainability"],skills:[,"Research","Writing"],tools:[]},
+ {title:"High Speed Rail",type:"Paper",date:"June 2024",url:"high-speed-rail.html",topic:["Earth / Sustainability"],skills:[,"Research","Writing"],tools:[]},
  {title:"Government Funding & Racial Disparities",type:"Paper",date:"Jul 2023",url:"government-funding-racial-disparities.html",topic:["Criminology, Law, & Society"],skills:["Research","Writing"],tools:[]},
  {title:"Police Reform: Advocacy",type:"Paper",date:"Dec 2020",url:"police-reform-advocacy.html",topic:["Criminology, Law, & Society"],skills:["Research","Writing"],tools:[]},
  {title:"Police Reform: Context",type:"Paper",date:"Nov 2020",url:"police-reform-context.html",topic:["Criminology, Law, & Society"],skills:["Research","Writing"],tools:[]}];
